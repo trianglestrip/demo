@@ -8,6 +8,7 @@ const VIEWER_ROOT = path.join(ROOT, '..', 'viewer');
 
 const WEBGI_ESM_URL = 'https://dist.pixotronics.com/webgi/runtime/bundle-0.17.0.mjs';
 const WEBGI_ESM_FALLBACK = 'https://releases.ijewel3d.com/webgi/runtime/bundle-0.17.0.mjs';
+const THREE_ESM_URL = 'https://unpkg.com/three@0.160.0/build/three.module.js';
 
 function download(url, dest) {
   return new Promise((resolve, reject) => {
@@ -83,6 +84,14 @@ for (const name of runtimeFiles) {
   } else {
     console.warn('  缺失:', name);
   }
+}
+
+const threeRuntime = path.join(ROOT, 'runtime', 'three.module.js');
+if (fs.existsSync(threeRuntime) && fs.statSync(threeRuntime).size > 100_000) {
+  console.log('  skip: runtime/three.module.js');
+} else {
+  await download(THREE_ESM_URL, threeRuntime);
+  console.log('  download: runtime/three.module.js');
 }
 
 console.log('\n=== 4. 模型 / HDR / 材质 ===');

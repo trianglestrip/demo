@@ -1,7 +1,6 @@
 /**
- * WebGI 公共 API — ES6 再导出
- * 引擎由 importmap 的 `webgi` specifier 提供
- * 拆解源码见当前反编译任务产物
+ * WebGI 公共 API — 本机反编译源码再导出
+ * Runtime exports are served from `src/webgi/decompiled`.
  */
 
 export {
@@ -19,4 +18,4 @@ export {
   CameraViewPlugin,
   LoadingScreenPlugin,
   BaseGroundPlugin,
-} from 'webgi';
+} from './decompiled/index.js';

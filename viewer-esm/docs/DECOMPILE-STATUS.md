@@ -1,7 +1,7 @@
 # 完全反编译状态
-生成时间：2026-07-10T14:37:34.341Z
+生成时间：2026-07-10T14:40:40.213Z
 ## 当前结论
-- 当前运行时仍依赖本机 `webgi` importmap，也就是 `/runtime/webgi-bundle.mjs`。尚未完全源码化。
+- 当前 `src/webgi/public-api.js` 未直接依赖 `webgi` bundle。
 - WebGI 专属导出：89/569 已在 unique readable 切片中找到同名声明，覆盖率 15.6%。
 - 本机源码导出覆盖：569/569，覆盖率 100.0%。
 - 状态分布：source-ready=569, readable-only=0, missing=0。

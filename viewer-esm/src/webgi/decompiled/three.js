@@ -1,5 +1,4 @@
-// Transitional Three.js facade. It still resolves through the local WebGI bundle
-// via the import map, and will be replaced with an explicit Three source later.
+// Transitional Three.js facade backed by a local Three module.
 export {
   BufferAttribute,
   BufferGeometry,
@@ -34,4 +33,4 @@ export {
   WebGLMultipleRenderTargets,
   WebGLRenderTarget,
   WebGLRenderer,
-} from 'webgi';
+} from 'three';

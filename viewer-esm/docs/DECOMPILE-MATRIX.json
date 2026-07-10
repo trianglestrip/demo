@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-10T14:37:34.341Z",
+  "generatedAt": "2026-07-10T14:40:40.213Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
@@ -21,7 +21,7 @@
       "controls": 13,
       "viewer-core": 4
     },
-    "runtimeUsesBundle": true,
+    "runtimeUsesBundle": false,
     "uniqueFiles": 74,
     "registryAnchoredSlices": 74,
     "threeAliases": {

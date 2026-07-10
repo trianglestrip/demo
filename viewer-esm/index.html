@@ -6,11 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
   <link rel="stylesheet" href="src/styles/main.css"/>
 
-  <!-- WebGI 运行时使用本机文件；目标是逐步移出 /vendor 路径。 -->
+  <!-- Runtime dependencies are local files. WebGI API is served from decompiled source. -->
   <script type="importmap">
   {
     "imports": {
-      "webgi": "/runtime/webgi-bundle.mjs",
+      "three": "/runtime/three.module.js",
       "https://cdn.jsdelivr.net/gh/zeux/meshoptimizer@master/js/meshopt_decoder.module.js": "/runtime/meshopt_decoder.module.js",
       "https://unpkg.com/meshoptimizer@0.20.0/meshopt_decoder.module.js": "/runtime/meshopt_decoder.module.js"
     }
