@@ -1,21 +1,17 @@
 # 反编译缺口清单
 
-生成时间：2026-07-10T14:29:36.381Z
+生成时间：2026-07-10T14:31:26.724Z
 
 ## 统计
 
-- source-ready: 61
-- readable-only: 64
-- missing: 444
+- source-ready: 65
+- readable-only: 62
+- missing: 442
 
 ## 按优先级排序
 
 | Priority | Kind | Status | Export | Action | Readable |
 |---:|---|---|---|---|---|
-| 2 | plugin | readable-only | `DiamondPlugin` | promote-readable-to-source | `diamond-plugin.js` |
-| 2 | plugin | readable-only | `GemRefractionPlugin` | promote-readable-to-source | `gem-refraction-plugin.js` |
-| 2 | plugin | missing | `RainbowDiamondPlugin` | locate-anchor-or-implement |  |
-| 2 | ui-preset | missing | `GemEnvironmentPresetGroup` | locate-anchor-or-implement |  |
 | 3 | controls | missing | `CameraController` | locate-anchor-or-implement |  |
 | 3 | controls | missing | `CameraView` | locate-anchor-or-implement |  |
 | 3 | controls | missing | `DeviceOrientationControls2` | locate-anchor-or-implement |  |

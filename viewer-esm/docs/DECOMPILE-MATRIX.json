@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-10T14:29:36.381Z",
+  "generatedAt": "2026-07-10T14:31:26.724Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
-    "sourceCoveredCount": 61,
+    "sourceCoveredCount": 65,
     "statusCounts": {
-      "missing": 444,
-      "source-ready": 61,
-      "readable-only": 64
+      "missing": 442,
+      "source-ready": 65,
+      "readable-only": 62
     },
     "kindCounts": {
       "plugin": 120,
@@ -844,15 +844,15 @@
     },
     {
       "name": "DiamondPlugin",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "plugin",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [
         "diamond-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "DirectionalLight2",
@@ -1251,25 +1251,25 @@
     },
     {
       "name": "GemEnvironmentPresetGroup",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GemRefractionPlugin",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "plugin",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [
         "gem-refraction-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GenericBlendTexturePass",
@@ -2018,13 +2018,13 @@
     },
     {
       "name": "RainbowDiamondPlugin",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "plugin",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "RandomizedDirectionalLight",

@@ -1,6 +1,6 @@
 # 导出锚点定位
 
-生成时间：2026-07-10T14:29:45.734Z
+生成时间：2026-07-10T14:31:36.469Z
 
 ## 统计
 
@@ -12,14 +12,10 @@
 
 | Priority | Export | Matrix | Anchor | Symbol | Line | Readable |
 |---:|---|---|---|---|---:|---|
-| 2 | `AddBlendPass` | readable-only/pass | located | `AddBlendPass` | 18513 | `depth-of-field-plugin.js` |
-| 2 | `DepthOfFieldPass` | readable-only/pass | located | `DepthOfFieldPass` | 18402 | `depth-of-field-plugin.js` |
 | 2 | `DiamondPlugin` | readable-only/plugin | located | `DiamondPlugin` | 23758 | `diamond-plugin.js` |
 | 2 | `GemEnvironmentPresetGroup` | missing/ui-preset | located | `GemEnvironmentPresetGroup` | 19242 |  |
 | 2 | `GemRefractionPlugin` | readable-only/plugin | located | `GemRefractionPlugin` | 41489 | `gem-refraction-plugin.js` |
-| 2 | `GenericBlendTexturePass` | missing/pass | located | `GenericBlendTexturePass` | 8877 |  |
 | 2 | `RainbowDiamondPlugin` | missing/plugin | located | `RainbowDiamondPlugin` | 67603 |  |
-| 2 | `SSBevelPass` | missing/pass | located | `SSBevelPass` | 27890 |  |
 | 3 | `AAssetManagerProcessStatePlugin` | missing/plugin | located | `AAssetManagerProcessStatePlugin` | 23411 |  |
 | 3 | `ACameraControlsPlugin` | missing/plugin | located | `ACameraControlsPlugin` | 60388 |  |
 | 3 | `AnisotropyPlugin` | readable-only/plugin | located | `AnisotropyPlugin` | 21594 | `anisotropy-plugin.js` |

@@ -63,3 +63,10 @@ export {
   VideoTextureLoader,
   ZipLoader,
 } from './assets/asset-io.js';
+export {
+  BaseIJewel3DKeyPlugin,
+  DiamondPlugin,
+  GemEnvironmentPresetGroup,
+  GemRefractionPlugin,
+  RainbowDiamondPlugin,
+} from './plugins/jewel-plugins.js';
