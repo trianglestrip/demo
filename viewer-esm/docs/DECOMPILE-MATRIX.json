@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-10T14:26:34.360Z",
+  "generatedAt": "2026-07-10T14:28:26.860Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
-    "sourceCoveredCount": 32,
+    "sourceCoveredCount": 57,
     "statusCounts": {
-      "missing": 470,
-      "source-ready": 32,
-      "readable-only": 67
+      "missing": 446,
+      "source-ready": 57,
+      "readable-only": 66
     },
     "kindCounts": {
       "plugin": 120,
@@ -194,13 +194,13 @@
     },
     {
       "name": "AssetExporter",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AssetExporterPlugin",
@@ -214,13 +214,13 @@
     },
     {
       "name": "AssetImporter",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AssetManagerBasicPopupPlugin",
@@ -398,13 +398,13 @@
     },
     {
       "name": "BlobLoader",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "BloomPlugin",
@@ -716,13 +716,13 @@
     },
     {
       "name": "DRACOLoader2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Damper",
@@ -736,13 +736,13 @@
     },
     {
       "name": "DataUrlLoader",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "DebugPlugin",
@@ -890,13 +890,13 @@
     },
     {
       "name": "EXRExporter2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "EXRLoadPlugin",
@@ -1135,23 +1135,23 @@
     },
     {
       "name": "GLTFDracoExporter",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GLTFExporter2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GLTFExporterMaterialsVariantsExtensionExport",
@@ -1177,13 +1177,13 @@
     },
     {
       "name": "GLTFLoader2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GLTFMaterialsVariantsExtensionImport",
@@ -1221,13 +1221,13 @@
     },
     {
       "name": "GLTFWriter2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GammaCorrectionExtension",
@@ -1379,13 +1379,13 @@
     },
     {
       "name": "Importer",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Inflate",
@@ -1535,13 +1535,13 @@
     },
     {
       "name": "MTLLoader2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "MaterialConfiguratorBasePlugin",
@@ -1757,13 +1757,13 @@
     },
     {
       "name": "OBJLoader2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ObjMtlLoadPlugin",
@@ -1799,13 +1799,13 @@
     },
     {
       "name": "ObjectLoader2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ObjectPicker",
@@ -2082,13 +2082,13 @@
     },
     {
       "name": "Rhino3dmLoader2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "RootScene",
@@ -2328,33 +2328,33 @@
     },
     {
       "name": "SimpleJSONExporter",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SimpleJSONLoader",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SimpleTextExporter",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SimpleTextPlugin",
@@ -2472,15 +2472,15 @@
     },
     {
       "name": "ThreeMaterialLoader",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [
         "three-material-loader.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "TonemapPlugin",
@@ -2742,13 +2742,13 @@
     },
     {
       "name": "VideoTextureLoader",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ViewerApp",
@@ -2890,13 +2890,13 @@
     },
     {
       "name": "ZipLoader",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ZipPassThrough",
@@ -2954,13 +2954,13 @@
     },
     {
       "name": "addDracoLoader",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "addEditorPlugins",
@@ -2974,23 +2974,23 @@
     },
     {
       "name": "addGLTFExporter",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "addGLTFLoader",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "addLUTData",
@@ -3004,13 +3004,13 @@
     },
     {
       "name": "addRGBELoader",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "asset-io",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "addSSBevel",

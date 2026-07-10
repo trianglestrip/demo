@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-10T14:26:43.609Z",
+  "generatedAt": "2026-07-10T14:28:36.198Z",
   "counts": {
     "located": 568,
     "unlocated": 1
@@ -1036,15 +1036,15 @@
     },
     {
       "name": "CoreViewerApp",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "viewer-core",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "core-viewer-app.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "hLJ",
       "returnExpr": "CoreViewerApp",
       "runtimeSymbol": "CoreViewerApp",
@@ -4507,15 +4507,15 @@
     },
     {
       "name": "ViewerApp",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "viewer-core",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "viewer-app.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "EW5",
       "returnExpr": "ViewerApp",
       "runtimeSymbol": "ViewerApp",
@@ -4526,13 +4526,13 @@
     },
     {
       "name": "ViewerState",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "oJ0",
       "returnExpr": "ViewerState",
       "runtimeSymbol": "ViewerState",
@@ -4615,15 +4615,15 @@
     },
     {
       "name": "WebGiViewerElement",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "viewer-core",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "webgi-viewer-element.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "b5D",
       "returnExpr": "WebGiViewerElement",
       "runtimeSymbol": "WebGiViewerElement",
@@ -4804,15 +4804,15 @@
     },
     {
       "name": "addBasePlugins",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "viewer-core",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "add-base-plugins.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "rQr",
       "returnExpr": "addBasePlugins",
       "runtimeSymbol": "addBasePlugins",

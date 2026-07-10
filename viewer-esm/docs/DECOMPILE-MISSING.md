@@ -1,42 +1,17 @@
 # 反编译缺口清单
 
-生成时间：2026-07-10T14:26:34.360Z
+生成时间：2026-07-10T14:28:26.860Z
 
 ## 统计
 
-- source-ready: 32
-- readable-only: 67
-- missing: 470
+- source-ready: 57
+- readable-only: 66
+- missing: 446
 
 ## 按优先级排序
 
 | Priority | Kind | Status | Export | Action | Readable |
 |---:|---|---|---|---|---|
-| 2 | asset-io | missing | `addDracoLoader` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `addGLTFExporter` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `addGLTFLoader` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `addRGBELoader` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `AssetExporter` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `AssetImporter` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `BlobLoader` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `DataUrlLoader` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `DRACOLoader2` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `EXRExporter2` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `GLTFDracoExporter` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `GLTFExporter2` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `GLTFLoader2` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `GLTFWriter2` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `Importer` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `MTLLoader2` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `ObjectLoader2` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `OBJLoader2` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `Rhino3dmLoader2` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `SimpleJSONExporter` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `SimpleJSONLoader` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `SimpleTextExporter` | locate-anchor-or-implement |  |
-| 2 | asset-io | readable-only | `ThreeMaterialLoader` | promote-readable-to-source | `three-material-loader.js` |
-| 2 | asset-io | missing | `VideoTextureLoader` | locate-anchor-or-implement |  |
-| 2 | asset-io | missing | `ZipLoader` | locate-anchor-or-implement |  |
 | 2 | pass | readable-only | `AddBlendPass` | promote-readable-to-source | `depth-of-field-plugin.js` |
 | 2 | pass | readable-only | `DepthOfFieldPass` | promote-readable-to-source | `depth-of-field-plugin.js` |
 | 2 | pass | missing | `GenericBlendTexturePass` | locate-anchor-or-implement |  |

@@ -1,6 +1,6 @@
 # 导出锚点定位
 
-生成时间：2026-07-10T14:26:43.617Z
+生成时间：2026-07-10T14:28:36.207Z
 
 ## 统计
 
@@ -12,10 +12,6 @@
 
 | Priority | Export | Matrix | Anchor | Symbol | Line | Readable |
 |---:|---|---|---|---|---:|---|
-| 1 | `addBasePlugins` | readable-only/viewer-core | located | `addBasePlugins` | 29 | `add-base-plugins.js` |
-| 1 | `CoreViewerApp` | readable-only/viewer-core | located | `CoreViewerApp` | 42190 | `core-viewer-app.js` |
-| 1 | `ViewerApp` | readable-only/viewer-core | located | `ViewerApp` | 18 | `viewer-app.js` |
-| 1 | `WebGiViewerElement` | readable-only/viewer-core | located | `WebGiViewerElement` | 42279 | `webgi-viewer-element.js` |
 | 2 | `AddBlendPass` | readable-only/pass | located | `AddBlendPass` | 18513 | `depth-of-field-plugin.js` |
 | 2 | `addDracoLoader` | missing/asset-io | located | `addDracoLoader` | 13373 |  |
 | 2 | `addGLTFExporter` | missing/asset-io | located | `addGLTFExporter` | 44376 |  |
@@ -537,7 +533,6 @@
 | 5 | `velocityPerFrame` | missing/utility | located | `velocityPerFrame` | 79817 |  |
 | 5 | `velocityPerSecond` | missing/utility | located | `velocityPerSecond` | 79638 |  |
 | 5 | `verifyPermission` | missing/utility | located | `rt` | 4074 |  |
-| 5 | `ViewerState` | missing/utility | located | `ViewerState` | 3169 |  |
 | 5 | `viewport` | missing/utility | located | `viewport` | 34181 |  |
 | 5 | `vLinearToRGBM` | missing/utility | located | `vLinearToRGBM` | 9424 |  |
 | 5 | `vRGBMToLinear` | missing/utility | located | `vRGBMToLinear` | 9416 |  |

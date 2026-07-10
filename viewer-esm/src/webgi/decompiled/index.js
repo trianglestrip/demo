@@ -35,3 +35,30 @@ export { addBasePlugins } from './viewer/add-base-plugins.js';
 export { CoreViewerApp } from './viewer/core-viewer-app.js';
 export { ViewerApp, ViewerState } from './viewer/viewer-app.js';
 export { WebGiViewerElement } from './viewer/webgi-viewer-element.js';
+export {
+  addDracoLoader,
+  addGLTFExporter,
+  addGLTFLoader,
+  addRGBELoader,
+  AssetExporter,
+  AssetImporter,
+  BlobLoader,
+  DataUrlLoader,
+  DRACOLoader2,
+  EXRExporter2,
+  GLTFDracoExporter,
+  GLTFExporter2,
+  GLTFLoader2,
+  GLTFWriter2,
+  Importer,
+  MTLLoader2,
+  ObjectLoader2,
+  OBJLoader2,
+  Rhino3dmLoader2,
+  SimpleJSONExporter,
+  SimpleJSONLoader,
+  SimpleTextExporter,
+  ThreeMaterialLoader,
+  VideoTextureLoader,
+  ZipLoader,
+} from './assets/asset-io.js';
