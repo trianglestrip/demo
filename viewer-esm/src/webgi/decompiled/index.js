@@ -15,6 +15,7 @@ export {
 } from './rendering/postprocessing.js';
 export { ShaderPass2 } from './rendering/shader-pass2.js';
 export { combineDofShader } from './rendering/dof-shaders.js';
+export { AddBlendPass, DepthOfFieldPass, GenericBlendTexturePass, SSBevelPass } from './rendering/extra-passes.js';
 export { MaterialExtender } from './materials/material-extender.js';
 export { AShaderMaterial2, ShaderMaterial2, ShaderMaterialEncodingSupport } from './materials/shader-materials.js';
 export { MeshBasicMaterial2, MeshStandardMaterial2 } from './materials/mesh-materials.js';

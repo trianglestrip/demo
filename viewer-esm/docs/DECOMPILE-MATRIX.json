@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-10T14:28:26.860Z",
+  "generatedAt": "2026-07-10T14:29:36.381Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
-    "sourceCoveredCount": 57,
+    "sourceCoveredCount": 61,
     "statusCounts": {
-      "missing": 446,
-      "source-ready": 57,
-      "readable-only": 66
+      "missing": 444,
+      "source-ready": 61,
+      "readable-only": 64
     },
     "kindCounts": {
       "plugin": 120,
@@ -160,15 +160,15 @@
     },
     {
       "name": "AddBlendPass",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "pass",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [
         "depth-of-field-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AmbientLight2",
@@ -788,15 +788,15 @@
     },
     {
       "name": "DepthOfFieldPass",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "pass",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [
         "depth-of-field-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "DepthOfFieldPlugin",
@@ -1273,13 +1273,13 @@
     },
     {
       "name": "GenericBlendTexturePass",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "pass",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GenericFilterPlugin",
@@ -2114,13 +2114,13 @@
     },
     {
       "name": "SSBevelPass",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "pass",
-      "priority": 2,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SSBevelPlugin",

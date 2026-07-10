@@ -1,6 +1,6 @@
 # 导出锚点定位
 
-生成时间：2026-07-10T14:28:36.207Z
+生成时间：2026-07-10T14:29:45.734Z
 
 ## 统计
 
@@ -13,38 +13,13 @@
 | Priority | Export | Matrix | Anchor | Symbol | Line | Readable |
 |---:|---|---|---|---|---:|---|
 | 2 | `AddBlendPass` | readable-only/pass | located | `AddBlendPass` | 18513 | `depth-of-field-plugin.js` |
-| 2 | `addDracoLoader` | missing/asset-io | located | `addDracoLoader` | 13373 |  |
-| 2 | `addGLTFExporter` | missing/asset-io | located | `addGLTFExporter` | 44376 |  |
-| 2 | `addGLTFLoader` | missing/asset-io | located | `addGLTFLoader` | 13074 |  |
-| 2 | `addRGBELoader` | missing/asset-io | located | `addRGBELoader` | 11032 |  |
-| 2 | `AssetExporter` | missing/asset-io | located | `AssetExporter` | 44881 |  |
-| 2 | `AssetImporter` | missing/asset-io | located | `AssetImporter` | 15715 |  |
-| 2 | `BlobLoader` | missing/asset-io | located | `BlobLoader` | 42692 |  |
-| 2 | `DataUrlLoader` | missing/asset-io | located | `DataUrlLoader` | 42697 |  |
 | 2 | `DepthOfFieldPass` | readable-only/pass | located | `DepthOfFieldPass` | 18402 | `depth-of-field-plugin.js` |
 | 2 | `DiamondPlugin` | readable-only/plugin | located | `DiamondPlugin` | 23758 | `diamond-plugin.js` |
-| 2 | `EXRExporter2` | missing/asset-io | located | `EXRExporter2` | 44867 |  |
 | 2 | `GemEnvironmentPresetGroup` | missing/ui-preset | located | `GemEnvironmentPresetGroup` | 19242 |  |
 | 2 | `GemRefractionPlugin` | readable-only/plugin | located | `GemRefractionPlugin` | 41489 | `gem-refraction-plugin.js` |
 | 2 | `GenericBlendTexturePass` | missing/pass | located | `GenericBlendTexturePass` | 8877 |  |
-| 2 | `GLTFDracoExporter` | missing/asset-io | located | `GLTFDracoExporter` | 52068 |  |
-| 2 | `GLTFExporter2` | missing/asset-io | located | `GLTFExporter2` | 44234 |  |
-| 2 | `GLTFLoader2` | missing/asset-io | located | `GLTFLoader2` | 12875 |  |
-| 2 | `GLTFWriter2` | missing/asset-io | located | `GLTFWriter2` | 44029 |  |
-| 2 | `Importer` | missing/asset-io | located | `Importer` | 10700 |  |
-| 2 | `MTLLoader2` | missing/asset-io | located | `MTLLoader2` | 30009 |  |
-| 2 | `ObjectLoader2` | missing/asset-io | located | `ObjectLoader2` | 12976 |  |
-| 2 | `OBJLoader2` | missing/asset-io | located | `OBJLoader2` | 30386 |  |
 | 2 | `RainbowDiamondPlugin` | missing/plugin | located | `RainbowDiamondPlugin` | 67603 |  |
-| 2 | `Rhino3dmLoader2` | missing/asset-io | located | `Rhino3dmLoader2` | 39547 |  |
-| 2 | `SimpleJSONExporter` | missing/asset-io | located | `SimpleJSONExporter` | 42711 |  |
-| 2 | `SimpleJSONLoader` | missing/asset-io | located | `SimpleJSONLoader` | 10866 |  |
-| 2 | `SimpleTextExporter` | missing/asset-io | located | `SimpleTextExporter` | 42720 |  |
 | 2 | `SSBevelPass` | missing/pass | located | `SSBevelPass` | 27890 |  |
-| 2 | `ThreeMaterialLoader` | readable-only/asset-io | located | `ThreeMaterialLoader` | 16176 | `three-material-loader.js` |
-| 2 | `VideoTextureLoader` | missing/asset-io | located | `VideoTextureLoader` | 15699 |  |
-| 2 | `ZipLoader` | missing/asset-io | located | `ZipLoader` | 15279 |  |
-| 2 | `DRACOLoader2` | missing/asset-io | unlocated | `DRACOLoader2.Z` |  |  |
 | 3 | `AAssetManagerProcessStatePlugin` | missing/plugin | located | `AAssetManagerProcessStatePlugin` | 23411 |  |
 | 3 | `ACameraControlsPlugin` | missing/plugin | located | `ACameraControlsPlugin` | 60388 |  |
 | 3 | `AnisotropyPlugin` | readable-only/plugin | located | `AnisotropyPlugin` | 21594 | `anisotropy-plugin.js` |

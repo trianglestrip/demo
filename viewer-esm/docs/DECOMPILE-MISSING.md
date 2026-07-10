@@ -1,21 +1,17 @@
 # 反编译缺口清单
 
-生成时间：2026-07-10T14:28:26.860Z
+生成时间：2026-07-10T14:29:36.381Z
 
 ## 统计
 
-- source-ready: 57
-- readable-only: 66
-- missing: 446
+- source-ready: 61
+- readable-only: 64
+- missing: 444
 
 ## 按优先级排序
 
 | Priority | Kind | Status | Export | Action | Readable |
 |---:|---|---|---|---|---|
-| 2 | pass | readable-only | `AddBlendPass` | promote-readable-to-source | `depth-of-field-plugin.js` |
-| 2 | pass | readable-only | `DepthOfFieldPass` | promote-readable-to-source | `depth-of-field-plugin.js` |
-| 2 | pass | missing | `GenericBlendTexturePass` | locate-anchor-or-implement |  |
-| 2 | pass | missing | `SSBevelPass` | locate-anchor-or-implement |  |
 | 2 | plugin | readable-only | `DiamondPlugin` | promote-readable-to-source | `diamond-plugin.js` |
 | 2 | plugin | readable-only | `GemRefractionPlugin` | promote-readable-to-source | `gem-refraction-plugin.js` |
 | 2 | plugin | missing | `RainbowDiamondPlugin` | locate-anchor-or-implement |  |
