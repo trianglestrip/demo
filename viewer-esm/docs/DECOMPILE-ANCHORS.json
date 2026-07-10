@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-10T14:19:46.507Z",
+  "generatedAt": "2026-07-10T14:22:19.554Z",
   "counts": {
     "located": 568,
     "unlocated": 1
@@ -75,15 +75,15 @@
     },
     {
       "name": "AMaterialManager",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "material-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "YJd",
       "returnExpr": "AMaterialManager",
       "runtimeSymbol": "AMaterialManager",
@@ -2612,15 +2612,15 @@
     },
     {
       "name": "MaterialManager",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "material-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "Jxy",
       "returnExpr": "MaterialManager",
       "runtimeSymbol": "MaterialManager",
@@ -2665,15 +2665,15 @@
     },
     {
       "name": "MeshBasicMaterial2",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "material-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "NLY",
       "returnExpr": "MeshBasicMaterial2",
       "runtimeSymbol": "MeshBasicMaterial2",
@@ -2701,15 +2701,15 @@
     },
     {
       "name": "MeshStandardMaterial2",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "material-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "gCR",
       "returnExpr": "MeshStandardMaterial2",
       "runtimeSymbol": "MeshStandardMaterial2",

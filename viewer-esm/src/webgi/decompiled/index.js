@@ -17,6 +17,7 @@ export { MaterialExtender } from './materials/material-extender.js';
 export { AShaderMaterial2, ShaderMaterial2, ShaderMaterialEncodingSupport } from './materials/shader-materials.js';
 export { MeshBasicMaterial2, MeshStandardMaterial2 } from './materials/mesh-materials.js';
 export { AMaterialManager, MaterialManager } from './materials/material-manager.js';
+export { DiamondMaterial, NormalCaptureMaterial } from './materials/diamond-material.js';
 export {
   autoGPUInstanceMeshes,
   BaseRenderer,

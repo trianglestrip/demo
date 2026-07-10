@@ -1,10 +1,10 @@
 # 完全反编译状态
-生成时间：2026-07-10T14:19:37.197Z
+生成时间：2026-07-10T14:22:10.228Z
 ## 当前结论
 - 当前运行时仍依赖本机 `webgi` importmap，也就是 `/runtime/webgi-bundle.mjs`。尚未完全源码化。
 - WebGI 专属导出：89/569 已在 unique readable 切片中找到同名声明，覆盖率 15.6%。
-- 本机源码导出覆盖：21/569，覆盖率 3.7%。
-- 状态分布：source-ready=21, readable-only=72, missing=476。
+- 本机源码导出覆盖：23/569，覆盖率 4.0%。
+- 状态分布：source-ready=23, readable-only=71, missing=475。
 - unique readable 切片：74 个。
 - registry 锚点切片：74 个。
 - Three alias：418/418 已解析，未解析 0。
@@ -17,10 +17,8 @@
 - Three.js 可替换为明确版本的本机/npm Three，WebGI 对 Three 的 patch 都有源码实现。
 - jewel/diamond 渲染、loader/exporter、material manager、renderer pass pipeline 有页面级验证。
 ## 高优先级缺口
-- DiamondMaterial (material, readable-only, p1)
 - FSShadowMaterial (material, missing, p1)
 - LineMaterial (material, missing, p1)
-- NormalCaptureMaterial (material, missing, p1)
 - base64ToArrayBuffer (rendering, missing, p1)
 - combineDofShader (rendering, missing, p1)
 - addBasePlugins (viewer-core, readable-only, p1)
@@ -157,8 +155,8 @@
 4. 最后迁移后处理插件和 UI/loader 插件，逐步缩小 `webgi-bundle.mjs` 使用面。
 ## 本机源码化进展
 - 本机源码导出入口：`src/webgi/decompiled/index.js`。
-- 当前本机源码导出：AViewerPlugin, SimpleEventDispatcher, makeFilter, deserializeObject, serializeObject, CopyShader, ClearMaskPass, EffectComposer, EffectComposer2, FullScreenQuad, FullscreenTriangleGeometry, MaskPass, Pass, RenderPass, ShaderPass, ShaderPass2, MaterialExtender, AShaderMaterial2, ShaderMaterial2, ShaderMaterialEncodingSupport, MeshBasicMaterial2, MeshStandardMaterial2, AMaterialManager, MaterialManager, autoGPUInstanceMeshes, BaseRenderer, createRenderTargetKey, setMeshGeometry, setMeshMaterial, setupIModel, setThreeRendererMode。
-- 当前本机源码命中 WebGI 专属导出：AMaterialManager, AShaderMaterial2, AViewerPlugin, BaseRenderer, EffectComposer2, MaterialExtender, MaterialManager, MeshBasicMaterial2, MeshStandardMaterial2, ShaderMaterial2, ShaderMaterialEncodingSupport, ShaderPass2, SimpleEventDispatcher, autoGPUInstanceMeshes, createRenderTargetKey, deserializeObject, serializeObject, setMeshGeometry, setMeshMaterial, setThreeRendererMode, setupIModel。
+- 当前本机源码导出：AViewerPlugin, SimpleEventDispatcher, makeFilter, deserializeObject, serializeObject, CopyShader, ClearMaskPass, EffectComposer, EffectComposer2, FullScreenQuad, FullscreenTriangleGeometry, MaskPass, Pass, RenderPass, ShaderPass, ShaderPass2, MaterialExtender, AShaderMaterial2, ShaderMaterial2, ShaderMaterialEncodingSupport, MeshBasicMaterial2, MeshStandardMaterial2, AMaterialManager, MaterialManager, DiamondMaterial, NormalCaptureMaterial, autoGPUInstanceMeshes, BaseRenderer, createRenderTargetKey, setMeshGeometry, setMeshMaterial, setupIModel, setThreeRendererMode。
+- 当前本机源码命中 WebGI 专属导出：AMaterialManager, AShaderMaterial2, AViewerPlugin, BaseRenderer, DiamondMaterial, EffectComposer2, MaterialExtender, MaterialManager, MeshBasicMaterial2, MeshStandardMaterial2, NormalCaptureMaterial, ShaderMaterial2, ShaderMaterialEncodingSupport, ShaderPass2, SimpleEventDispatcher, autoGPUInstanceMeshes, createRenderTargetKey, deserializeObject, serializeObject, setMeshGeometry, setMeshMaterial, setThreeRendererMode, setupIModel。
 - 第一批目标是先源码化底层核心，暂不切换页面运行时，避免破坏现有 bundle 加载。
 ## 机器可读输出
 - `docs/DECOMPILE-MATRIX.json`：完整 WebGI-only export 覆盖矩阵。

@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-10T14:19:37.197Z",
+  "generatedAt": "2026-07-10T14:22:10.228Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
-    "sourceCoveredCount": 21,
+    "sourceCoveredCount": 23,
     "statusCounts": {
-      "missing": 476,
-      "source-ready": 21,
-      "readable-only": 72
+      "missing": 475,
+      "source-ready": 23,
+      "readable-only": 71
     },
     "kindCounts": {
       "plugin": 120,
@@ -832,15 +832,15 @@
     },
     {
       "name": "DiamondMaterial",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "diamond-material.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "DiamondPlugin",
@@ -1747,13 +1747,13 @@
     },
     {
       "name": "NormalCaptureMaterial",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "OBJLoader2",

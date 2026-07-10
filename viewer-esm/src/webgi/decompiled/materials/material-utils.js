@@ -74,6 +74,33 @@ export const physicalMaterialPropList = {
   transmissionMap: true,
 };
 
+export const diamondMaterialPropList = {
+  absorptionFactor: true,
+  boostFactors: true,
+  color: true,
+  colorCorrection: true,
+  diamondOrientedEnvMap: true,
+  dispersion: true,
+  envMapIndex: true,
+  envMapIntensity: true,
+  envMapRotationOffset: true,
+  envMapRotationOffsetX: true,
+  envMapRotationOffsetY: true,
+  envMapRotationOffsetZ: true,
+  geometryFactor: true,
+  gammaFactor: true,
+  name: true,
+  normalOffset: true,
+  rayBounces: true,
+  reflectivity: true,
+  refractiveIndex: true,
+  squashFactor: true,
+  transmission: true,
+  transmissionMode: true,
+  userData: true,
+  wireframe: true,
+};
+
 export const iMaterialIgnoredUserData = [
   '__appliedMeshes',
   '__appliedMaterials',

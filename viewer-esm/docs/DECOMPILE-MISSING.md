@@ -1,21 +1,19 @@
 # 反编译缺口清单
 
-生成时间：2026-07-10T14:19:37.197Z
+生成时间：2026-07-10T14:22:10.228Z
 
 ## 统计
 
-- source-ready: 21
-- readable-only: 72
-- missing: 476
+- source-ready: 23
+- readable-only: 71
+- missing: 475
 
 ## 按优先级排序
 
 | Priority | Kind | Status | Export | Action | Readable |
 |---:|---|---|---|---|---|
-| 1 | material | readable-only | `DiamondMaterial` | promote-readable-to-source | `diamond-material.js` |
 | 1 | material | missing | `FSShadowMaterial` | locate-anchor-or-implement |  |
 | 1 | material | missing | `LineMaterial` | locate-anchor-or-implement |  |
-| 1 | material | missing | `NormalCaptureMaterial` | locate-anchor-or-implement |  |
 | 1 | rendering | missing | `base64ToArrayBuffer` | locate-anchor-or-implement |  |
 | 1 | rendering | missing | `combineDofShader` | locate-anchor-or-implement |  |
 | 1 | viewer-core | readable-only | `addBasePlugins` | promote-readable-to-source | `add-base-plugins.js` |
