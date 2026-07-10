@@ -1,24 +1,20 @@
 # 反编译缺口清单
 
-生成时间：2026-07-10T14:07:18.573Z
+生成时间：2026-07-10T14:19:37.197Z
 
 ## 统计
 
-- source-ready: 17
-- readable-only: 76
+- source-ready: 21
+- readable-only: 72
 - missing: 476
 
 ## 按优先级排序
 
 | Priority | Kind | Status | Export | Action | Readable |
 |---:|---|---|---|---|---|
-| 1 | material | readable-only | `AMaterialManager` | promote-readable-to-source | `material-core.js` |
 | 1 | material | readable-only | `DiamondMaterial` | promote-readable-to-source | `diamond-material.js` |
 | 1 | material | missing | `FSShadowMaterial` | locate-anchor-or-implement |  |
 | 1 | material | missing | `LineMaterial` | locate-anchor-or-implement |  |
-| 1 | material | readable-only | `MaterialManager` | promote-readable-to-source | `material-core.js` |
-| 1 | material | readable-only | `MeshBasicMaterial2` | promote-readable-to-source | `material-core.js` |
-| 1 | material | readable-only | `MeshStandardMaterial2` | promote-readable-to-source | `material-core.js` |
 | 1 | material | missing | `NormalCaptureMaterial` | locate-anchor-or-implement |  |
 | 1 | rendering | missing | `base64ToArrayBuffer` | locate-anchor-or-implement |  |
 | 1 | rendering | missing | `combineDofShader` | locate-anchor-or-implement |  |

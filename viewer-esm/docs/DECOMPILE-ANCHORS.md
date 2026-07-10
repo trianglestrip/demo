@@ -1,6 +1,6 @@
 # 导出锚点定位
 
-生成时间：2026-07-10T14:07:28.326Z
+生成时间：2026-07-10T14:19:46.515Z
 
 ## 统计
 
@@ -15,7 +15,6 @@
 | 1 | `addBasePlugins` | readable-only/viewer-core | located | `addBasePlugins` | 29 | `add-base-plugins.js` |
 | 1 | `AMaterialManager` | readable-only/material | located | `AMaterialManager` | 10433 | `material-core.js` |
 | 1 | `base64ToArrayBuffer` | missing/rendering | located | `ke` | 3490 |  |
-| 1 | `BaseRenderer` | readable-only/rendering | located | `BaseRenderer` | 5883 | `webgl-renderer-core.js` |
 | 1 | `combineDofShader` | missing/rendering | located | `combineDofShader` | 18336 |  |
 | 1 | `CoreViewerApp` | readable-only/viewer-core | located | `CoreViewerApp` | 42190 | `core-viewer-app.js` |
 | 1 | `DiamondMaterial` | readable-only/material | located | `DiamondMaterial` | 22764 | `diamond-material.js` |
@@ -25,7 +24,6 @@
 | 1 | `MeshBasicMaterial2` | readable-only/material | located | `MeshBasicMaterial2` | 10176 | `material-core.js` |
 | 1 | `MeshStandardMaterial2` | readable-only/material | located | `MeshStandardMaterial2` | 9545 | `material-core.js` |
 | 1 | `NormalCaptureMaterial` | missing/material | located | `NormalCaptureMaterial` | 22570 |  |
-| 1 | `setMeshMaterial` | readable-only/material | located | `setMeshMaterial` | 6886 | `webgl-renderer-core.js` |
 | 1 | `ViewerApp` | readable-only/viewer-core | located | `ViewerApp` | 18 | `viewer-app.js` |
 | 1 | `WebGiViewerElement` | readable-only/viewer-core | located | `WebGiViewerElement` | 42279 | `webgi-viewer-element.js` |
 | 2 | `AddBlendPass` | readable-only/pass | located | `AddBlendPass` | 18513 | `depth-of-field-plugin.js` |
@@ -224,7 +222,6 @@
 | 4 | `PluginPresetGroup` | missing/ui-preset | located | `PluginPresetGroup` | 19252 |  |
 | 4 | `PresetGroup` | missing/ui-preset | located | `PresetGroup` | 19197 |  |
 | 4 | `SelectionWidget` | missing/ui-preset | located | `SelectionWidget` | 19735 |  |
-| 4 | `setMeshGeometry` | readable-only/geometry-tools | located | `setMeshGeometry` | 6931 | `webgl-renderer-core.js` |
 | 4 | `setupModesUi` | missing/ui-preset | located | `setupModesUi` | 77277 |  |
 | 4 | `SimpleViewerUi` | missing/ui-preset | located | `SimpleViewerUi` | 76038 |  |
 | 4 | `SphereSelectionWidget` | missing/ui-preset | located | `SphereSelectionWidget` | 79164 |  |
@@ -274,7 +271,6 @@
 | 5 | `attractExpo` | missing/utility | located | `attractExpo` | 79752 |  |
 | 5 | `auto` | missing/utility | located | `auto` | 34176 |  |
 | 5 | `autoCenterObject3D` | missing/utility | located | `autoCenterObject3D` | 5316 |  |
-| 5 | `autoGPUInstanceMeshes` | readable-only/utility | located | `autoGPUInstanceMeshes` | 6359 | `webgl-renderer-core.js` |
 | 5 | `autoScaleObject3D` | missing/utility | located | `autoScaleObject3D` | 5361 |  |
 | 5 | `backIn` | missing/utility | located | `backIn` | 25269 |  |
 | 5 | `backInOut` | missing/utility | located | `backInOut` | 25271 |  |
@@ -323,7 +319,6 @@
 | 5 | `createPopper` | missing/utility | located | `popper_createPopper` | 35201 |  |
 | 5 | `createPopperBase` | missing/utility | located | `createPopper` | 34371 |  |
 | 5 | `createPopperLite` | missing/utility | located | `popper_lite_createPopper` | 78042 |  |
-| 5 | `createRenderTargetKey` | readable-only/utility | located | `createRenderTargetKey` | 6351 | `webgl-renderer-core.js` |
 | 5 | `createScriptFromURL` | missing/utility | located | `ve` | 3449 |  |
 | 5 | `createStyles` | missing/utility | located | `W` | 3445 |  |
 | 5 | `cRGBMToLinear` | missing/utility | located | `cRGBMToLinear` | 9420 |  |
@@ -487,9 +482,7 @@
 | 5 | `serialize` | missing/utility | located | `serialize` | 5608 |  |
 | 5 | `serializers` | missing/utility | located | `serializers` | 5615 |  |
 | 5 | `serializeTextureInExtras` | missing/utility | located | `serializeTextureInExtras` | 5841 |  |
-| 5 | `setThreeRendererMode` | missing/utility | located | `setThreeRendererMode` | 5293 |  |
 | 5 | `setupCoreWebGiViewer` | missing/utility | located | `setupCoreWebGiViewer` | 80592 |  |
-| 5 | `setupIModel` | readable-only/utility | located | `setupIModel` | 6757 | `webgl-renderer-core.js` |
 | 5 | `setupModesStyles` | missing/utility | located | `setupModesStyles` | 77274 |  |
 | 5 | `setupObject3dModel` | missing/utility | located | `setupObject3dModel` | 10827 |  |
 | 5 | `setupSandboxWebGiEditor` | missing/utility | located | `setupSandboxWebGiEditor` | 80574 |  |

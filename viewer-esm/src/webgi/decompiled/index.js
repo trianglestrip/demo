@@ -15,6 +15,8 @@ export {
 export { ShaderPass2 } from './rendering/shader-pass2.js';
 export { MaterialExtender } from './materials/material-extender.js';
 export { AShaderMaterial2, ShaderMaterial2, ShaderMaterialEncodingSupport } from './materials/shader-materials.js';
+export { MeshBasicMaterial2, MeshStandardMaterial2 } from './materials/mesh-materials.js';
+export { AMaterialManager, MaterialManager } from './materials/material-manager.js';
 export {
   autoGPUInstanceMeshes,
   BaseRenderer,

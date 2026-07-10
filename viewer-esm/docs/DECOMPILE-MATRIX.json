@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-10T14:07:18.573Z",
+  "generatedAt": "2026-07-10T14:19:37.197Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
-    "sourceCoveredCount": 17,
+    "sourceCoveredCount": 21,
     "statusCounts": {
       "missing": 476,
-      "readable-only": 76,
-      "source-ready": 17
+      "source-ready": 21,
+      "readable-only": 72
     },
     "kindCounts": {
       "plugin": 120,
@@ -84,15 +84,15 @@
     },
     {
       "name": "AMaterialManager",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "material-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ARPlacementBox",
@@ -1613,15 +1613,15 @@
     },
     {
       "name": "MaterialManager",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "material-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "MaterialPresetPlugin",
@@ -1645,15 +1645,15 @@
     },
     {
       "name": "MeshBasicMaterial2",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "material-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "MeshOptSimplifyModifierPlugin",
@@ -1667,15 +1667,15 @@
     },
     {
       "name": "MeshStandardMaterial2",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "material-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ModelStagePlugin",

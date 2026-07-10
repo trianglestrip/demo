@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-10T14:07:28.318Z",
+  "generatedAt": "2026-07-10T14:19:46.507Z",
   "counts": {
     "located": 568,
     "unlocated": 1
@@ -563,15 +563,15 @@
     },
     {
       "name": "BaseRenderer",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "rendering",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "webgl-renderer-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "RJS",
       "returnExpr": "BaseRenderer",
       "runtimeSymbol": "BaseRenderer",
@@ -5301,15 +5301,15 @@
     },
     {
       "name": "autoGPUInstanceMeshes",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [
         "webgl-renderer-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "utC",
       "returnExpr": "autoGPUInstanceMeshes",
       "runtimeSymbol": "autoGPUInstanceMeshes",
@@ -6212,15 +6212,15 @@
     },
     {
       "name": "createRenderTargetKey",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [
         "webgl-renderer-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "tJ",
       "returnExpr": "createRenderTargetKey",
       "runtimeSymbol": "createRenderTargetKey",
@@ -8664,15 +8664,15 @@
     },
     {
       "name": "setMeshGeometry",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [
         "webgl-renderer-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "gC",
       "returnExpr": "setMeshGeometry",
       "runtimeSymbol": "setMeshGeometry",
@@ -8683,15 +8683,15 @@
     },
     {
       "name": "setMeshMaterial",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "webgl-renderer-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "R5k",
       "returnExpr": "setMeshMaterial",
       "runtimeSymbol": "setMeshMaterial",
@@ -8702,13 +8702,13 @@
     },
     {
       "name": "setThreeRendererMode",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "zB$",
       "returnExpr": "setThreeRendererMode",
       "runtimeSymbol": "setThreeRendererMode",
@@ -8753,15 +8753,15 @@
     },
     {
       "name": "setupIModel",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [
         "webgl-renderer-core.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "AAd",
       "returnExpr": "setupIModel",
       "runtimeSymbol": "setupIModel",
