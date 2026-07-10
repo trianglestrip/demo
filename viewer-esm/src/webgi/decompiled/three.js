@@ -18,6 +18,7 @@ export {
   Matrix4,
   Mesh,
   MeshBasicMaterial,
+  MeshDepthMaterial,
   MeshPhysicalMaterial,
   NormalBlending,
   OrthographicCamera,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-10T14:22:19.554Z",
+  "generatedAt": "2026-07-10T14:24:20.330Z",
   "counts": {
     "located": 568,
     "unlocated": 1
@@ -1320,15 +1320,15 @@
     },
     {
       "name": "DiamondMaterial",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "diamond-material.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "aFP",
       "returnExpr": "DiamondMaterial",
       "runtimeSymbol": "DiamondMaterial",
@@ -2830,13 +2830,13 @@
     },
     {
       "name": "NormalCaptureMaterial",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement",
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand",
       "internalAlias": "hws",
       "returnExpr": "NormalCaptureMaterial",
       "runtimeSymbol": "NormalCaptureMaterial",

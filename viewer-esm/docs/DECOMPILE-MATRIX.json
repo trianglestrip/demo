@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-07-10T14:22:10.228Z",
+  "generatedAt": "2026-07-10T14:24:11.002Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
-    "sourceCoveredCount": 23,
+    "sourceCoveredCount": 27,
     "statusCounts": {
-      "missing": 475,
-      "source-ready": 23,
+      "missing": 471,
+      "source-ready": 27,
       "readable-only": 71
     },
     "kindCounts": {
@@ -1006,13 +1006,13 @@
     },
     {
       "name": "FSShadowMaterial",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "FileTransferPlugin",
@@ -1495,13 +1495,13 @@
     },
     {
       "name": "LineMaterial",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "material",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "LineSegments2",
@@ -3276,13 +3276,13 @@
     },
     {
       "name": "base64ToArrayBuffer",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "rendering",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "basePlacements",
@@ -3486,13 +3486,13 @@
     },
     {
       "name": "combineDofShader",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "rendering",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "compress",
