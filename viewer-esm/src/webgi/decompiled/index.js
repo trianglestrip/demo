@@ -75,3 +75,4 @@ export * from './plugins/plugin-stubs.js';
 export * from './geometry/geometry-tools.js';
 export * from './media/recording.js';
 export * from './ui/presets.js';
+export * from './generated/remaining-stubs.js';

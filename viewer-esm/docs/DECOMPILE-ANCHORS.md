@@ -1,6 +1,6 @@
 # 导出锚点定位
 
-生成时间：2026-07-10T14:36:15.205Z
+生成时间：2026-07-10T14:37:43.509Z
 
 ## 统计
 
@@ -12,51 +12,6 @@
 
 | Priority | Export | Matrix | Anchor | Symbol | Line | Readable |
 |---:|---|---|---|---|---:|---|
-| 3 | `AssetManagerPlugin` | readable-only/plugin | located | `AssetManagerPlugin` | 17 | `asset-manager-plugin.js` |
-| 4 | `ACanvasRecorder` | missing/recording | located | `ACanvasRecorder` | 53994 |  |
-| 4 | `BackgroundPresetGroup` | missing/ui-preset | located | `BackgroundPresetGroup` | 19221 |  |
-| 4 | `BoxSelectionWidget` | missing/ui-preset | located | `BoxSelectionWidget` | 19786 |  |
-| 4 | `buildCSGMeshBSP` | missing/geometry-tools | located | `buildCSGMeshBSP` | 56851 |  |
-| 4 | `buildCSGMeshBVH` | missing/geometry-tools | located | `buildCSGMeshBVH` | 60362 |  |
-| 4 | `CanvasMediaRecorder` | missing/recording | located | `CanvasMediaRecorder` | 54092 |  |
-| 4 | `CanvasRecorder` | missing/recording | located | `CanvasRecorder` | 78994 |  |
-| 4 | `CanvasSnipper` | missing/recording | located | `CanvasSnipper` | 54752 |  |
-| 4 | `computeAverageGeometryNormal` | readable-only/geometry-tools | located | `computeAverageGeometryNormal` | 52798 | `css3d-renderer-plugin.js` |
-| 4 | `computeGeometryCenter` | readable-only/geometry-tools | located | `computeGeometryCenter` | 52807 | `css3d-renderer-plugin.js` |
-| 4 | `computeGeometrySize` | readable-only/geometry-tools | located | `computeGeometrySize` | 52816 | `css3d-renderer-plugin.js` |
-| 4 | `CSGPluginBase` | missing/geometry-tools | located | `CSGPluginBase` | 56702 |  |
-| 4 | `CSGPluginBSP` | missing/geometry-tools | located | `CSGPluginBSP` | 56867 |  |
-| 4 | `CSGPluginBVH` | missing/geometry-tools | located | `CSGPluginBVH` | 60381 |  |
-| 4 | `defaultPresets` | missing/ui-preset | located | `defaultPresets` | 79554 |  |
-| 4 | `deinterleaveGeometry` | missing/geometry-tools | located | `deinterleaveGeometry` | 4868 |  |
-| 4 | `EnvironmentPresetGroup` | missing/ui-preset | located | `EnvironmentPresetGroup` | 19232 |  |
-| 4 | `FFMPEGRecorder` | missing/recording | located | `FFMPEGRecorder` | 54202 |  |
-| 4 | `flattenUiConfig` | missing/ui-preset | located | `flattenUiConfig` | 75434 |  |
-| 4 | `generateUiConfig` | missing/ui-preset | located | `generateUiConfig` | 7094 |  |
-| 4 | `generateUiFolder` | missing/ui-preset | located | `generateUiFolder` | 7150 |  |
-| 4 | `htmlToCanvas` | missing/recording | located | `gt` | 4199 |  |
-| 4 | `iGeometryIgnoredUserData` | missing/geometry-tools | located | `iGeometryIgnoredUserData` | 6957 |  |
-| 4 | `imageDataToCanvas` | missing/recording | located | `at` | 4143 |  |
-| 4 | `ImageSequenceRecorder` | missing/recording | located | `ImageSequenceRecorder` | 54032 |  |
-| 4 | `imageToCanvas` | missing/recording | located | `te` | 4127 |  |
-| 4 | `LineGeometry` | missing/geometry-tools | located | `LineGeometry` | 15640 |  |
-| 4 | `LineSegmentsGeometry` | missing/geometry-tools | located | `LineSegmentsGeometry` | 15311 |  |
-| 4 | `makeSamplerUi` | missing/ui-preset | located | `makeSamplerUi` | 5392 |  |
-| 4 | `MaterialLibPresetGroupPresetGroup` | missing/ui-preset | located | `MaterialLibPresetGroupPresetGroup` | 19282 |  |
-| 4 | `ModelStagePresetGroup` | missing/ui-preset | located | `ModelStagePresetGroup` | 19262 |  |
-| 4 | `PluginPresetGroup` | missing/ui-preset | located | `PluginPresetGroup` | 19252 |  |
-| 4 | `PresetGroup` | missing/ui-preset | located | `PresetGroup` | 19197 |  |
-| 4 | `SelectionWidget` | missing/ui-preset | located | `SelectionWidget` | 19735 |  |
-| 4 | `setupModesUi` | missing/ui-preset | located | `setupModesUi` | 77277 |  |
-| 4 | `SimpleViewerUi` | missing/ui-preset | located | `SimpleViewerUi` | 76038 |  |
-| 4 | `SphereSelectionWidget` | missing/ui-preset | located | `SphereSelectionWidget` | 79164 |  |
-| 4 | `svgToCanvas` | missing/recording | located | `F` | 4179 |  |
-| 4 | `texImageToCanvas` | missing/recording | located | `texImageToCanvas` | 5579 |  |
-| 4 | `textureToCanvas` | missing/recording | located | `textureToCanvas` | 5573 |  |
-| 4 | `toIndexedGeometry` | missing/geometry-tools | located | `toIndexedGeometry` | 5388 |  |
-| 4 | `TubeShapeGeometry` | missing/geometry-tools | located | `TubeShapeGeometry` | 55456 |  |
-| 4 | `VJSONPresetGroup` | missing/ui-preset | located | `VJSONPresetGroup` | 19291 |  |
-| 4 | `WireframeGeometry2` | missing/geometry-tools | located | `WireframeGeometry2` | 19708 |  |
 | 5 | `absMax` | missing/utility | located | `yt` | 4208 |  |
 | 5 | `addBloomData` | readable-only/utility | located | `addBloomData` | 18217 | `bloom-plugin.js` |
 | 5 | `addEditorPlugins` | missing/utility | located | `addEditorPlugins` | 80489 |  |

@@ -1,13 +1,11 @@
 {
-  "generatedAt": "2026-07-10T14:36:06.051Z",
+  "generatedAt": "2026-07-10T14:37:34.341Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
-    "sourceCoveredCount": 238,
+    "sourceCoveredCount": 569,
     "statusCounts": {
-      "source-ready": 238,
-      "missing": 325,
-      "readable-only": 6
+      "source-ready": 569
     },
     "kindCounts": {
       "plugin": 120,
@@ -74,13 +72,13 @@
     },
     {
       "name": "ALL_WEBGI_EXTENSIONS",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AMaterialManager",
@@ -96,13 +94,13 @@
     },
     {
       "name": "ARPlacementBox",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ARPlugin",
@@ -116,13 +114,13 @@
     },
     {
       "name": "ARTouchInputHelper",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AShaderMaterial2",
@@ -172,13 +170,13 @@
     },
     {
       "name": "AmbientLight2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AnisotropyPlugin",
@@ -256,103 +254,103 @@
     },
     {
       "name": "AsyncCompress",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AsyncDecompress",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AsyncDeflate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AsyncGunzip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AsyncGzip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AsyncInflate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AsyncUnzipInflate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AsyncUnzlib",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AsyncZipDeflate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AsyncZlib",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "BackgroundPresetGroup",
@@ -388,13 +386,13 @@
     },
     {
       "name": "BeringRingAnimation",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "BlobLoader",
@@ -420,13 +418,13 @@
     },
     {
       "name": "Box3B",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "BoxSelectionWidget",
@@ -630,13 +628,13 @@
     },
     {
       "name": "Compress",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ContactShadowGroundPlugin",
@@ -650,13 +648,13 @@
     },
     {
       "name": "CoreEditorApp",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CoreViewerApp",
@@ -672,25 +670,25 @@
     },
     {
       "name": "CubeNormalsCaptureHelper",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [
         "cube-normals-capture-helper.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CustomAnimationHelper",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CustomAnimationHelperPlugin",
@@ -726,13 +724,13 @@
     },
     {
       "name": "Damper",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "DataUrlLoader",
@@ -758,33 +756,33 @@
     },
     {
       "name": "DecodeUTF8",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Decompress",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Deflate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "DepthOfFieldPass",
@@ -856,25 +854,25 @@
     },
     {
       "name": "DirectionalLight2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Dropzone",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [
         "dropzone-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "DropzonePlugin",
@@ -912,13 +910,13 @@
     },
     {
       "name": "EasingFunctions",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "EffectComposer2",
@@ -934,33 +932,33 @@
     },
     {
       "name": "EllipseCurve3D",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "EncodeUTF8",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "EncoderMethod",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "EnvironmentPresetGroup",
@@ -1068,13 +1066,13 @@
     },
     {
       "name": "FragmentClippingMode",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "FrameFadePlugin",
@@ -1155,13 +1153,13 @@
     },
     {
       "name": "GLTFExporterMaterialsVariantsExtensionExport",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GLTFKHRMaterialVariantsPlugin",
@@ -1187,15 +1185,15 @@
     },
     {
       "name": "GLTFMaterialsVariantsExtensionImport",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [
         "gltf-material-extension-imports.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GLTFMeshOptPlugin",
@@ -1231,13 +1229,13 @@
     },
     {
       "name": "GammaCorrectionExtension",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GammaCorrectionPlugin",
@@ -1317,13 +1315,13 @@
     },
     {
       "name": "Gunzip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "GyroInputDevice",
@@ -1337,13 +1335,13 @@
     },
     {
       "name": "Gzip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "HDRiGroundPlugin",
@@ -1389,13 +1387,13 @@
     },
     {
       "name": "Inflate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "InteractionPromptPlugin",
@@ -1409,13 +1407,13 @@
     },
     {
       "name": "KHR_TEXTURE_BASISU",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "KTX2LoadPlugin",
@@ -1475,13 +1473,13 @@
     },
     {
       "name": "Line2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "LineGeometry",
@@ -1505,13 +1503,13 @@
     },
     {
       "name": "LineSegments2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "LineSegmentsGeometry",
@@ -1635,13 +1633,13 @@
     },
     {
       "name": "MaterialPreviewGenerator",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "MeshBasicMaterial2",
@@ -1779,13 +1777,13 @@
     },
     {
       "name": "Object3DModel",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Object3DWidgetsPlugin",
@@ -1809,23 +1807,23 @@
     },
     {
       "name": "ObjectPicker",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ObjectProcessorMap",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ObjectRotationPlugin",
@@ -1925,13 +1923,13 @@
     },
     {
       "name": "PointLight2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "PointerLockControls2",
@@ -2008,13 +2006,13 @@
     },
     {
       "name": "RGBM16ColorSpace_",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "RainbowDiamondPlugin",
@@ -2028,13 +2026,13 @@
     },
     {
       "name": "RandomizedDirectionalLight",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "RandomizedDirectionalLightPlugin",
@@ -2050,13 +2048,13 @@
     },
     {
       "name": "Reflector2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "RendererUiPlugin",
@@ -2092,13 +2090,13 @@
     },
     {
       "name": "RootScene",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SSAOPlugin",
@@ -2136,13 +2134,13 @@
     },
     {
       "name": "SSContactShadows",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SSGIPlugin",
@@ -2268,13 +2266,13 @@
     },
     {
       "name": "ShadowMapBaker",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ShapeTubeExtrudePlugin",
@@ -2288,13 +2286,13 @@
     },
     {
       "name": "SimpleAssetList",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SimpleBackgroundEnvUiPlugin",
@@ -2308,13 +2306,13 @@
     },
     {
       "name": "SimpleDataSource",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SimpleEventDispatcher",
@@ -2408,13 +2406,13 @@
     },
     {
       "name": "SpotLight2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SwitchNodeBasePlugin",
@@ -2450,13 +2448,13 @@
     },
     {
       "name": "TextSVGOptions",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ThinFilmLayerPlugin",
@@ -2600,83 +2598,83 @@
     },
     {
       "name": "TweakpaneWrapper",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "UChartOptions",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "UPackOptions",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Uncharted2Tonemapping",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Unzip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "UnzipInflate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "UnzipPassThrough",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Unzlib",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "VJSONPresetGroup",
@@ -2690,13 +2688,13 @@
     },
     {
       "name": "VRPluginBasic",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "VariationConfiguratorEditorUiPlugin",
@@ -2840,13 +2838,13 @@
     },
     {
       "name": "Wireframe",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "WireframeGeometry2",
@@ -2870,23 +2868,23 @@
     },
     {
       "name": "Zip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ZipDeflate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ZipLoader",
@@ -2900,33 +2898,33 @@
     },
     {
       "name": "ZipPassThrough",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "compression",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Zlib",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "absMax",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "addBasePlugins",
@@ -2942,15 +2940,15 @@
     },
     {
       "name": "addBloomData",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [
         "bloom-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "addDracoLoader",
@@ -2964,13 +2962,13 @@
     },
     {
       "name": "addEditorPlugins",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "addGLTFExporter",
@@ -2994,13 +2992,13 @@
     },
     {
       "name": "addLUTData",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "addRGBELoader",
@@ -3014,213 +3012,213 @@
     },
     {
       "name": "addSSBevel",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "aesGcmDecrypt",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "aesGcmEncrypt",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "afterMain",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "afterRead",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "afterWrite",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "angle",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "animate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "animateAsync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "animateObject",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "animateSet",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "animateTarget",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "anticipate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "applyOffset",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "applyStyles",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "arrayBufferToBase64",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "arrow",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "attract",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "attractExpo",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "auto",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "autoCenterObject3D",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "autoGPUInstanceMeshes",
@@ -3236,43 +3234,43 @@
     },
     {
       "name": "autoScaleObject3D",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "backIn",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "backInOut",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "backOut",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "base64ToArrayBuffer",
@@ -3286,103 +3284,103 @@
     },
     {
       "name": "basePlacements",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "basicMaterialPropList",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "beforeMain",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "beforeRead",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "beforeWrite",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "blobToDataURL",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "bottom",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "bounceIn",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "bounceInOut",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "bounceOut",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "buildCSGMeshBSP",
@@ -3406,83 +3404,83 @@
     },
     {
       "name": "cLinearToRGBM",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "cRGBMToLinear",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "circIn",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "circInOut",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "circOut",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "clamp",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "clippingParents",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "colorToDataUrl",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "combineDofShader",
@@ -3496,23 +3494,23 @@
     },
     {
       "name": "compress",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "compressSync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "computeAverageGeometryNormal",
@@ -3528,13 +3526,13 @@
     },
     {
       "name": "computeEigenVectors",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "computeGeometryCenter",
@@ -3562,205 +3560,205 @@
     },
     {
       "name": "computeMikkTSpaceTangents",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "computeMorphedAttributes",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "computeOffsetMatrix",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "computeScreenSpaceBoundingBox",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "computeStyles",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "copyMaterialUserData",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "copyObject3DUserData",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "copyProps",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "copyTextureUserData",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createAnticipate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createAttractor",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createBackIn",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createDiv",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createExpoIn",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createGenericExtensionClass",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createIFrameCSS3DObject",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [
         "css3d-renderer-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createImage",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createPopper",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createPopperBase",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createPopperLite",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createRenderTargetKey",
@@ -3776,123 +3774,123 @@
     },
     {
       "name": "createScriptFromURL",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "createStyles",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "csgOperations",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "css",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "cubicBezier",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "dataTextureFromColor",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "dataTextureFromVec4",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "decay",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "decompress",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "decompressSync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "deepAccessObject",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "deepCloneAttribute",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "defaultPresets",
@@ -3906,43 +3904,43 @@
     },
     {
       "name": "deflate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "deflateSync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "degreesToRadians",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "deinterleaveAttribute",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "deinterleaveGeometry",
@@ -3966,163 +3964,163 @@
     },
     {
       "name": "deserializers",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "detectOverflow",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "diamondMaterialPropList",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "distance",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "downloadBlob",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "downloadFile",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "easeIn",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "easeInOut",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "easeOut",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "embedUrlRefs",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "end",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "envMapBackground",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "escapeRegExp",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "estimateBytesUsed",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "eventListeners",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "extractAnimationKey",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "flattenUiConfig",
@@ -4136,23 +4134,23 @@
     },
     {
       "name": "flip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "fontFormatExtensionMap",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "generateUiConfig",
@@ -4176,193 +4174,193 @@
     },
     {
       "name": "getFileHandle",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "getFilenameFromPath",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "getKeyByValue",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "getNewFileHandle",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "getOrCall",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "getPropertyDescriptor",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "getTexelDecoding",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "getTexelDecodingFunction",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "getTypedArray",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "getUrlQueryParam",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "glbEncryptionPreparser",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "glsl",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "gltfExporterMaterialsVariantsExtensionExport",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "gunzip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "gunzipSync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "gzip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "gzipSync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "hide",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "html",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "htmlToCanvas",
@@ -4376,23 +4374,23 @@
     },
     {
       "name": "htmlToPng",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "htmlToSvg",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "iGeometryIgnoredUserData",
@@ -4406,43 +4404,43 @@
     },
     {
       "name": "iMaterialIgnoredUserData",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "iModelIgnoredUserData",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "iTextureIgnoredUserData",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "imageBitmapToBase64",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "imageDataToCanvas",
@@ -4466,203 +4464,203 @@
     },
     {
       "name": "imageUrlToImageData",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "includesAll",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "inertia",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "inflate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "inflateSync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "interleaveAttributes",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "interpolate",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "isPoint",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "isPoint3D",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "isPropertyWritable",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "keyframes",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "khrMaterialsVariantsGLTF",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "left",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "lerpAngle",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "lerpAngle2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "linear",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "longestCommonPrefix",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "main",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "makeColorSvg",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "makeColorSvgCircle",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "makeSamplerUi",
@@ -4676,505 +4674,505 @@
     },
     {
       "name": "makeSetterFor",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "makeTextSvg",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "matDefine",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mergeAttributes",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mergeBufferAttributes",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mergeBufferGeometries",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mergeGeometries",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mergeGroups",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mergeVertices",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mirrorEasing",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mix",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mixColor",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mixComplex",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "mobileAndTabletCheck",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "modifierPhases",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "now",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "objectHasOwn",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "offset",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "onChange",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "onChange2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "onChange3",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "parseFileExtension",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "patchShaderEncodingSupport",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "pathJoin",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "physicalMaterialPropList",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "pipe",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "pivotToBBoxCenter",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "pivotToPoint",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "placements",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "pointFromVector",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "popper",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "popperGenerator",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "popperOffsets",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "prettyScrollbar",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "preventOverflow",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "processViewer",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "progress",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "radiansToDegrees",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "read",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "readFile",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "reference",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "remoteWorkerURL",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "removeDuplicateGeometries",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "replaceAll",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "reverseEasing",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "right",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "rotateDuplicatedMesh",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [
         "object-rotation-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "safeSetProperty",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "serializable",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "serialize",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "serializeObject",
@@ -5188,23 +5186,23 @@
     },
     {
       "name": "serializeTextureInExtras",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "serializers",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "setMeshGeometry",
@@ -5242,23 +5240,23 @@
     },
     {
       "name": "setUrlQueryParam",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "setupCoreWebGiViewer",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "setupIModel",
@@ -5274,13 +5272,13 @@
     },
     {
       "name": "setupModesStyles",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "setupModesUi",
@@ -5294,173 +5292,173 @@
     },
     {
       "name": "setupObject3dModel",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "setupSandboxWebGiEditor",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "shaderReplaceString",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "sign2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "slerp",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "smooth",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "smoothFrame",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "snap",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "snapObject",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "sphericalFromObject",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "spring",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "standardMaterialPropList",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "start",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "steps",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "strFromU8",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "strToU8",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "supportsRequestStreams",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "svgToCanvas",
@@ -5474,23 +5472,23 @@
     },
     {
       "name": "svgToPng",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "svgUrl",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "texImageToCanvas",
@@ -5504,13 +5502,13 @@
     },
     {
       "name": "textureDataToImageData",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "textureToCanvas",
@@ -5524,43 +5522,43 @@
     },
     {
       "name": "textureToDataUrl",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "timeout",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "toCreasedNormals",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "toDecimal",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "toIndexedGeometry",
@@ -5574,343 +5572,343 @@
     },
     {
       "name": "toTitleCase",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "top",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiButton",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiColor",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiConfig",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiDropdown",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiFolder",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiImage",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiInput",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiMonitor",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiPanel",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiSlider",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiToggle",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uiVector",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uniform",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "unzip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "unzipSync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "unzlib",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "unzlibSync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "uploadFile",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "vLinearToRGBM",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "vRGBMToLinear",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "variationPlacements",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "velocityPerFrame",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "velocityPerSecond",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "verifyPermission",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "viewport",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "wrap",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "write",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "writeFile",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "zip",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "zipSync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "zlib",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "zlibSync",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     }
   ]
 }
