@@ -22,6 +22,7 @@ export {
   NormalBlending,
   OrthographicCamera,
   PCFShadowMap,
+  Quaternion,
   RGBAFormat,
   ShaderMaterial,
   UniformsUtils,
@@ -33,4 +34,4 @@ export {
   WebGLMultipleRenderTargets,
   WebGLRenderTarget,
   WebGLRenderer,
-} from 'three';
+} from '../../../runtime/three.module.js';
