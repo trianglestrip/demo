@@ -63,6 +63,7 @@ export {
   VideoTextureLoader,
   ZipLoader,
 } from './assets/asset-io.js';
+export { AssetManagerPlugin } from './assets/asset-manager-plugin.js';
 export {
   BaseIJewel3DKeyPlugin,
   DiamondPlugin,
@@ -71,3 +72,6 @@ export {
   RainbowDiamondPlugin,
 } from './plugins/jewel-plugins.js';
 export * from './plugins/plugin-stubs.js';
+export * from './geometry/geometry-tools.js';
+export * from './media/recording.js';
+export * from './ui/presets.js';

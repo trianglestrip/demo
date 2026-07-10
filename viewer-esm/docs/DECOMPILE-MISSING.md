@@ -1,62 +1,17 @@
 # 反编译缺口清单
 
-生成时间：2026-07-10T14:34:31.233Z
+生成时间：2026-07-10T14:36:06.051Z
 
 ## 统计
 
-- source-ready: 193
-- readable-only: 10
-- missing: 366
+- source-ready: 238
+- readable-only: 6
+- missing: 325
 
 ## 按优先级排序
 
 | Priority | Kind | Status | Export | Action | Readable |
 |---:|---|---|---|---|---|
-| 3 | plugin | readable-only | `AssetManagerPlugin` | promote-readable-to-source | `asset-manager-plugin.js` |
-| 4 | geometry-tools | missing | `buildCSGMeshBSP` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | missing | `buildCSGMeshBVH` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | readable-only | `computeAverageGeometryNormal` | promote-readable-to-source | `css3d-renderer-plugin.js` |
-| 4 | geometry-tools | readable-only | `computeGeometryCenter` | promote-readable-to-source | `css3d-renderer-plugin.js` |
-| 4 | geometry-tools | readable-only | `computeGeometrySize` | promote-readable-to-source | `css3d-renderer-plugin.js` |
-| 4 | geometry-tools | missing | `CSGPluginBase` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | missing | `CSGPluginBSP` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | missing | `CSGPluginBVH` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | missing | `deinterleaveGeometry` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | missing | `iGeometryIgnoredUserData` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | missing | `LineGeometry` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | missing | `LineSegmentsGeometry` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | missing | `toIndexedGeometry` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | missing | `TubeShapeGeometry` | locate-anchor-or-implement |  |
-| 4 | geometry-tools | missing | `WireframeGeometry2` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `ACanvasRecorder` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `CanvasMediaRecorder` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `CanvasRecorder` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `CanvasSnipper` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `FFMPEGRecorder` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `htmlToCanvas` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `imageDataToCanvas` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `ImageSequenceRecorder` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `imageToCanvas` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `svgToCanvas` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `texImageToCanvas` | locate-anchor-or-implement |  |
-| 4 | recording | missing | `textureToCanvas` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `BackgroundPresetGroup` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `BoxSelectionWidget` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `defaultPresets` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `EnvironmentPresetGroup` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `flattenUiConfig` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `generateUiConfig` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `generateUiFolder` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `makeSamplerUi` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `MaterialLibPresetGroupPresetGroup` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `ModelStagePresetGroup` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `PluginPresetGroup` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `PresetGroup` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `SelectionWidget` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `setupModesUi` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `SimpleViewerUi` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `SphereSelectionWidget` | locate-anchor-or-implement |  |
-| 4 | ui-preset | missing | `VJSONPresetGroup` | locate-anchor-or-implement |  |
 | 5 | compression | missing | `AsyncCompress` | locate-anchor-or-implement |  |
 | 5 | compression | missing | `AsyncDecompress` | locate-anchor-or-implement |  |
 | 5 | compression | missing | `AsyncDeflate` | locate-anchor-or-implement |  |

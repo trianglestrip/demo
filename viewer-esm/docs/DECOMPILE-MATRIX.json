@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-10T14:34:31.233Z",
+  "generatedAt": "2026-07-10T14:36:06.051Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
-    "sourceCoveredCount": 193,
+    "sourceCoveredCount": 238,
     "statusCounts": {
-      "source-ready": 193,
-      "missing": 366,
-      "readable-only": 10
+      "source-ready": 238,
+      "missing": 325,
+      "readable-only": 6
     },
     "kindCounts": {
       "plugin": 120,
@@ -64,13 +64,13 @@
     },
     {
       "name": "ACanvasRecorder",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ALL_WEBGI_EXTENSIONS",
@@ -244,15 +244,15 @@
     },
     {
       "name": "AssetManagerPlugin",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "plugin",
-      "priority": 3,
+      "priority": 0,
       "readableFiles": [
         "asset-manager-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "AsyncCompress",
@@ -356,13 +356,13 @@
     },
     {
       "name": "BackgroundPresetGroup",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "BaseGroundPlugin",
@@ -430,43 +430,43 @@
     },
     {
       "name": "BoxSelectionWidget",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CSGPluginBSP",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CSGPluginBVH",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CSGPluginBase",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CSS3DRendererPlugin",
@@ -544,23 +544,23 @@
     },
     {
       "name": "CanvasMediaRecorder",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CanvasRecorder",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CanvasRecorderPlugin",
@@ -574,13 +574,13 @@
     },
     {
       "name": "CanvasSnipper",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CanvasSnipperPlugin",
@@ -964,13 +964,13 @@
     },
     {
       "name": "EnvironmentPresetGroup",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ExtrasUiPlugin",
@@ -996,13 +996,13 @@
     },
     {
       "name": "FFMPEGRecorder",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "FSShadowMaterial",
@@ -1369,13 +1369,13 @@
     },
     {
       "name": "ImageSequenceRecorder",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "Importer",
@@ -1485,13 +1485,13 @@
     },
     {
       "name": "LineGeometry",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "LineMaterial",
@@ -1515,13 +1515,13 @@
     },
     {
       "name": "LineSegmentsGeometry",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "LoadingScreenPlugin",
@@ -1581,13 +1581,13 @@
     },
     {
       "name": "MaterialLibPresetGroupPresetGroup",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "MaterialLibraryBasePlugin",
@@ -1691,13 +1691,13 @@
     },
     {
       "name": "ModelStagePresetGroup",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "MouseInputDevice",
@@ -1915,13 +1915,13 @@
     },
     {
       "name": "PluginPresetGroup",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "PointLight2",
@@ -1975,13 +1975,13 @@
     },
     {
       "name": "PresetGroup",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "PresetLibraryPlugin",
@@ -2222,13 +2222,13 @@
     },
     {
       "name": "SelectionWidget",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ShaderMaterial2",
@@ -2368,13 +2368,13 @@
     },
     {
       "name": "SimpleViewerUi",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SimplifyModifierPlugin",
@@ -2398,13 +2398,13 @@
     },
     {
       "name": "SphereSelectionWidget",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "SpotLight2",
@@ -2580,13 +2580,13 @@
     },
     {
       "name": "TubeShapeGeometry",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "TweakpaneUiPlugin",
@@ -2680,13 +2680,13 @@
     },
     {
       "name": "VJSONPresetGroup",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "VRPluginBasic",
@@ -2850,13 +2850,13 @@
     },
     {
       "name": "WireframeGeometry2",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "XAtlasPlugin",
@@ -3386,23 +3386,23 @@
     },
     {
       "name": "buildCSGMeshBSP",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "buildCSGMeshBVH",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "cLinearToRGBM",
@@ -3516,15 +3516,15 @@
     },
     {
       "name": "computeAverageGeometryNormal",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [
         "css3d-renderer-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "computeEigenVectors",
@@ -3538,27 +3538,27 @@
     },
     {
       "name": "computeGeometryCenter",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [
         "css3d-renderer-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "computeGeometrySize",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [
         "css3d-renderer-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "computeMikkTSpaceTangents",
@@ -3896,13 +3896,13 @@
     },
     {
       "name": "defaultPresets",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "deflate",
@@ -3946,13 +3946,13 @@
     },
     {
       "name": "deinterleaveGeometry",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "deserializeObject",
@@ -4126,13 +4126,13 @@
     },
     {
       "name": "flattenUiConfig",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "flip",
@@ -4156,23 +4156,23 @@
     },
     {
       "name": "generateUiConfig",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "generateUiFolder",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "getFileHandle",
@@ -4366,13 +4366,13 @@
     },
     {
       "name": "htmlToCanvas",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "htmlToPng",
@@ -4396,13 +4396,13 @@
     },
     {
       "name": "iGeometryIgnoredUserData",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "iMaterialIgnoredUserData",
@@ -4446,23 +4446,23 @@
     },
     {
       "name": "imageDataToCanvas",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "imageToCanvas",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "imageUrlToImageData",
@@ -4666,13 +4666,13 @@
     },
     {
       "name": "makeSamplerUi",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "makeSetterFor",
@@ -5284,13 +5284,13 @@
     },
     {
       "name": "setupModesUi",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "ui-preset",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "setupObject3dModel",
@@ -5464,13 +5464,13 @@
     },
     {
       "name": "svgToCanvas",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "svgToPng",
@@ -5494,13 +5494,13 @@
     },
     {
       "name": "texImageToCanvas",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "textureDataToImageData",
@@ -5514,13 +5514,13 @@
     },
     {
       "name": "textureToCanvas",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "recording",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "textureToDataUrl",
@@ -5564,13 +5564,13 @@
     },
     {
       "name": "toIndexedGeometry",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "geometry-tools",
-      "priority": 4,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "toTitleCase",
