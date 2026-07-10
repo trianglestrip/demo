@@ -1,0 +1,5916 @@
+{
+  "generatedAt": "2026-07-10T14:07:18.573Z",
+  "meta": {
+    "webgiExportCount": 569,
+    "readableCoveredCount": 89,
+    "sourceCoveredCount": 17,
+    "statusCounts": {
+      "missing": 476,
+      "readable-only": 76,
+      "source-ready": 17
+    },
+    "kindCounts": {
+      "plugin": 120,
+      "recording": 12,
+      "utility": 322,
+      "material": 12,
+      "pass": 4,
+      "asset-io": 25,
+      "compression": 20,
+      "ui-preset": 18,
+      "rendering": 3,
+      "geometry-tools": 16,
+      "controls": 13,
+      "viewer-core": 4
+    },
+    "runtimeUsesBundle": true,
+    "uniqueFiles": 74,
+    "registryAnchoredSlices": 74,
+    "threeAliases": {
+      "generatedAt": "2026-07-10T12:12:42.735Z",
+      "moduleId": "848",
+      "exportCount": 418,
+      "resolvedCount": 418,
+      "unresolvedCount": 0
+    },
+    "webgiOnlyMeta": {
+      "totalExports": 994,
+      "webgiCount": 569,
+      "filteredThreeReexports": 398,
+      "filteredThreeConstants": 15,
+      "ambiguousCount": 12
+    }
+  },
+  "matrix": [
+    {
+      "name": "AAssetManagerProcessStatePlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ACameraControlsPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ACanvasRecorder",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ALL_WEBGI_EXTENSIONS",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AMaterialManager",
+      "status": "readable-only",
+      "kind": "material",
+      "priority": 1,
+      "readableFiles": [
+        "material-core.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "ARPlacementBox",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ARPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ARTouchInputHelper",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AShaderMaterial2",
+      "status": "source-ready",
+      "kind": "material",
+      "priority": 0,
+      "readableFiles": [
+        "material-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "AViewerPlugin",
+      "status": "source-ready",
+      "kind": "plugin",
+      "priority": 0,
+      "readableFiles": [
+        "plugin-base-class.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "AWSClientPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AddBlendPass",
+      "status": "readable-only",
+      "kind": "pass",
+      "priority": 2,
+      "readableFiles": [
+        "depth-of-field-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "AmbientLight2",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AnisotropyPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "anisotropy-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "AssetExporter",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AssetExporterPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AssetImporter",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AssetManagerBasicPopupPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AssetManagerLoadingBarPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AssetManagerPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "asset-manager-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "AsyncCompress",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AsyncDecompress",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AsyncDeflate",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AsyncGunzip",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AsyncGzip",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AsyncInflate",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AsyncUnzipInflate",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AsyncUnzlib",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AsyncZipDeflate",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "AsyncZlib",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "BackgroundPresetGroup",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "BaseGroundPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "BaseRenderer",
+      "status": "source-ready",
+      "kind": "rendering",
+      "priority": 0,
+      "readableFiles": [
+        "webgl-renderer-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "BeringRingAnimation",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "BlobLoader",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "BloomPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "bloom-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "Box3B",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "BoxSelectionWidget",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CSGPluginBSP",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CSGPluginBVH",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CSGPluginBase",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CSS3DRendererPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "css3d-renderer-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "CameraController",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CameraUiPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CameraView",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CameraViewControlPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CameraViewPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "camera-view-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "CannonPhysicsPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CanvasMediaRecorder",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CanvasRecorder",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CanvasRecorderPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CanvasSnipper",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CanvasSnipperPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ChromaticAberrationPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "chromatic-aberration-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "ClearcoatTintPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "clearcoat-tint-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "CombinedPostPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "combined-post-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "Compress",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ContactShadowGroundPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CoreEditorApp",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CoreViewerApp",
+      "status": "readable-only",
+      "kind": "viewer-core",
+      "priority": 1,
+      "readableFiles": [
+        "core-viewer-app.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "CubeNormalsCaptureHelper",
+      "status": "readable-only",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [
+        "cube-normals-capture-helper.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "CustomAnimationHelper",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CustomAnimationHelperPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "CustomBumpMapPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "custom-bump-map-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "DRACOLoader2",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Damper",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "DataUrlLoader",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "DebugPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "debug-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "DecodeUTF8",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Decompress",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Deflate",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "DepthOfFieldPass",
+      "status": "readable-only",
+      "kind": "pass",
+      "priority": 2,
+      "readableFiles": [
+        "depth-of-field-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "DepthOfFieldPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "depth-of-field-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "DeviceOrientationControls2",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "DeviceOrientationControlsPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "DiamondMaterial",
+      "status": "readable-only",
+      "kind": "material",
+      "priority": 1,
+      "readableFiles": [
+        "diamond-material.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "DiamondPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 2,
+      "readableFiles": [
+        "diamond-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "DirectionalLight2",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Dropzone",
+      "status": "readable-only",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [
+        "dropzone-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "DropzonePlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "dropzone-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "EXRExporter2",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "EXRLoadPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "exr-load-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "EasingFunctions",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "EffectComposer2",
+      "status": "source-ready",
+      "kind": "utility",
+      "priority": 0,
+      "readableFiles": [
+        "webgl-postprocessing-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "EllipseCurve3D",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "EncodeUTF8",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "EncoderMethod",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "EnvironmentPresetGroup",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ExtrasUiPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "FBXLoadPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "fbx-load-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "FFMPEGRecorder",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "FSShadowMaterial",
+      "status": "missing",
+      "kind": "material",
+      "priority": 1,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "FileTransferPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "FilmicGrainPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "filmic-grain-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "FirstPersonControls2",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "FirstPersonControlsPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "FragmentClippingExtensionPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "FragmentClippingMode",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "FrameFadePlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "depth-of-field-plugin.js",
+        "frame-fade-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "FullScreenPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "fullscreen-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "GBufferPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "gbuffer-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "GLTFAnimationPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GLTFDracoExportPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GLTFDracoExporter",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GLTFExporter2",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GLTFExporterMaterialsVariantsExtensionExport",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GLTFKHRMaterialVariantsPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "gltf-material-variants-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "GLTFLoader2",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GLTFMaterialsVariantsExtensionImport",
+      "status": "readable-only",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [
+        "gltf-material-extension-imports.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "GLTFMeshOptPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "gltf-meshopt-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "GLTFSpecGlossinessConverterPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GLTFWriter2",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GammaCorrectionExtension",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GammaCorrectionPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GemEnvironmentPresetGroup",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GemRefractionPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 2,
+      "readableFiles": [
+        "gem-refraction-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "GenericBlendTexturePass",
+      "status": "missing",
+      "kind": "pass",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GenericFilterPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "generic-filter-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "GeometryGeneratorPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GroundPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "ground-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "Gunzip",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "GyroInputDevice",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Gzip",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "HDRiGroundPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "hdri-ground-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "HierarchyUiPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ImageSequenceRecorder",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Importer",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Inflate",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "InteractionPromptPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "KHR_TEXTURE_BASISU",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "KTX2LoadPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "ktx2-load-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "KTXLoadPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "LUTPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "lut-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "LayeredMaterialPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "layered-material-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "LightsUiPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Line2",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "LineGeometry",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "LineMaterial",
+      "status": "missing",
+      "kind": "material",
+      "priority": 1,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "LineSegments2",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "LineSegmentsGeometry",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "LoadingScreenPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "MTLLoader2",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "MaterialConfiguratorBasePlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "material-configurator-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "MaterialConfiguratorPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "material-configurator-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "MaterialExtender",
+      "status": "source-ready",
+      "kind": "material",
+      "priority": 0,
+      "readableFiles": [
+        "material-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "MaterialLibPresetGroupPresetGroup",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "MaterialLibraryBasePlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "MaterialLibraryPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "material-library-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "MaterialManager",
+      "status": "readable-only",
+      "kind": "material",
+      "priority": 1,
+      "readableFiles": [
+        "material-core.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "MaterialPresetPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "MaterialPreviewGenerator",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "MeshBasicMaterial2",
+      "status": "readable-only",
+      "kind": "material",
+      "priority": 1,
+      "readableFiles": [
+        "material-core.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "MeshOptSimplifyModifierPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "MeshStandardMaterial2",
+      "status": "readable-only",
+      "kind": "material",
+      "priority": 1,
+      "readableFiles": [
+        "material-core.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "ModelStagePlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "model-stage-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "ModelStagePresetGroup",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "MouseInputDevice",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "MultiFilterPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "extension-plugin-base.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "NoiseBumpMaterialPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "noise-bump-material-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "NormalBufferPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "normal-buffer-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "NormalCaptureMaterial",
+      "status": "missing",
+      "kind": "material",
+      "priority": 1,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "OBJLoader2",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ObjMtlLoadPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "obj-mtl-load-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "Object3DModel",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Object3DWidgetsPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ObjectLoader2",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ObjectPicker",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ObjectProcessorMap",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ObjectRotationPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "object-rotation-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "OrbitControls2",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "OrbitControls3",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "OutlinePlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "PMREMGeneratorPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "pmrem-generator-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "ParallaxCameraControllerPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ParallaxMappingPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "PickingPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "picking-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "PluginPresetGroup",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "PointLight2",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "PointerLockControls2",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "PointerLockControlsPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "PopmotionPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "PosePlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "PresetGroup",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "PresetLibraryPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ProgressivePlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "depth-of-field-plugin.js",
+        "progressive-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "RGBM16ColorSpace_",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "RainbowDiamondPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "RandomizedDirectionalLight",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "RandomizedDirectionalLightPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "randomized-directional-light-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "Reflector2",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "RendererUiPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Rhino3dmLoadPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "rhino3dm-load-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "Rhino3dmLoader2",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "RootScene",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SSAOPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "ssao-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "SSBevelPass",
+      "status": "missing",
+      "kind": "pass",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SSBevelPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "ss-bevel-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "SSContactShadows",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SSGIPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "ssgi-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "SSRPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "ssr-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "STLLoadPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "stl-load-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "SceneCamerasUiPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SceneLoopPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ScrollableCameraViewPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ScrollableCameraViewPreviewPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SelectionWidget",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ShaderMaterial2",
+      "status": "source-ready",
+      "kind": "material",
+      "priority": 0,
+      "readableFiles": [
+        "material-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "ShaderMaterialEncodingSupport",
+      "status": "source-ready",
+      "kind": "utility",
+      "priority": 0,
+      "readableFiles": [
+        "material-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "ShaderPass2",
+      "status": "source-ready",
+      "kind": "utility",
+      "priority": 0,
+      "readableFiles": [
+        "shader-pass2.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "ShadowMapBaker",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ShapeTubeExtrudePlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SimpleAssetList",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SimpleBackgroundEnvUiPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SimpleDataSource",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SimpleEventDispatcher",
+      "status": "source-ready",
+      "kind": "utility",
+      "priority": 0,
+      "readableFiles": [],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "SimpleJSONExporter",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SimpleJSONLoader",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SimpleTextExporter",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SimpleTextPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SimpleViewerUi",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SimplifyModifierPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SnowFallPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SphereSelectionWidget",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SpotLight2",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SwitchNodeBasePlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "SwitchNodePlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "TemporalAAPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "temporal-aa-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "TextSVGOptions",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ThinFilmLayerPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "thin-film-layer-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "ThreeMaterialLoader",
+      "status": "readable-only",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [
+        "three-material-loader.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "TonemapPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "tonemap-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "TrackballControlsPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "TransformAnimationPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "animation-camera-utility-plugins.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "TransformControls",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "TransformControls2",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "TransformControlsGizmo",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "TransformControlsPlane",
+      "status": "missing",
+      "kind": "controls",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "TransfrSharePlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "TriplanarUVMappingPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "triplanar-uv-mapping-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "TubeShapeGeometry",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "TweakpaneUiPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "TweakpaneWrapper",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "UChartOptions",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "UPackOptions",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Uncharted2Tonemapping",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Unzip",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "UnzipInflate",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "UnzipPassThrough",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Unzlib",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "VJSONPresetGroup",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "VRPluginBasic",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "VariationConfiguratorEditorUiPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "VariationConfiguratorGridUiPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "VariationConfiguratorPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "VelocityBufferPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "velocity-buffer-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "VideoTextureLoader",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ViewerApp",
+      "status": "readable-only",
+      "kind": "viewer-core",
+      "priority": 1,
+      "readableFiles": [
+        "viewer-app.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "ViewerState",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "VignettePlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "vignette-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "VirtualCamerasPlugin",
+      "status": "readable-only",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [
+        "animation-camera-utility-plugins.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "WatchHandsPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "WaveGroundPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "WebGiViewerElement",
+      "status": "readable-only",
+      "kind": "viewer-core",
+      "priority": 1,
+      "readableFiles": [
+        "webgi-viewer-element.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "WindowiseDialogPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Wireframe",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "WireframeGeometry2",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "XAtlasPlugin",
+      "status": "missing",
+      "kind": "plugin",
+      "priority": 3,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Zip",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ZipDeflate",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ZipLoader",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "ZipPassThrough",
+      "status": "missing",
+      "kind": "compression",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "Zlib",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "absMax",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "addBasePlugins",
+      "status": "readable-only",
+      "kind": "viewer-core",
+      "priority": 1,
+      "readableFiles": [
+        "add-base-plugins.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "addBloomData",
+      "status": "readable-only",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [
+        "bloom-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "addDracoLoader",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "addEditorPlugins",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "addGLTFExporter",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "addGLTFLoader",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "addLUTData",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "addRGBELoader",
+      "status": "missing",
+      "kind": "asset-io",
+      "priority": 2,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "addSSBevel",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "aesGcmDecrypt",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "aesGcmEncrypt",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "afterMain",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "afterRead",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "afterWrite",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "angle",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "animate",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "animateAsync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "animateObject",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "animateSet",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "animateTarget",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "anticipate",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "applyOffset",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "applyStyles",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "arrayBufferToBase64",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "arrow",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "attract",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "attractExpo",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "auto",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "autoCenterObject3D",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "autoGPUInstanceMeshes",
+      "status": "source-ready",
+      "kind": "utility",
+      "priority": 0,
+      "readableFiles": [
+        "webgl-renderer-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "autoScaleObject3D",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "backIn",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "backInOut",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "backOut",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "base64ToArrayBuffer",
+      "status": "missing",
+      "kind": "rendering",
+      "priority": 1,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "basePlacements",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "basicMaterialPropList",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "beforeMain",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "beforeRead",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "beforeWrite",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "blobToDataURL",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "bottom",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "bounceIn",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "bounceInOut",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "bounceOut",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "buildCSGMeshBSP",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "buildCSGMeshBVH",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "cLinearToRGBM",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "cRGBMToLinear",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "circIn",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "circInOut",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "circOut",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "clamp",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "clippingParents",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "colorToDataUrl",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "combineDofShader",
+      "status": "missing",
+      "kind": "rendering",
+      "priority": 1,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "compress",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "compressSync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "computeAverageGeometryNormal",
+      "status": "readable-only",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [
+        "css3d-renderer-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "computeEigenVectors",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "computeGeometryCenter",
+      "status": "readable-only",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [
+        "css3d-renderer-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "computeGeometrySize",
+      "status": "readable-only",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [
+        "css3d-renderer-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "computeMikkTSpaceTangents",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "computeMorphedAttributes",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "computeOffsetMatrix",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "computeScreenSpaceBoundingBox",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "computeStyles",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "copyMaterialUserData",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "copyObject3DUserData",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "copyProps",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "copyTextureUserData",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createAnticipate",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createAttractor",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createBackIn",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createDiv",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createExpoIn",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createGenericExtensionClass",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createIFrameCSS3DObject",
+      "status": "readable-only",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [
+        "css3d-renderer-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "createImage",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createPopper",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createPopperBase",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createPopperLite",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createRenderTargetKey",
+      "status": "source-ready",
+      "kind": "utility",
+      "priority": 0,
+      "readableFiles": [
+        "webgl-renderer-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "createScriptFromURL",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "createStyles",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "csgOperations",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "css",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "cubicBezier",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "dataTextureFromColor",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "dataTextureFromVec4",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "decay",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "decompress",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "decompressSync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "deepAccessObject",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "deepCloneAttribute",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "defaultPresets",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "deflate",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "deflateSync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "degreesToRadians",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "deinterleaveAttribute",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "deinterleaveGeometry",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "deserializeObject",
+      "status": "source-ready",
+      "kind": "utility",
+      "priority": 0,
+      "readableFiles": [],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "deserializers",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "detectOverflow",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "diamondMaterialPropList",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "distance",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "downloadBlob",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "downloadFile",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "easeIn",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "easeInOut",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "easeOut",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "embedUrlRefs",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "end",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "envMapBackground",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "escapeRegExp",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "estimateBytesUsed",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "eventListeners",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "extractAnimationKey",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "flattenUiConfig",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "flip",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "fontFormatExtensionMap",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "generateUiConfig",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "generateUiFolder",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "getFileHandle",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "getFilenameFromPath",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "getKeyByValue",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "getNewFileHandle",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "getOrCall",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "getPropertyDescriptor",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "getTexelDecoding",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "getTexelDecodingFunction",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "getTypedArray",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "getUrlQueryParam",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "glbEncryptionPreparser",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "glsl",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "gltfExporterMaterialsVariantsExtensionExport",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "gunzip",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "gunzipSync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "gzip",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "gzipSync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "hide",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "html",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "htmlToCanvas",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "htmlToPng",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "htmlToSvg",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "iGeometryIgnoredUserData",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "iMaterialIgnoredUserData",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "iModelIgnoredUserData",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "iTextureIgnoredUserData",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "imageBitmapToBase64",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "imageDataToCanvas",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "imageToCanvas",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "imageUrlToImageData",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "includesAll",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "inertia",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "inflate",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "inflateSync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "interleaveAttributes",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "interpolate",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "isPoint",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "isPoint3D",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "isPropertyWritable",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "keyframes",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "khrMaterialsVariantsGLTF",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "left",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "lerpAngle",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "lerpAngle2",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "linear",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "longestCommonPrefix",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "main",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "makeColorSvg",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "makeColorSvgCircle",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "makeSamplerUi",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "makeSetterFor",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "makeTextSvg",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "matDefine",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mergeAttributes",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mergeBufferAttributes",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mergeBufferGeometries",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mergeGeometries",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mergeGroups",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mergeVertices",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mirrorEasing",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mix",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mixColor",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mixComplex",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "mobileAndTabletCheck",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "modifierPhases",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "now",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "objectHasOwn",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "offset",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "onChange",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "onChange2",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "onChange3",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "parseFileExtension",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "patchShaderEncodingSupport",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "pathJoin",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "physicalMaterialPropList",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "pipe",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "pivotToBBoxCenter",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "pivotToPoint",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "placements",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "pointFromVector",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "popper",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "popperGenerator",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "popperOffsets",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "prettyScrollbar",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "preventOverflow",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "processViewer",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "progress",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "radiansToDegrees",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "read",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "readFile",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "reference",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "remoteWorkerURL",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "removeDuplicateGeometries",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "replaceAll",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "reverseEasing",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "right",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "rotateDuplicatedMesh",
+      "status": "readable-only",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [
+        "object-rotation-plugin.js"
+      ],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
+    },
+    {
+      "name": "safeSetProperty",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "serializable",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "serialize",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "serializeObject",
+      "status": "source-ready",
+      "kind": "utility",
+      "priority": 0,
+      "readableFiles": [],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "serializeTextureInExtras",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "serializers",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "setMeshGeometry",
+      "status": "source-ready",
+      "kind": "geometry-tools",
+      "priority": 0,
+      "readableFiles": [
+        "webgl-renderer-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "setMeshMaterial",
+      "status": "source-ready",
+      "kind": "material",
+      "priority": 0,
+      "readableFiles": [
+        "webgl-renderer-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "setThreeRendererMode",
+      "status": "source-ready",
+      "kind": "utility",
+      "priority": 0,
+      "readableFiles": [],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "setUrlQueryParam",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "setupCoreWebGiViewer",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "setupIModel",
+      "status": "source-ready",
+      "kind": "utility",
+      "priority": 0,
+      "readableFiles": [
+        "webgl-renderer-core.js"
+      ],
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
+    },
+    {
+      "name": "setupModesStyles",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "setupModesUi",
+      "status": "missing",
+      "kind": "ui-preset",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "setupObject3dModel",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "setupSandboxWebGiEditor",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "shaderReplaceString",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "sign2",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "slerp",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "smooth",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "smoothFrame",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "snap",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "snapObject",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "sphericalFromObject",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "spring",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "standardMaterialPropList",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "start",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "steps",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "strFromU8",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "strToU8",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "supportsRequestStreams",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "svgToCanvas",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "svgToPng",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "svgUrl",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "texImageToCanvas",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "textureDataToImageData",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "textureToCanvas",
+      "status": "missing",
+      "kind": "recording",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "textureToDataUrl",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "timeout",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "toCreasedNormals",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "toDecimal",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "toIndexedGeometry",
+      "status": "missing",
+      "kind": "geometry-tools",
+      "priority": 4,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "toTitleCase",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "top",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiButton",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiColor",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiConfig",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiDropdown",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiFolder",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiImage",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiInput",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiMonitor",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiPanel",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiSlider",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiToggle",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uiVector",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uniform",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "unzip",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "unzipSync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "unzlib",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "unzlibSync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "uploadFile",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "vLinearToRGBM",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "vRGBMToLinear",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "variationPlacements",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "velocityPerFrame",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "velocityPerSecond",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "verifyPermission",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "viewport",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "wrap",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "write",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "writeFile",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "zip",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "zipSync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "zlib",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    },
+    {
+      "name": "zlibSync",
+      "status": "missing",
+      "kind": "utility",
+      "priority": 5,
+      "readableFiles": [],
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
+    }
+  ]
+}

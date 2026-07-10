@@ -14,6 +14,7 @@
     "rename-readable": "node scripts/rename-readable.mjs",
     "annotate-generic": "node scripts/annotate-generic.mjs",
     "generate-plugin-graph": "node scripts/generate-plugin-graph.mjs",
-    "analyze-decompile-coverage": "node scripts/analyze-decompile-coverage.mjs"
+    "analyze-decompile-coverage": "node scripts/analyze-decompile-coverage.mjs",
+    "locate-export-anchors": "node scripts/locate-export-anchors.mjs"
   }
 }

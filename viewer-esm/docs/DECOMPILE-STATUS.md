@@ -1,8 +1,10 @@
 # 完全反编译状态
-生成时间：2026-07-10T12:54:07.761Z
+生成时间：2026-07-10T14:07:18.573Z
 ## 当前结论
 - 当前运行时仍依赖本机 `webgi` importmap，也就是 `/runtime/webgi-bundle.mjs`。尚未完全源码化。
 - WebGI 专属导出：89/569 已在 unique readable 切片中找到同名声明，覆盖率 15.6%。
+- 本机源码导出覆盖：17/569，覆盖率 3.0%。
+- 状态分布：source-ready=17, readable-only=76, missing=476。
 - unique readable 切片：74 个。
 - registry 锚点切片：74 个。
 - Three alias：418/418 已解析，未解析 0。
@@ -15,83 +17,53 @@
 - Three.js 可替换为明确版本的本机/npm Three，WebGI 对 Three 的 patch 都有源码实现。
 - jewel/diamond 渲染、loader/exporter、material manager、renderer pass pipeline 有页面级验证。
 ## 高优先级缺口
-- AAssetManagerProcessStatePlugin
-- ACameraControlsPlugin
-- ARPlugin
-- AWSClientPlugin
-- AssetExporterPlugin
-- AssetManagerBasicPopupPlugin
-- AssetManagerLoadingBarPlugin
-- BaseGroundPlugin
-- CameraUiPlugin
-- CameraViewControlPlugin
-- CannonPhysicsPlugin
-- CanvasRecorderPlugin
-- CanvasSnipperPlugin
-- ContactShadowGroundPlugin
-- CustomAnimationHelperPlugin
-- DRACOLoader2
-- DeviceOrientationControlsPlugin
-- EXRExporter2
-- ExtrasUiPlugin
-- FSShadowMaterial
-- FileTransferPlugin
-- FirstPersonControlsPlugin
-- FragmentClippingExtensionPlugin
-- GLTFAnimationPlugin
-- GLTFDracoExportPlugin
-- GLTFExporter2
-- GLTFLoader2
-- GLTFSpecGlossinessConverterPlugin
-- GammaCorrectionPlugin
-- GenericBlendTexturePass
-- GeometryGeneratorPlugin
-- HierarchyUiPlugin
-- InteractionPromptPlugin
-- KTXLoadPlugin
-- LightsUiPlugin
-- LineMaterial
-- LoadingScreenPlugin
-- MTLLoader2
-- MaterialLibraryBasePlugin
-- MaterialPresetPlugin
-- MeshOptSimplifyModifierPlugin
-- NormalCaptureMaterial
-- OBJLoader2
-- Object3DWidgetsPlugin
-- ObjectLoader2
-- OutlinePlugin
-- ParallaxCameraControllerPlugin
-- ParallaxMappingPlugin
-- PointerLockControlsPlugin
-- PopmotionPlugin
-- PosePlugin
-- PresetLibraryPlugin
-- RainbowDiamondPlugin
-- RendererUiPlugin
-- Rhino3dmLoader2
-- SSBevelPass
-- SceneCamerasUiPlugin
-- SceneLoopPlugin
-- ScrollableCameraViewPlugin
-- ScrollableCameraViewPreviewPlugin
-- ShapeTubeExtrudePlugin
-- SimpleBackgroundEnvUiPlugin
-- SimpleTextPlugin
-- SimplifyModifierPlugin
-- SnowFallPlugin
-- SwitchNodeBasePlugin
-- SwitchNodePlugin
-- TrackballControlsPlugin
-- TransfrSharePlugin
-- TweakpaneUiPlugin
-- VariationConfiguratorEditorUiPlugin
-- VariationConfiguratorGridUiPlugin
-- VariationConfiguratorPlugin
-- WatchHandsPlugin
-- WaveGroundPlugin
-- WindowiseDialogPlugin
-- XAtlasPlugin
+- AMaterialManager (material, readable-only, p1)
+- DiamondMaterial (material, readable-only, p1)
+- FSShadowMaterial (material, missing, p1)
+- LineMaterial (material, missing, p1)
+- MaterialManager (material, readable-only, p1)
+- MeshBasicMaterial2 (material, readable-only, p1)
+- MeshStandardMaterial2 (material, readable-only, p1)
+- NormalCaptureMaterial (material, missing, p1)
+- base64ToArrayBuffer (rendering, missing, p1)
+- combineDofShader (rendering, missing, p1)
+- addBasePlugins (viewer-core, readable-only, p1)
+- CoreViewerApp (viewer-core, readable-only, p1)
+- ViewerApp (viewer-core, readable-only, p1)
+- WebGiViewerElement (viewer-core, readable-only, p1)
+- addDracoLoader (asset-io, missing, p2)
+- addGLTFExporter (asset-io, missing, p2)
+- addGLTFLoader (asset-io, missing, p2)
+- addRGBELoader (asset-io, missing, p2)
+- AssetExporter (asset-io, missing, p2)
+- AssetImporter (asset-io, missing, p2)
+- BlobLoader (asset-io, missing, p2)
+- DataUrlLoader (asset-io, missing, p2)
+- DRACOLoader2 (asset-io, missing, p2)
+- EXRExporter2 (asset-io, missing, p2)
+- GLTFDracoExporter (asset-io, missing, p2)
+- GLTFExporter2 (asset-io, missing, p2)
+- GLTFLoader2 (asset-io, missing, p2)
+- GLTFWriter2 (asset-io, missing, p2)
+- Importer (asset-io, missing, p2)
+- MTLLoader2 (asset-io, missing, p2)
+- ObjectLoader2 (asset-io, missing, p2)
+- OBJLoader2 (asset-io, missing, p2)
+- Rhino3dmLoader2 (asset-io, missing, p2)
+- SimpleJSONExporter (asset-io, missing, p2)
+- SimpleJSONLoader (asset-io, missing, p2)
+- SimpleTextExporter (asset-io, missing, p2)
+- ThreeMaterialLoader (asset-io, readable-only, p2)
+- VideoTextureLoader (asset-io, missing, p2)
+- ZipLoader (asset-io, missing, p2)
+- AddBlendPass (pass, readable-only, p2)
+- DepthOfFieldPass (pass, readable-only, p2)
+- GenericBlendTexturePass (pass, missing, p2)
+- SSBevelPass (pass, missing, p2)
+- DiamondPlugin (plugin, readable-only, p2)
+- GemRefractionPlugin (plugin, readable-only, p2)
+- RainbowDiamondPlugin (plugin, missing, p2)
+- GemEnvironmentPresetGroup (ui-preset, missing, p2)
 ## 已有同名声明的 WebGI 导出样例
 - AMaterialManager: material-core.js
 - AShaderMaterial2: material-core.js
@@ -189,5 +161,9 @@
 4. 最后迁移后处理插件和 UI/loader 插件，逐步缩小 `webgi-bundle.mjs` 使用面。
 ## 本机源码化进展
 - 本机源码导出入口：`src/webgi/decompiled/index.js`。
-- 当前本机源码导出：AViewerPlugin, SimpleEventDispatcher, makeFilter, deserializeObject, serializeObject。
+- 当前本机源码导出：AViewerPlugin, SimpleEventDispatcher, makeFilter, deserializeObject, serializeObject, CopyShader, ClearMaskPass, EffectComposer, EffectComposer2, FullScreenQuad, FullscreenTriangleGeometry, MaskPass, Pass, RenderPass, ShaderPass, ShaderPass2, MaterialExtender, AShaderMaterial2, ShaderMaterial2, ShaderMaterialEncodingSupport, autoGPUInstanceMeshes, BaseRenderer, createRenderTargetKey, setMeshGeometry, setMeshMaterial, setupIModel, setThreeRendererMode。
+- 当前本机源码命中 WebGI 专属导出：AShaderMaterial2, AViewerPlugin, BaseRenderer, EffectComposer2, MaterialExtender, ShaderMaterial2, ShaderMaterialEncodingSupport, ShaderPass2, SimpleEventDispatcher, autoGPUInstanceMeshes, createRenderTargetKey, deserializeObject, serializeObject, setMeshGeometry, setMeshMaterial, setThreeRendererMode, setupIModel。
 - 第一批目标是先源码化底层核心，暂不切换页面运行时，避免破坏现有 bundle 加载。
+## 机器可读输出
+- `docs/DECOMPILE-MATRIX.json`：完整 WebGI-only export 覆盖矩阵。
+- `docs/DECOMPILE-MISSING.md`：按优先级排序的缺口清单。
