@@ -1,6 +1,6 @@
 # 导出锚点定位
 
-生成时间：2026-07-10T14:31:36.469Z
+生成时间：2026-07-10T14:34:40.966Z
 
 ## 统计
 
@@ -12,139 +12,7 @@
 
 | Priority | Export | Matrix | Anchor | Symbol | Line | Readable |
 |---:|---|---|---|---|---:|---|
-| 2 | `DiamondPlugin` | readable-only/plugin | located | `DiamondPlugin` | 23758 | `diamond-plugin.js` |
-| 2 | `GemEnvironmentPresetGroup` | missing/ui-preset | located | `GemEnvironmentPresetGroup` | 19242 |  |
-| 2 | `GemRefractionPlugin` | readable-only/plugin | located | `GemRefractionPlugin` | 41489 | `gem-refraction-plugin.js` |
-| 2 | `RainbowDiamondPlugin` | missing/plugin | located | `RainbowDiamondPlugin` | 67603 |  |
-| 3 | `AAssetManagerProcessStatePlugin` | missing/plugin | located | `AAssetManagerProcessStatePlugin` | 23411 |  |
-| 3 | `ACameraControlsPlugin` | missing/plugin | located | `ACameraControlsPlugin` | 60388 |  |
-| 3 | `AnisotropyPlugin` | readable-only/plugin | located | `AnisotropyPlugin` | 21594 | `anisotropy-plugin.js` |
-| 3 | `ARPlugin` | missing/plugin | located | `ARPlugin` | 53437 |  |
-| 3 | `AssetExporterPlugin` | missing/plugin | located | `AssetExporterPlugin` | 45021 |  |
-| 3 | `AssetManagerBasicPopupPlugin` | missing/plugin | located | `AssetManagerBasicPopupPlugin` | 42466 |  |
-| 3 | `AssetManagerLoadingBarPlugin` | missing/plugin | located | `AssetManagerLoadingBarPlugin` | 42524 |  |
 | 3 | `AssetManagerPlugin` | readable-only/plugin | located | `AssetManagerPlugin` | 17 | `asset-manager-plugin.js` |
-| 3 | `AWSClientPlugin` | missing/plugin | located | `AWSClientPlugin` | 79422 |  |
-| 3 | `BaseGroundPlugin` | missing/plugin | located | `BaseGroundPlugin` | 37662 |  |
-| 3 | `BloomPlugin` | readable-only/plugin | located | `BloomPlugin` | 21 | `bloom-plugin.js` |
-| 3 | `CameraController` | missing/controls | located | `CameraController` | 7819 |  |
-| 3 | `CameraUiPlugin` | missing/plugin | located | `CameraUiPlugin` | 76549 |  |
-| 3 | `CameraView` | missing/controls | located | `CameraView` | 25789 |  |
-| 3 | `CameraViewControlPlugin` | missing/plugin | located | `CameraViewControlPlugin` | 61453 |  |
-| 3 | `CameraViewPlugin` | readable-only/plugin | located | `CameraViewPlugin` | 26 | `camera-view-plugin.js` |
-| 3 | `CannonPhysicsPlugin` | missing/plugin | located | `CannonPhysicsPlugin` | 73707 |  |
-| 3 | `CanvasRecorderPlugin` | missing/plugin | located | `CanvasRecorderPlugin` | 54325 |  |
-| 3 | `CanvasSnipperPlugin` | missing/plugin | located | `CanvasSnipperPlugin` | 54887 |  |
-| 3 | `ChromaticAberrationPlugin` | readable-only/plugin | located | `ChromaticAberrationPlugin` | 17692 | `chromatic-aberration-plugin.js` |
-| 3 | `ClearcoatTintPlugin` | readable-only/plugin | located | `ClearcoatTintPlugin` | 28854 | `clearcoat-tint-plugin.js` |
-| 3 | `CombinedPostPlugin` | readable-only/plugin | located | `CombinedPostPlugin` | 17348 | `combined-post-plugin.js` |
-| 3 | `ContactShadowGroundPlugin` | missing/plugin | located | `ContactShadowGroundPlugin` | 55060 |  |
-| 3 | `CSS3DRendererPlugin` | readable-only/plugin | located | `CSS3DRendererPlugin` | 52628 | `css3d-renderer-plugin.js` |
-| 3 | `CustomAnimationHelperPlugin` | missing/plugin | located | `CustomAnimationHelperPlugin` | 61358 |  |
-| 3 | `CustomBumpMapPlugin` | readable-only/plugin | located | `CustomBumpMapPlugin` | 19964 | `custom-bump-map-plugin.js` |
-| 3 | `DebugPlugin` | readable-only/plugin | located | `DebugPlugin` | 29938 | `debug-plugin.js` |
-| 3 | `DepthOfFieldPlugin` | readable-only/plugin | located | `DepthOfFieldPlugin` | 18857 | `depth-of-field-plugin.js` |
-| 3 | `DeviceOrientationControls2` | missing/controls | located | `DeviceOrientationControls2` | 60429 |  |
-| 3 | `DeviceOrientationControlsPlugin` | missing/plugin | located | `DeviceOrientationControlsPlugin` | 60494 |  |
-| 3 | `DropzonePlugin` | readable-only/plugin | located | `DropzonePlugin` | 16657 | `dropzone-plugin.js` |
-| 3 | `EXRLoadPlugin` | readable-only/plugin | located | `EXRLoadPlugin` | 39092 | `exr-load-plugin.js` |
-| 3 | `ExtrasUiPlugin` | missing/plugin | located | `ExtrasUiPlugin` | 77466 |  |
-| 3 | `FBXLoadPlugin` | readable-only/plugin | located | `FBXLoadPlugin` | 33544 | `fbx-load-plugin.js` |
-| 3 | `FileTransferPlugin` | missing/plugin | located | `FileTransferPlugin` | 61410 |  |
-| 3 | `FilmicGrainPlugin` | readable-only/plugin | located | `FilmicGrainPlugin` | 19495 | `filmic-grain-plugin.js` |
-| 3 | `FirstPersonControls2` | missing/controls | located | `FirstPersonControls2` | 60517 |  |
-| 3 | `FirstPersonControlsPlugin` | missing/plugin | located | `FirstPersonControlsPlugin` | 60691 |  |
-| 3 | `FragmentClippingExtensionPlugin` | missing/plugin | located | `FragmentClippingExtensionPlugin` | 21951 |  |
-| 3 | `FrameFadePlugin` | readable-only/plugin | located | `FrameFadePlugin` | 18732 | `depth-of-field-plugin.js`<br>`frame-fade-plugin.js` |
-| 3 | `FullScreenPlugin` | readable-only/plugin | located | `FullScreenPlugin` | 27580 | `fullscreen-plugin.js` |
-| 3 | `GammaCorrectionPlugin` | missing/plugin | located | `GammaCorrectionPlugin` | 28277 |  |
-| 3 | `GBufferPlugin` | readable-only/plugin | located | `GBufferPlugin` | 14 | `gbuffer-plugin.js` |
-| 3 | `GenericFilterPlugin` | readable-only/plugin | located | `GenericFilterPlugin` | 9116 | `generic-filter-plugin.js` |
-| 3 | `GeometryGeneratorPlugin` | missing/plugin | located | `GeometryGeneratorPlugin` | 63578 |  |
-| 3 | `GLTFAnimationPlugin` | missing/plugin | located | `GLTFAnimationPlugin` | 20203 |  |
-| 3 | `GLTFDracoExportPlugin` | missing/plugin | located | `GLTFDracoExportPlugin` | 52149 |  |
-| 3 | `GLTFKHRMaterialVariantsPlugin` | readable-only/plugin | located | `GLTFKHRMaterialVariantsPlugin` | 27771 | `gltf-material-variants-plugin.js` |
-| 3 | `GLTFMeshOptPlugin` | readable-only/plugin | located | `GLTFMeshOptPlugin` | 39836 | `gltf-meshopt-plugin.js` |
-| 3 | `GLTFSpecGlossinessConverterPlugin` | missing/plugin | located | `GLTFSpecGlossinessConverterPlugin` | 67561 |  |
-| 3 | `GroundPlugin` | readable-only/plugin | located | `GroundPlugin` | 37901 | `ground-plugin.js` |
-| 3 | `GyroInputDevice` | missing/controls | located | `GyroInputDevice` | 26760 |  |
-| 3 | `HDRiGroundPlugin` | readable-only/plugin | located | `HDRiGroundPlugin` | 22279 | `hdri-ground-plugin.js` |
-| 3 | `HierarchyUiPlugin` | missing/plugin | located | `HierarchyUiPlugin` | 76078 |  |
-| 3 | `InteractionPromptPlugin` | missing/plugin | located | `InteractionPromptPlugin` | 25641 |  |
-| 3 | `KTX2LoadPlugin` | readable-only/plugin | located | `KTX2LoadPlugin` | 29882 | `ktx2-load-plugin.js` |
-| 3 | `KTXLoadPlugin` | missing/plugin | located | `KTXLoadPlugin` | 42670 |  |
-| 3 | `LayeredMaterialPlugin` | readable-only/plugin | located | `LayeredMaterialPlugin` | 28565 | `layered-material-plugin.js` |
-| 3 | `LightsUiPlugin` | missing/plugin | located | `LightsUiPlugin` | 76293 |  |
-| 3 | `LoadingScreenPlugin` | missing/plugin | located | `LoadingScreenPlugin` | 23501 |  |
-| 3 | `LUTPlugin` | readable-only/plugin | located | `LUTPlugin` | 26662 | `lut-plugin.js` |
-| 3 | `MaterialConfiguratorBasePlugin` | readable-only/plugin | located | `MaterialConfiguratorBasePlugin` | 33623 | `material-configurator-plugin.js` |
-| 3 | `MaterialConfiguratorPlugin` | readable-only/plugin | located | `MaterialConfiguratorPlugin` | 36693 | `material-configurator-plugin.js` |
-| 3 | `MaterialLibraryBasePlugin` | missing/plugin | located | `MaterialLibraryBasePlugin` | 36996 |  |
-| 3 | `MaterialLibraryPlugin` | readable-only/plugin | located | `MaterialLibraryPlugin` | 37051 | `material-library-plugin.js` |
-| 3 | `MaterialPresetPlugin` | missing/plugin | located | `MaterialPresetPlugin` | 63647 |  |
-| 3 | `MeshOptSimplifyModifierPlugin` | missing/plugin | located | `MeshOptSimplifyModifierPlugin` | 61254 |  |
-| 3 | `ModelStagePlugin` | readable-only/plugin | located | `ModelStagePlugin` | 40067 | `model-stage-plugin.js` |
-| 3 | `MouseInputDevice` | missing/controls | located | `MouseInputDevice` | 26832 |  |
-| 3 | `MultiFilterPlugin` | readable-only/plugin | located | `MultiFilterPlugin` | 17709 | `extension-plugin-base.js` |
-| 3 | `NoiseBumpMaterialPlugin` | readable-only/plugin | located | `NoiseBumpMaterialPlugin` | 27046 | `noise-bump-material-plugin.js` |
-| 3 | `NormalBufferPlugin` | readable-only/plugin | located | `NormalBufferPlugin` | 20881 | `normal-buffer-plugin.js` |
-| 3 | `Object3DWidgetsPlugin` | missing/plugin | located | `Object3DWidgetsPlugin` | 77985 |  |
-| 3 | `ObjectRotationPlugin` | readable-only/plugin | located | `ObjectRotationPlugin` | 55264 | `object-rotation-plugin.js` |
-| 3 | `ObjMtlLoadPlugin` | readable-only/plugin | located | `ObjMtlLoadPlugin` | 30557 | `obj-mtl-load-plugin.js` |
-| 3 | `OrbitControls2` | missing/controls | located | `OrbitControls2` | 78084 |  |
-| 3 | `OrbitControls3` | missing/controls | located | `OrbitControls3` | 7736 |  |
-| 3 | `OutlinePlugin` | missing/plugin | located | `OutlinePlugin` | 52985 |  |
-| 3 | `ParallaxCameraControllerPlugin` | missing/plugin | located | `ParallaxCameraControllerPlugin` | 26863 |  |
-| 3 | `ParallaxMappingPlugin` | missing/plugin | located | `ParallaxMappingPlugin` | 55369 |  |
-| 3 | `PickingPlugin` | readable-only/plugin | located | `PickingPlugin` | 19808 | `picking-plugin.js` |
-| 3 | `PMREMGeneratorPlugin` | readable-only/plugin | located | `PMREMGeneratorPlugin` | 52485 | `pmrem-generator-plugin.js` |
-| 3 | `PointerLockControls2` | missing/controls | located | `PointerLockControls2` | 60720 |  |
-| 3 | `PointerLockControlsPlugin` | missing/plugin | located | `PointerLockControlsPlugin` | 60799 |  |
-| 3 | `PopmotionPlugin` | missing/plugin | located | `PopmotionPlugin` | 55799 |  |
-| 3 | `PosePlugin` | missing/plugin | located | `PosePlugin` | 74663 |  |
-| 3 | `PresetLibraryPlugin` | missing/plugin | located | `PresetLibraryPlugin` | 19316 |  |
-| 3 | `ProgressivePlugin` | readable-only/plugin | located | `ProgressivePlugin` | 22 | `depth-of-field-plugin.js`<br>`progressive-plugin.js` |
-| 3 | `RandomizedDirectionalLightPlugin` | readable-only/plugin | located | `RandomizedDirectionalLightPlugin` | 21200 | `randomized-directional-light-plugin.js` |
-| 3 | `RendererUiPlugin` | missing/plugin | located | `RendererUiPlugin` | 76424 |  |
-| 3 | `Rhino3dmLoadPlugin` | readable-only/plugin | located | `Rhino3dmLoadPlugin` | 39661 | `rhino3dm-load-plugin.js` |
-| 3 | `SceneCamerasUiPlugin` | missing/plugin | located | `SceneCamerasUiPlugin` | 76361 |  |
-| 3 | `SceneLoopPlugin` | missing/plugin | located | `SceneLoopPlugin` | 56231 |  |
-| 3 | `ScrollableCameraViewPlugin` | missing/plugin | located | `ScrollableCameraViewPlugin` | 61558 |  |
-| 3 | `ScrollableCameraViewPreviewPlugin` | missing/plugin | located | `ScrollableCameraViewPreviewPlugin` | 61619 |  |
-| 3 | `ShapeTubeExtrudePlugin` | missing/plugin | located | `ShapeTubeExtrudePlugin` | 55559 |  |
-| 3 | `SimpleBackgroundEnvUiPlugin` | missing/plugin | located | `SimpleBackgroundEnvUiPlugin` | 75852 |  |
-| 3 | `SimpleTextPlugin` | missing/plugin | located | `SimpleTextPlugin` | 56068 |  |
-| 3 | `SimplifyModifierPlugin` | missing/plugin | located | `SimplifyModifierPlugin` | 61150 |  |
-| 3 | `SnowFallPlugin` | missing/plugin | located | `SnowFallPlugin` | 39864 |  |
-| 3 | `SSAOPlugin` | readable-only/plugin | located | `SSAOPlugin` | 20 | `ssao-plugin.js` |
-| 3 | `SSBevelPlugin` | readable-only/plugin | located | `SSBevelPlugin` | 28144 | `ss-bevel-plugin.js` |
-| 3 | `SSGIPlugin` | readable-only/plugin | located | `SSGIPlugin` | 20777 | `ssgi-plugin.js` |
-| 3 | `SSRPlugin` | readable-only/plugin | located | `SSRPlugin` | 23 | `ssr-plugin.js` |
-| 3 | `STLLoadPlugin` | readable-only/plugin | located | `STLLoadPlugin` | 39814 | `stl-load-plugin.js` |
-| 3 | `SwitchNodeBasePlugin` | missing/plugin | located | `SwitchNodeBasePlugin` | 36782 |  |
-| 3 | `SwitchNodePlugin` | missing/plugin | located | `SwitchNodePlugin` | 36951 |  |
-| 3 | `TemporalAAPlugin` | readable-only/plugin | located | `TemporalAAPlugin` | 27512 | `temporal-aa-plugin.js` |
-| 3 | `ThinFilmLayerPlugin` | readable-only/plugin | located | `ThinFilmLayerPlugin` | 18987 | `thin-film-layer-plugin.js` |
-| 3 | `TonemapPlugin` | readable-only/plugin | located | `TonemapPlugin` | 19 | `tonemap-plugin.js` |
-| 3 | `TrackballControlsPlugin` | missing/plugin | located | `TrackballControlsPlugin` | 61133 |  |
-| 3 | `TransformAnimationPlugin` | readable-only/plugin | located | `TransformAnimationPlugin` | 62942 | `animation-camera-utility-plugins.js` |
-| 3 | `TransformControls` | missing/controls | located | `TransformControls` | 78132 |  |
-| 3 | `TransformControls2` | missing/controls | located | `TransformControls2` | 78892 |  |
-| 3 | `TransformControlsGizmo` | missing/controls | located | `TransformControlsGizmo` | 78408 |  |
-| 3 | `TransformControlsPlane` | missing/controls | located | `TransformControlsPlane` | 78826 |  |
-| 3 | `TransfrSharePlugin` | missing/plugin | located | `TransfrSharePlugin` | 63725 |  |
-| 3 | `TriplanarUVMappingPlugin` | readable-only/plugin | located | `TriplanarUVMappingPlugin` | 28295 | `triplanar-uv-mapping-plugin.js` |
-| 3 | `TweakpaneUiPlugin` | missing/plugin | located | `TweakpaneUiPlugin` | 75741 |  |
-| 3 | `VariationConfiguratorEditorUiPlugin` | missing/plugin | located | `VariationConfiguratorEditorUiPlugin` | 62602 |  |
-| 3 | `VariationConfiguratorGridUiPlugin` | missing/plugin | located | `VariationConfiguratorGridUiPlugin` | 62568 |  |
-| 3 | `VariationConfiguratorPlugin` | missing/plugin | located | `VariationConfiguratorPlugin` | 62321 |  |
-| 3 | `VelocityBufferPlugin` | readable-only/plugin | located | `VelocityBufferPlugin` | 26468 | `velocity-buffer-plugin.js` |
-| 3 | `VignettePlugin` | readable-only/plugin | located | `VignettePlugin` | 26364 | `vignette-plugin.js` |
-| 3 | `VirtualCamerasPlugin` | readable-only/plugin | located | `VirtualCamerasPlugin` | 63071 | `animation-camera-utility-plugins.js` |
-| 3 | `WatchHandsPlugin` | missing/plugin | located | `WatchHandsPlugin` | 42092 |  |
-| 3 | `WaveGroundPlugin` | missing/plugin | located | `WaveGroundPlugin` | 74206 |  |
-| 3 | `WindowiseDialogPlugin` | missing/plugin | located | `WindowiseDialogPlugin` | 77188 |  |
-| 3 | `XAtlasPlugin` | missing/plugin | located | `XAtlasPlugin` | 62262 |  |
 | 4 | `ACanvasRecorder` | missing/recording | located | `ACanvasRecorder` | 53994 |  |
 | 4 | `BackgroundPresetGroup` | missing/ui-preset | located | `BackgroundPresetGroup` | 19221 |  |
 | 4 | `BoxSelectionWidget` | missing/ui-preset | located | `BoxSelectionWidget` | 19786 |  |

@@ -70,3 +70,4 @@ export {
   GemRefractionPlugin,
   RainbowDiamondPlugin,
 } from './plugins/jewel-plugins.js';
+export * from './plugins/plugin-stubs.js';

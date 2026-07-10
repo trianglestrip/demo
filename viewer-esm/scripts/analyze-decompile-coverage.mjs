@@ -34,12 +34,20 @@ function collectDeclaredSymbols(file) {
   return symbols;
 }
 
-function collectSourceExports(file) {
+function collectSourceExports(file, seen = new Set()) {
+  if (seen.has(file)) return [];
+  seen.add(file);
   const code = readText(file);
-  return [...code.matchAll(/export\s+\{([^}]+)\}/g)]
+  const direct = [...code.matchAll(/export\s+\{([^}]+)\}/g)]
     .flatMap((match) => match[1].split(',').map((name) => name.trim()).filter(Boolean))
     .map((name) => name.split(/\s+as\s+/i).pop())
     .filter(Boolean);
+  for (const match of code.matchAll(/export\s+class\s+([A-Za-z_$][\w$]*)\b/g)) direct.push(match[1]);
+  for (const match of code.matchAll(/export\s+function\s+([A-Za-z_$][\w$]*)\b/g)) direct.push(match[1]);
+  for (const match of code.matchAll(/export\s+const\s+([A-Za-z_$][\w$]*)\b/g)) direct.push(match[1]);
+  const namespace = [...code.matchAll(/export\s+\*\s+from\s+['"]([^'"]+)['"]/g)]
+    .flatMap((match) => collectSourceExports(path.resolve(path.dirname(file), match[1]), seen));
+  return [...new Set([...direct, ...namespace])];
 }
 
 function pct(part, total) {

@@ -1,146 +1,18 @@
 # 反编译缺口清单
 
-生成时间：2026-07-10T14:31:26.724Z
+生成时间：2026-07-10T14:34:31.233Z
 
 ## 统计
 
-- source-ready: 65
-- readable-only: 62
-- missing: 442
+- source-ready: 193
+- readable-only: 10
+- missing: 366
 
 ## 按优先级排序
 
 | Priority | Kind | Status | Export | Action | Readable |
 |---:|---|---|---|---|---|
-| 3 | controls | missing | `CameraController` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `CameraView` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `DeviceOrientationControls2` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `FirstPersonControls2` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `GyroInputDevice` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `MouseInputDevice` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `OrbitControls2` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `OrbitControls3` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `PointerLockControls2` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `TransformControls` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `TransformControls2` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `TransformControlsGizmo` | locate-anchor-or-implement |  |
-| 3 | controls | missing | `TransformControlsPlane` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `AAssetManagerProcessStatePlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `ACameraControlsPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `AnisotropyPlugin` | promote-readable-to-source | `anisotropy-plugin.js` |
-| 3 | plugin | missing | `ARPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `AssetExporterPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `AssetManagerBasicPopupPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `AssetManagerLoadingBarPlugin` | locate-anchor-or-implement |  |
 | 3 | plugin | readable-only | `AssetManagerPlugin` | promote-readable-to-source | `asset-manager-plugin.js` |
-| 3 | plugin | missing | `AWSClientPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `BaseGroundPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `BloomPlugin` | promote-readable-to-source | `bloom-plugin.js` |
-| 3 | plugin | missing | `CameraUiPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `CameraViewControlPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `CameraViewPlugin` | promote-readable-to-source | `camera-view-plugin.js` |
-| 3 | plugin | missing | `CannonPhysicsPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `CanvasRecorderPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `CanvasSnipperPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `ChromaticAberrationPlugin` | promote-readable-to-source | `chromatic-aberration-plugin.js` |
-| 3 | plugin | readable-only | `ClearcoatTintPlugin` | promote-readable-to-source | `clearcoat-tint-plugin.js` |
-| 3 | plugin | readable-only | `CombinedPostPlugin` | promote-readable-to-source | `combined-post-plugin.js` |
-| 3 | plugin | missing | `ContactShadowGroundPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `CSS3DRendererPlugin` | promote-readable-to-source | `css3d-renderer-plugin.js` |
-| 3 | plugin | missing | `CustomAnimationHelperPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `CustomBumpMapPlugin` | promote-readable-to-source | `custom-bump-map-plugin.js` |
-| 3 | plugin | readable-only | `DebugPlugin` | promote-readable-to-source | `debug-plugin.js` |
-| 3 | plugin | readable-only | `DepthOfFieldPlugin` | promote-readable-to-source | `depth-of-field-plugin.js` |
-| 3 | plugin | missing | `DeviceOrientationControlsPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `DropzonePlugin` | promote-readable-to-source | `dropzone-plugin.js` |
-| 3 | plugin | readable-only | `EXRLoadPlugin` | promote-readable-to-source | `exr-load-plugin.js` |
-| 3 | plugin | missing | `ExtrasUiPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `FBXLoadPlugin` | promote-readable-to-source | `fbx-load-plugin.js` |
-| 3 | plugin | missing | `FileTransferPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `FilmicGrainPlugin` | promote-readable-to-source | `filmic-grain-plugin.js` |
-| 3 | plugin | missing | `FirstPersonControlsPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `FragmentClippingExtensionPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `FrameFadePlugin` | promote-readable-to-source | `depth-of-field-plugin.js`<br>`frame-fade-plugin.js` |
-| 3 | plugin | readable-only | `FullScreenPlugin` | promote-readable-to-source | `fullscreen-plugin.js` |
-| 3 | plugin | missing | `GammaCorrectionPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `GBufferPlugin` | promote-readable-to-source | `gbuffer-plugin.js` |
-| 3 | plugin | readable-only | `GenericFilterPlugin` | promote-readable-to-source | `generic-filter-plugin.js` |
-| 3 | plugin | missing | `GeometryGeneratorPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `GLTFAnimationPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `GLTFDracoExportPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `GLTFKHRMaterialVariantsPlugin` | promote-readable-to-source | `gltf-material-variants-plugin.js` |
-| 3 | plugin | readable-only | `GLTFMeshOptPlugin` | promote-readable-to-source | `gltf-meshopt-plugin.js` |
-| 3 | plugin | missing | `GLTFSpecGlossinessConverterPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `GroundPlugin` | promote-readable-to-source | `ground-plugin.js` |
-| 3 | plugin | readable-only | `HDRiGroundPlugin` | promote-readable-to-source | `hdri-ground-plugin.js` |
-| 3 | plugin | missing | `HierarchyUiPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `InteractionPromptPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `KTX2LoadPlugin` | promote-readable-to-source | `ktx2-load-plugin.js` |
-| 3 | plugin | missing | `KTXLoadPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `LayeredMaterialPlugin` | promote-readable-to-source | `layered-material-plugin.js` |
-| 3 | plugin | missing | `LightsUiPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `LoadingScreenPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `LUTPlugin` | promote-readable-to-source | `lut-plugin.js` |
-| 3 | plugin | readable-only | `MaterialConfiguratorBasePlugin` | promote-readable-to-source | `material-configurator-plugin.js` |
-| 3 | plugin | readable-only | `MaterialConfiguratorPlugin` | promote-readable-to-source | `material-configurator-plugin.js` |
-| 3 | plugin | missing | `MaterialLibraryBasePlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `MaterialLibraryPlugin` | promote-readable-to-source | `material-library-plugin.js` |
-| 3 | plugin | missing | `MaterialPresetPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `MeshOptSimplifyModifierPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `ModelStagePlugin` | promote-readable-to-source | `model-stage-plugin.js` |
-| 3 | plugin | readable-only | `MultiFilterPlugin` | promote-readable-to-source | `extension-plugin-base.js` |
-| 3 | plugin | readable-only | `NoiseBumpMaterialPlugin` | promote-readable-to-source | `noise-bump-material-plugin.js` |
-| 3 | plugin | readable-only | `NormalBufferPlugin` | promote-readable-to-source | `normal-buffer-plugin.js` |
-| 3 | plugin | missing | `Object3DWidgetsPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `ObjectRotationPlugin` | promote-readable-to-source | `object-rotation-plugin.js` |
-| 3 | plugin | readable-only | `ObjMtlLoadPlugin` | promote-readable-to-source | `obj-mtl-load-plugin.js` |
-| 3 | plugin | missing | `OutlinePlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `ParallaxCameraControllerPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `ParallaxMappingPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `PickingPlugin` | promote-readable-to-source | `picking-plugin.js` |
-| 3 | plugin | readable-only | `PMREMGeneratorPlugin` | promote-readable-to-source | `pmrem-generator-plugin.js` |
-| 3 | plugin | missing | `PointerLockControlsPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `PopmotionPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `PosePlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `PresetLibraryPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `ProgressivePlugin` | promote-readable-to-source | `depth-of-field-plugin.js`<br>`progressive-plugin.js` |
-| 3 | plugin | readable-only | `RandomizedDirectionalLightPlugin` | promote-readable-to-source | `randomized-directional-light-plugin.js` |
-| 3 | plugin | missing | `RendererUiPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `Rhino3dmLoadPlugin` | promote-readable-to-source | `rhino3dm-load-plugin.js` |
-| 3 | plugin | missing | `SceneCamerasUiPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `SceneLoopPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `ScrollableCameraViewPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `ScrollableCameraViewPreviewPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `ShapeTubeExtrudePlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `SimpleBackgroundEnvUiPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `SimpleTextPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `SimplifyModifierPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `SnowFallPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `SSAOPlugin` | promote-readable-to-source | `ssao-plugin.js` |
-| 3 | plugin | readable-only | `SSBevelPlugin` | promote-readable-to-source | `ss-bevel-plugin.js` |
-| 3 | plugin | readable-only | `SSGIPlugin` | promote-readable-to-source | `ssgi-plugin.js` |
-| 3 | plugin | readable-only | `SSRPlugin` | promote-readable-to-source | `ssr-plugin.js` |
-| 3 | plugin | readable-only | `STLLoadPlugin` | promote-readable-to-source | `stl-load-plugin.js` |
-| 3 | plugin | missing | `SwitchNodeBasePlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `SwitchNodePlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `TemporalAAPlugin` | promote-readable-to-source | `temporal-aa-plugin.js` |
-| 3 | plugin | readable-only | `ThinFilmLayerPlugin` | promote-readable-to-source | `thin-film-layer-plugin.js` |
-| 3 | plugin | readable-only | `TonemapPlugin` | promote-readable-to-source | `tonemap-plugin.js` |
-| 3 | plugin | missing | `TrackballControlsPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `TransformAnimationPlugin` | promote-readable-to-source | `animation-camera-utility-plugins.js` |
-| 3 | plugin | missing | `TransfrSharePlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `TriplanarUVMappingPlugin` | promote-readable-to-source | `triplanar-uv-mapping-plugin.js` |
-| 3 | plugin | missing | `TweakpaneUiPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `VariationConfiguratorEditorUiPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `VariationConfiguratorGridUiPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `VariationConfiguratorPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | readable-only | `VelocityBufferPlugin` | promote-readable-to-source | `velocity-buffer-plugin.js` |
-| 3 | plugin | readable-only | `VignettePlugin` | promote-readable-to-source | `vignette-plugin.js` |
-| 3 | plugin | readable-only | `VirtualCamerasPlugin` | promote-readable-to-source | `animation-camera-utility-plugins.js` |
-| 3 | plugin | missing | `WatchHandsPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `WaveGroundPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `WindowiseDialogPlugin` | locate-anchor-or-implement |  |
-| 3 | plugin | missing | `XAtlasPlugin` | locate-anchor-or-implement |  |
 | 4 | geometry-tools | missing | `buildCSGMeshBSP` | locate-anchor-or-implement |  |
 | 4 | geometry-tools | missing | `buildCSGMeshBVH` | locate-anchor-or-implement |  |
 | 4 | geometry-tools | readable-only | `computeAverageGeometryNormal` | promote-readable-to-source | `css3d-renderer-plugin.js` |
