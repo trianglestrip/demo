@@ -1,21 +1,17 @@
 # 反编译缺口清单
 
-生成时间：2026-07-10T14:24:11.002Z
+生成时间：2026-07-10T14:26:34.360Z
 
 ## 统计
 
-- source-ready: 27
-- readable-only: 71
-- missing: 471
+- source-ready: 32
+- readable-only: 67
+- missing: 470
 
 ## 按优先级排序
 
 | Priority | Kind | Status | Export | Action | Readable |
 |---:|---|---|---|---|---|
-| 1 | viewer-core | readable-only | `addBasePlugins` | promote-readable-to-source | `add-base-plugins.js` |
-| 1 | viewer-core | readable-only | `CoreViewerApp` | promote-readable-to-source | `core-viewer-app.js` |
-| 1 | viewer-core | readable-only | `ViewerApp` | promote-readable-to-source | `viewer-app.js` |
-| 1 | viewer-core | readable-only | `WebGiViewerElement` | promote-readable-to-source | `webgi-viewer-element.js` |
 | 2 | asset-io | missing | `addDracoLoader` | locate-anchor-or-implement |  |
 | 2 | asset-io | missing | `addGLTFExporter` | locate-anchor-or-implement |  |
 | 2 | asset-io | missing | `addGLTFLoader` | locate-anchor-or-implement |  |
@@ -540,7 +536,6 @@
 | 5 | utility | missing | `velocityPerFrame` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `velocityPerSecond` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `verifyPermission` | locate-anchor-or-implement |  |
-| 5 | utility | missing | `ViewerState` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `viewport` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `vLinearToRGBM` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `vRGBMToLinear` | locate-anchor-or-implement |  |

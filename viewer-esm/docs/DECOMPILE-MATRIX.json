@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-07-10T14:24:11.002Z",
+  "generatedAt": "2026-07-10T14:26:34.360Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
-    "sourceCoveredCount": 27,
+    "sourceCoveredCount": 32,
     "statusCounts": {
-      "missing": 471,
-      "source-ready": 27,
-      "readable-only": 71
+      "missing": 470,
+      "source-ready": 32,
+      "readable-only": 67
     },
     "kindCounts": {
       "plugin": 120,
@@ -660,15 +660,15 @@
     },
     {
       "name": "CoreViewerApp",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "viewer-core",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "core-viewer-app.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "CubeNormalsCaptureHelper",
@@ -2752,25 +2752,25 @@
     },
     {
       "name": "ViewerApp",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "viewer-core",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "viewer-app.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "ViewerState",
-      "status": "missing",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "locate-anchor-or-implement"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "VignettePlugin",
@@ -2818,15 +2818,15 @@
     },
     {
       "name": "WebGiViewerElement",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "viewer-core",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "webgi-viewer-element.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "WindowiseDialogPlugin",
@@ -2930,15 +2930,15 @@
     },
     {
       "name": "addBasePlugins",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "viewer-core",
-      "priority": 1,
+      "priority": 0,
       "readableFiles": [
         "add-base-plugins.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "addBloomData",

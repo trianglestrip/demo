@@ -1,6 +1,6 @@
 # 导出锚点定位
 
-生成时间：2026-07-10T14:24:20.338Z
+生成时间：2026-07-10T14:26:43.617Z
 
 ## 统计
 
@@ -13,11 +13,7 @@
 | Priority | Export | Matrix | Anchor | Symbol | Line | Readable |
 |---:|---|---|---|---|---:|---|
 | 1 | `addBasePlugins` | readable-only/viewer-core | located | `addBasePlugins` | 29 | `add-base-plugins.js` |
-| 1 | `base64ToArrayBuffer` | missing/rendering | located | `ke` | 3490 |  |
-| 1 | `combineDofShader` | missing/rendering | located | `combineDofShader` | 18336 |  |
 | 1 | `CoreViewerApp` | readable-only/viewer-core | located | `CoreViewerApp` | 42190 | `core-viewer-app.js` |
-| 1 | `FSShadowMaterial` | missing/material | located | `FSShadowMaterial` | 37157 |  |
-| 1 | `LineMaterial` | missing/material | located | `LineMaterial` | 15419 |  |
 | 1 | `ViewerApp` | readable-only/viewer-core | located | `ViewerApp` | 18 | `viewer-app.js` |
 | 1 | `WebGiViewerElement` | readable-only/viewer-core | located | `WebGiViewerElement` | 42279 | `webgi-viewer-element.js` |
 | 2 | `AddBlendPass` | readable-only/pass | located | `AddBlendPass` | 18513 | `depth-of-field-plugin.js` |

@@ -31,3 +31,7 @@ export {
   setupIModel,
 } from './rendering/base-renderer.js';
 export { setThreeRendererMode } from './rendering/renderer-mode.js';
+export { addBasePlugins } from './viewer/add-base-plugins.js';
+export { CoreViewerApp } from './viewer/core-viewer-app.js';
+export { ViewerApp, ViewerState } from './viewer/viewer-app.js';
+export { WebGiViewerElement } from './viewer/webgi-viewer-element.js';
