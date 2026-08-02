@@ -2,7 +2,7 @@ import { Matrix4, ShaderChunk, Vector2, Vector3 } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { GBufferPlugin, CombinedPostPlugin } from './plugin-stubs.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
-import { shaderReplaceString, matDefine, uiFolder, uiSlider, uiToggle, serialize, uniform, glsl as ze } from '../generated/remaining-stubs.js';
+import { shaderReplaceString, uiFolder, uiSlider, uiToggle, serialize, glsl as ze } from '../generated/remaining-stubs.js';
 
 const basicHelpers = `
 vec3 lessThan(vec3 x, vec3 y) { return vec3(lessThan(x, y)); }

@@ -6,7 +6,7 @@ import { GLTFMaterialsFragmentClippingExtensionImport } from './gltf-material-ex
 import { glTFMaterialsFragmentClippingExtensionExport } from './plugin-stubs.js';
 import {
     serialize, uiToggle, uiFolder, uiSlider, uiInput, uiButton, uiDropdown, uiVector, uiCheckbox, uiColor, uiImage,
-    uniform, matDefine, shaderReplaceString
+    shaderReplaceString
 } from '../generated/remaining-stubs.js';
 
 export let FragmentClippingMode;

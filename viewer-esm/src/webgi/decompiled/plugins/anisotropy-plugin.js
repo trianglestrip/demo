@@ -2,7 +2,8 @@ import { Matrix3, ShaderChunk } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
 import { PickingPlugin } from './plugin-stubs.js';
-import { shaderReplaceString, randomHelpers, getTexelDecoding, glsl as ze } from '../generated/remaining-stubs.js';
+import { shaderReplaceString, getTexelDecoding, glsl as ze } from '../generated/remaining-stubs.js';
+import { randomHelpers } from '../rendering/pp-shaders.js';
 
 const anisotropyTBN = `
 mat3 transpose(in mat3 m) { return mat3(m[0][0], m[1][0], m[2][0], m[0][1], m[1][1], m[2][1], m[0][2], m[1][2], m[2][2]); }
