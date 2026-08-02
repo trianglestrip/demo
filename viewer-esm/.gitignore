@@ -5,3 +5,7 @@ test-results/
 *.out.txt
 diag-*.mjs
 serve-temp.js
+test-*.mjs
+test-*.cjs
+test-*.html
+test-*.png
