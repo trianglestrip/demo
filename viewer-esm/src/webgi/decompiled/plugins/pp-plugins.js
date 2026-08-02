@@ -1,5 +1,6 @@
 import {
   Color,
+  DataTexture,
   HalfFloatType,
   LinearFilter,
   Matrix4,
@@ -759,7 +760,13 @@ export class ProgressivePlugin extends MultiFilterPlugin {
           if (plugin.lastFrame) {
             if (viewer.renderer.frameCount < 1) {
               this.needsSwap = false;
-              if (readBuffer?.texture) viewer.renderer.blit(readBuffer.texture, plugin.lastFrame, {});
+              // 首帧用 RGBM 编码的白色背景初始化 lastFrame（RGBM(1.0)），不依赖
+              // readBuffer 内容：后端时序差异下首帧背景可能未就绪（clear 白 raw
+              // 1.0），直接 blit 会污染 lastFrame 导致 progressive 混合永久饱和。
+              const bgTex = new DataTexture(new Uint8Array([254, 254, 254, 16]), 1, 1);
+              bgTex.needsUpdate = true;
+              viewer.renderer.blit(bgTex, plugin.lastFrame, {});
+              bgTex.dispose();
               return;
             }
             this.needsSwap = true;

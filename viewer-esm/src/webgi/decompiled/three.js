@@ -71,6 +71,7 @@ export {
   WebGLRenderer,
   // added exports for decompiled modules
   CanvasTexture,
+  DataTexture,
   DirectionalLight,
   GLSL1,
   GLSL3,
