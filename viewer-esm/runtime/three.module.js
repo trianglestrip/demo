@@ -19533,7 +19533,7 @@ function getEncodingComponents( colorSpace ) {
 
 		default:
 			if ( ! gamutMapping ) gamutMapping = '';
-			console.warn( 'THREE.WebGLProgram: Unsupported color space:', colorSpace );
+			if ( colorSpace ) console.warn( 'THREE.WebGLProgram: Unsupported color space:', colorSpace );
 			return [ gamutMapping, 'LinearTransferOETF' ];
 
 	}
