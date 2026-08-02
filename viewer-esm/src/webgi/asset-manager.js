@@ -5,7 +5,12 @@ export function getAssetManager(viewer) {
 }
 
 export async function importSingleAsset(viewer, assetPath) {
-  return getAssetManager(viewer)?.importer?.importSingle(assetPath);
+  const manager = getAssetManager(viewer);
+  if (!manager) return null;
+  if (typeof manager.importer?.importSinglePath === 'function') {
+    return manager.importer.importSinglePath(assetPath);
+  }
+  return null;
 }
 
 export async function addAssetFromPath(viewer, assetPath) {
@@ -15,5 +20,5 @@ export async function addAssetFromPath(viewer, assetPath) {
     return assetManager.addFromPath(assetPath);
   }
 
-  return viewer.load(assetPath);
+  return null;
 }

@@ -120,6 +120,7 @@ export function makeFilter(viewer, filter, plugin) {
     },
     set dirty(value) {
       filter.dirty = value;
+      if (value) viewer.setDirty?.();
     },
     update() {
       if (!this.passObject.enabled) return;

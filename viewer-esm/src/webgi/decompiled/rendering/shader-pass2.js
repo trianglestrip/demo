@@ -1,4 +1,5 @@
 import { ShaderPass } from './postprocessing.js';
+import { patchShaderEncodingSupport } from '../generated/remaining-stubs.js';
 
 export class ShaderPass2 extends ShaderPass {
   static DEFAULT_TEX_ID = 'tDiffuse';
@@ -30,10 +31,4 @@ export class ShaderPass2 extends ShaderPass {
   render(renderer, writeBuffer, readBuffer, deltaTime, maskActive) {
     if (this.enabled) super.render(renderer, writeBuffer || null, readBuffer, deltaTime, maskActive);
   }
-}
-
-function patchShaderEncodingSupport(shader) {
-  // Placeholder matching the current readable boundary. The full implementation
-  // is part of the material/color-space migration batch.
-  return shader;
 }

@@ -40,6 +40,17 @@
       "template": "Continue the full Diamond3D viewer-esm WebGI decompilation. Work from viewer-esm/docs/DECOMPILE-MATRIX.json, viewer-esm/docs/DECOMPILE-MISSING.md, and viewer-esm/docs/DECOMPILE-ANCHORS.md. Always pick the highest-priority non-source-ready exports first. Promote readable-only files into src/webgi/decompiled modules, locate missing exports from app-runtime.full.js using the anchors, update src/webgi/decompiled/index.js, run node --check and npm run analyze-decompile-coverage plus npm run locate-export-anchors, and continue to the next export group. Do not ask for confirmation unless there is destructive git/file deletion, secret exposure, legal uncertainty, or a direct conflict. Keep all source changes inside viewer-esm. $ARGUMENTS"
     }
   },
+  "mcp": {
+    "everything-search": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@quickerhub/everything-mcp"
+      ],
+      "enabled": true
+    }
+  },
   "tool_output": {
     "max_lines": 4000,
     "max_bytes": 100000

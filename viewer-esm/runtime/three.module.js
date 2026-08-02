@@ -1,4 +1,4 @@
-/**
+﻿/**
  * @license
  * Copyright 2010-2023 Three.js Authors
  * SPDX-License-Identifier: MIT
@@ -1674,15 +1674,15 @@ const ColorManagement = {
 
 	getPrimaries: function ( colorSpace ) {
 
-		return COLOR_SPACES[ colorSpace ].primaries;
+		return COLOR_SPACES[ colorSpace ]?.primaries ?? '';
 
 	},
 
 	getTransfer: function ( colorSpace ) {
 
-		if ( colorSpace === NoColorSpace ) return LinearTransfer;
+		if ( colorSpace === NoColorSpace || colorSpace === 'rgbm-16' || colorSpace === 'rgbm16' ) return LinearTransfer;
 
-		return COLOR_SPACES[ colorSpace ].transfer;
+		return COLOR_SPACES[ colorSpace ]?.transfer ?? LinearTransfer;
 
 	},
 
@@ -9222,6 +9222,8 @@ class Material extends EventDispatcher {
 
 		if ( values === undefined ) return;
 
+		const customMaterialKeys = new Set(['materialType','isDiamondMaterialParameters','generator','templateUUID','customMaterialExtensions','isMeshStandardMaterial2','isMeshBasicMaterial2','isShaderMaterial2','isAShaderMaterial2','isRawShaderMaterial','assetType','typeSlug','extraUniformsToUpload','materialExtensions','materialObject']);
+
 		for ( const key in values ) {
 
 			const newValue = values[ key ];
@@ -9237,6 +9239,7 @@ class Material extends EventDispatcher {
 
 			if ( currentValue === undefined ) {
 
+				if ( customMaterialKeys.has( key ) ) continue;
 				console.warn( `THREE.Material: '${ key }' is not a property of THREE.${ this.type }.` );
 				continue;
 
@@ -12733,6 +12736,32 @@ class PerspectiveCamera extends Camera {
 
 	}
 
+	refreshAspect() {
+
+		const canvas = this._viewer ? ( this._viewer._canvas || this._viewer.canvas ) : null;
+
+		if ( canvas ) {
+
+			this.aspect = canvas.clientWidth / canvas.clientHeight;
+			this.updateProjectionMatrix();
+
+		}
+
+	}
+
+	getFittingDistance( box ) {
+
+		const size = box.getSize( new Vector3() );
+		const center = box.getCenter( new Vector3() );
+		const maxSize = Math.max( size.x, size.y, size.z );
+		const fitHeightDistance = maxSize / ( 2 * Math.tan( DEG2RAD * 0.5 * this.fov ) );
+		const fitWidthDistance = fitHeightDistance / this.aspect;
+		const distance = Math.max( fitHeightDistance, fitWidthDistance );
+
+		return distance;
+
+	}
+
 }
 
 const fov = - 90; // negative fov is not an error
@@ -13891,7 +13920,7 @@ var emissivemap_pars_fragment = "#ifdef USE_EMISSIVEMAP\n\tuniform sampler2D emi
 
 var colorspace_fragment = "gl_FragColor = linearToOutputTexel( gl_FragColor );";
 
-var colorspace_pars_fragment = "\nconst mat3 LINEAR_SRGB_TO_LINEAR_DISPLAY_P3 = mat3(\n\tvec3( 0.8224621, 0.177538, 0.0 ),\n\tvec3( 0.0331941, 0.9668058, 0.0 ),\n\tvec3( 0.0170827, 0.0723974, 0.9105199 )\n);\nconst mat3 LINEAR_DISPLAY_P3_TO_LINEAR_SRGB = mat3(\n\tvec3( 1.2249401, - 0.2249404, 0.0 ),\n\tvec3( - 0.0420569, 1.0420571, 0.0 ),\n\tvec3( - 0.0196376, - 0.0786361, 1.0982735 )\n);\nvec4 LinearSRGBToLinearDisplayP3( in vec4 value ) {\n\treturn vec4( value.rgb * LINEAR_SRGB_TO_LINEAR_DISPLAY_P3, value.a );\n}\nvec4 LinearDisplayP3ToLinearSRGB( in vec4 value ) {\n\treturn vec4( value.rgb * LINEAR_DISPLAY_P3_TO_LINEAR_SRGB, value.a );\n}\nvec4 LinearTransferOETF( in vec4 value ) {\n\treturn value;\n}\nvec4 sRGBTransferOETF( in vec4 value ) {\n\treturn vec4( mix( pow( value.rgb, vec3( 0.41666 ) ) * 1.055 - vec3( 0.055 ), value.rgb * 12.92, vec3( lessThanEqual( value.rgb, vec3( 0.0031308 ) ) ) ), value.a );\n}\nvec4 LinearToLinear( in vec4 value ) {\n\treturn value;\n}\nvec4 LinearTosRGB( in vec4 value ) {\n\treturn sRGBTransferOETF( value );\n}";
+var colorspace_pars_fragment = "\nconst mat3 LINEAR_SRGB_TO_LINEAR_DISPLAY_P3 = mat3(\n\tvec3( 0.8224621, 0.177538, 0.0 ),\n\tvec3( 0.0331941, 0.9668058, 0.0 ),\n\tvec3( 0.0170827, 0.0723974, 0.9105199 )\n);\nconst mat3 LINEAR_DISPLAY_P3_TO_LINEAR_SRGB = mat3(\n\tvec3( 1.2249401, - 0.2249404, 0.0 ),\n\tvec3( - 0.0420569, 1.0420571, 0.0 ),\n\tvec3( - 0.0196376, - 0.0786361, 1.0982735 )\n);\nvec4 LinearSRGBToLinearDisplayP3( in vec4 value ) {\n\treturn vec4( value.rgb * LINEAR_SRGB_TO_LINEAR_DISPLAY_P3, value.a );\n}\nvec4 LinearDisplayP3ToLinearSRGB( in vec4 value ) {\n\treturn vec4( value.rgb * LINEAR_DISPLAY_P3_TO_LINEAR_SRGB, value.a );\n}\nvec4 LinearTransferOETF( in vec4 value ) {\n\treturn value;\n}\nvec4 sRGBTransferOETF( in vec4 value ) {\n\treturn vec4( mix( pow( value.rgb, vec3( 0.41666 ) ) * 1.055 - vec3( 0.055 ), value.rgb * 12.92, vec3( lessThanEqual( value.rgb, vec3( 0.0031308 ) ) ) ), value.a );\n}\nvec4 LinearToLinear( in vec4 value ) {\n\treturn value;\n}\nvec4 LinearTosRGB( in vec4 value ) {\n\treturn sRGBTransferOETF( value );\n}\nvec4 sRGBToLinear( in vec4 value ) {\n\treturn vec4( mix( pow( value.rgb * 0.9478672986 + vec3( 0.0521327014 ), vec3( 2.4 ) ), value.rgb * 0.0773993808, vec3( lessThanEqual( value.rgb, vec3( 0.04045 ) ) ) ), value.a );\n}\nvec4 RGBMToLinear( in vec4 value, in float maxRange ) {\n\treturn vec4( value.rgb * value.a * maxRange, 1.0 );\n}\nvec4 LinearToRGBM( in vec4 value, in float maxRange ) {\n\tfloat maxRGB = max( value.r, max( value.g, value.b ) );\n\tfloat M = clamp( maxRGB / maxRange, 0.0, 1.0 );\n\tM = ceil( M * 255.0 ) / 255.0;\n\treturn vec4( value.rgb / ( M * maxRange ), M );\n}";
 
 var envmap_fragment = "#ifdef USE_ENVMAP\n\t#ifdef ENV_WORLDPOS\n\t\tvec3 cameraToFrag;\n\t\tif ( isOrthographic ) {\n\t\t\tcameraToFrag = normalize( vec3( - viewMatrix[ 0 ][ 2 ], - viewMatrix[ 1 ][ 2 ], - viewMatrix[ 2 ][ 2 ] ) );\n\t\t} else {\n\t\t\tcameraToFrag = normalize( vWorldPosition - cameraPosition );\n\t\t}\n\t\tvec3 worldNormal = inverseTransformDirection( normal, viewMatrix );\n\t\t#ifdef ENVMAP_MODE_REFLECTION\n\t\t\tvec3 reflectVec = reflect( cameraToFrag, worldNormal );\n\t\t#else\n\t\t\tvec3 reflectVec = refract( cameraToFrag, worldNormal, refractionRatio );\n\t\t#endif\n\t#else\n\t\tvec3 reflectVec = vReflect;\n\t#endif\n\t#ifdef ENVMAP_TYPE_CUBE\n\t\tvec4 envColor = textureCube( envMap, vec3( flipEnvMap * reflectVec.x, reflectVec.yz ) );\n\t#else\n\t\tvec4 envColor = vec4( 0.0 );\n\t#endif\n\t#ifdef ENVMAP_BLENDING_MULTIPLY\n\t\toutgoingLight = mix( outgoingLight, outgoingLight * envColor.xyz, specularStrength * reflectivity );\n\t#elif defined( ENVMAP_BLENDING_MIX )\n\t\toutgoingLight = mix( outgoingLight, envColor.xyz, specularStrength * reflectivity );\n\t#elif defined( ENVMAP_BLENDING_ADD )\n\t\toutgoingLight += envColor.xyz * specularStrength * reflectivity;\n\t#endif\n#endif";
 
@@ -14045,7 +14074,7 @@ var worldpos_vertex = "#if defined( USE_ENVMAP ) || defined( DISTANCE ) || defin
 
 const vertex$h = "varying vec2 vUv;\nuniform mat3 uvTransform;\nvoid main() {\n\tvUv = ( uvTransform * vec3( uv, 1 ) ).xy;\n\tgl_Position = vec4( position.xy, 1.0, 1.0 );\n}";
 
-const fragment$h = "uniform sampler2D t2D;\nuniform float backgroundIntensity;\nvarying vec2 vUv;\nvoid main() {\n\tvec4 texColor = texture2D( t2D, vUv );\n\t#ifdef DECODE_VIDEO_TEXTURE\n\t\ttexColor = vec4( mix( pow( texColor.rgb * 0.9478672986 + vec3( 0.0521327014 ), vec3( 2.4 ) ), texColor.rgb * 0.0773993808, vec3( lessThanEqual( texColor.rgb, vec3( 0.04045 ) ) ) ), texColor.w );\n\t#endif\n\ttexColor.rgb *= backgroundIntensity;\n\tgl_FragColor = texColor;\n\t#include <tonemapping_fragment>\n\t#include <colorspace_fragment>\n}";
+const fragment$h = "#ifdef HAS_TEXTURE\nuniform sampler2D t2D;\nvarying vec2 vUv;\n#endif\nuniform float backgroundIntensity;\nuniform vec3 backgroundColor;\n#ifdef HAS_TEXTURE\nvarying vec2 vUv2;\n#endif\nvoid main() {\n\t#ifdef HAS_TEXTURE\n\t\tvec4 texColor = texture2D( t2D, vUv );\n\t\t#ifdef DECODE_VIDEO_TEXTURE\n\t\t\ttexColor = vec4( mix( pow( texColor.rgb * 0.9478672986 + vec3( 0.0521327014 ), vec3( 2.4 ) ), texColor.rgb * 0.0773993808, vec3( lessThanEqual( texColor.rgb, vec3( 0.04045 ) ) ) ), texColor.w );\n\t\t#endif\n\t#else\n\t\tvec4 texColor = vec4( 1.0 );\n\t#endif\n\ttexColor.rgb *= backgroundColor * backgroundIntensity;\n\tgl_FragColor = texColor;\n\t#include <tonemapping_fragment>\n\t#include <colorspace_fragment>\n}";
 
 const vertex$g = "varying vec3 vWorldDirection;\n#include <common>\nvoid main() {\n\tvWorldDirection = transformDirection( position, modelMatrix );\n\t#include <begin_vertex>\n\t#include <project_vertex>\n\tgl_Position.z = gl_Position.w;\n}";
 
@@ -14693,7 +14722,8 @@ const ShaderLib = {
 		uniforms: {
 			uvTransform: { value: /*@__PURE__*/ new Matrix3() },
 			t2D: { value: null },
-			backgroundIntensity: { value: 1 }
+			backgroundIntensity: { value: 1 },
+			backgroundColor: { value: /*@__PURE__*/ new Color( 0xffffff ) }
 		},
 
 		vertexShader: ShaderChunk.background_vert,
@@ -14843,6 +14873,7 @@ function WebGLBackground( renderer, cubemaps, cubeuvmaps, state, objects, alpha,
 	let currentBackground = null;
 	let currentBackgroundVersion = 0;
 	let currentTonemapping = null;
+	let currentTargetColorSpace = null;
 
 	function render( renderList, scene ) {
 
@@ -15006,6 +15037,67 @@ function WebGLBackground( renderer, cubemaps, cubeuvmaps, state, objects, alpha,
 				currentBackground = background;
 				currentBackgroundVersion = background.version;
 				currentTonemapping = renderer.toneMapping;
+
+			}
+
+			planeMesh.layers.enableAll();
+
+			// push to the pre-sorted opaque render list
+			renderList.unshift( planeMesh, planeMesh.geometry, planeMesh.material, 0, 0, null );
+
+		} else if ( background === null && scene.backgroundColor && scene.backgroundColor.isColor === true ) {
+
+			// WebGI fork: render scene.backgroundColor through the background mesh so
+			// the color goes through the regular encoding/tonemapping pipeline.
+			if ( planeMesh === undefined ) {
+
+				planeMesh = new Mesh(
+					new PlaneGeometry( 2, 2 ),
+					new ShaderMaterial( {
+						name: 'BackgroundMaterial',
+						uniforms: cloneUniforms( ShaderLib.background.uniforms ),
+						vertexShader: ShaderLib.background.vertexShader,
+						fragmentShader: ShaderLib.background.fragmentShader,
+						side: FrontSide,
+						depthTest: false,
+						depthWrite: false,
+						fog: false
+					} )
+				);
+
+				planeMesh.geometry.deleteAttribute( 'normal' );
+
+				// add "map" material property so the renderer can evaluate it like for built-in materials
+				Object.defineProperty( planeMesh.material, 'map', {
+
+					get: function () {
+
+						return this.uniforms.t2D.value;
+
+					}
+
+				} );
+
+				objects.update( planeMesh );
+
+			}
+
+			planeMesh.material.defines.HAS_TEXTURE = 0;
+			delete planeMesh.material.defines.HAS_TEXTURE;
+			planeMesh.material.uniforms.backgroundColor.value.copy( scene.backgroundColor );
+			planeMesh.material.uniforms.backgroundIntensity.value = scene.backgroundIntensity !== undefined ? scene.backgroundIntensity : 1;
+
+			const targetColorSpace = renderer.getRenderTarget()?.texture?.colorSpace ?? renderer.outputColorSpace;
+			if ( currentBackground !== scene.backgroundColor ||
+				currentTonemapping !== renderer.toneMapping ||
+				currentTargetColorSpace !== targetColorSpace ) {
+
+				planeMesh.material.needsUpdate = true;
+
+				currentBackground = scene.backgroundColor;
+				currentBackgroundVersion = 0;
+				currentTonemapping = renderer.toneMapping;
+				currentTargetColorSpace = targetColorSpace;
 
 			}
 
@@ -16281,6 +16373,22 @@ class OrthographicCamera extends Camera {
 		if ( this.view !== null ) data.object.view = Object.assign( {}, this.view );
 
 		return data;
+
+	}
+
+	refreshAspect() {
+
+		const canvas = this._viewer ? ( this._viewer._canvas || this._viewer.canvas ) : null;
+
+		if ( canvas ) {
+
+			const aspect = canvas.clientWidth / canvas.clientHeight;
+			const halfHeight = ( this.top - this.bottom ) / 2;
+			this.left = - halfHeight * aspect;
+			this.right = halfHeight * aspect;
+			this.updateProjectionMatrix();
+
+		}
 
 	}
 
@@ -19386,7 +19494,16 @@ function handleSource( string, errorLine ) {
 function getEncodingComponents( colorSpace ) {
 
 	const workingPrimaries = ColorManagement.getPrimaries( ColorManagement.workingColorSpace );
-	const encodingPrimaries = ColorManagement.getPrimaries( colorSpace );
+	let encodingPrimaries;
+	try {
+
+		encodingPrimaries = ColorManagement.getPrimaries( colorSpace );
+
+	} catch ( _e ) {
+
+		encodingPrimaries = undefined;
+
+	}
 
 	let gamutMapping;
 
@@ -19415,6 +19532,7 @@ function getEncodingComponents( colorSpace ) {
 			return [ gamutMapping, 'sRGBTransferOETF' ];
 
 		default:
+			if ( ! gamutMapping ) gamutMapping = '';
 			console.warn( 'THREE.WebGLProgram: Unsupported color space:', colorSpace );
 			return [ gamutMapping, 'LinearTransferOETF' ];
 
@@ -19448,8 +19566,27 @@ function getShaderErrors( gl, shader, type ) {
 
 function getTexelEncodingFunction( functionName, colorSpace ) {
 
+	if ( colorSpace === 'rgbm-16' ) {
+
+		return `vec4 ${functionName}( vec4 value ) { return LinearToRGBM( value, 16.0 ); }`;
+
+	}
+
 	const components = getEncodingComponents( colorSpace );
 	return `vec4 ${functionName}( vec4 value ) { return ${components[ 0 ]}( ${components[ 1 ]}( value ) ); }`;
+
+}
+
+function getTexelDecodingFunction( functionName, colorSpace ) {
+
+	if ( colorSpace === 'rgbm-16' ) {
+
+		return `vec4 ${functionName}( vec4 value ) { return RGBMToLinear( value, 16.0 ); }`;
+
+	}
+
+	const components = getEncodingComponents( colorSpace );
+	return `vec4 ${functionName}( vec4 value ) { return ${components[ 1 ] === 'LinearTransferOETF' ? 'LinearToLinear' : components[ 1 ] === 'sRGBTransferOETF' ? 'sRGBToLinear' : components[ 1 ]}( value ); }`;
 
 }
 
@@ -20188,6 +20325,7 @@ function WebGLProgram( renderer, cacheKey, parameters, bindingStates ) {
 
 			ShaderChunk[ 'colorspace_pars_fragment' ], // this code is required here because it is used by the various encoding/decoding function defined below
 			getTexelEncodingFunction( 'linearToOutputTexel', parameters.outputColorSpace ),
+			( parameters.transmissionSamplerMapEncoding ) ? getTexelDecodingFunction( 'transmissionSamplerMapTexelToLinear', parameters.transmissionSamplerMapEncoding ) : '',
 
 			parameters.useDepthPacking ? '#define DEPTH_PACKING ' + parameters.depthPacking : '',
 
@@ -20717,11 +20855,7 @@ function WebGLPrograms( renderer, cubemaps, cubeuvmaps, extensions, capabilities
 
 		if ( material.toneMapped ) {
 
-			if ( currentRenderTarget === null || currentRenderTarget.isXRRenderTarget === true ) {
-
-				toneMapping = renderer.toneMapping;
-
-			}
+			toneMapping = renderer.toneMapping;
 
 		}
 
@@ -20750,7 +20884,8 @@ function WebGLPrograms( renderer, cubemaps, cubeuvmaps, extensions, capabilities
 			instancingColor: IS_INSTANCEDMESH && object.instanceColor !== null,
 
 			supportsVertexTextures: SUPPORTS_VERTEX_TEXTURES,
-			outputColorSpace: ( currentRenderTarget === null ) ? renderer.outputColorSpace : ( currentRenderTarget.isXRRenderTarget === true ? currentRenderTarget.texture.colorSpace : LinearSRGBColorSpace ),
+			outputColorSpace: ( currentRenderTarget === null ) ? renderer.outputColorSpace : ( ( currentRenderTarget.isXRRenderTarget === true || ( currentRenderTarget.texture.colorSpace && currentRenderTarget.texture.colorSpace !== SRGBColorSpace ) ) ? currentRenderTarget.texture.colorSpace : LinearSRGBColorSpace ),
+			transmissionSamplerMapEncoding: ( material.transmissionSamplerMap && material.transmissionSamplerMap.colorSpace ) || SRGBColorSpace,
 
 			map: HAS_MAP,
 			matcap: HAS_MATCAP,
@@ -29591,7 +29726,7 @@ class WebGLRenderer {
 
 			const shadowsArray = currentRenderState.state.shadowsArray;
 
-			shadowMap.render( shadowsArray, scene, camera );
+			if ( true ) shadowMap.render( shadowsArray, scene, camera );
 
 			if ( _clippingEnabled === true ) clipping.endShadows();
 
@@ -29602,7 +29737,7 @@ class WebGLRenderer {
 
 			//
 
-			background.render( currentRenderList, scene );
+			if ( true ) background.render( currentRenderList, scene );
 
 			// render scene
 
@@ -29622,7 +29757,11 @@ class WebGLRenderer {
 
 			} else {
 
+				if ( true ) {
+
 				renderScene( currentRenderList, scene, camera );
+
+			}
 
 			}
 
@@ -29792,9 +29931,11 @@ class WebGLRenderer {
 
 		function renderScene( currentRenderList, scene, camera, viewport ) {
 
-			const opaqueObjects = currentRenderList.opaque;
-			const transmissiveObjects = currentRenderList.transmissive;
-			const transparentObjects = currentRenderList.transparent;
+			const userData = _this.userData;
+			const opaqueObjects = userData.opaqueRender === false ? [] : currentRenderList.opaque;
+			const transmissiveObjects = userData.transmissionRender === false ? [] : currentRenderList.transmissive;
+			const transparentObjects = userData.transparentRender === false ? [] : currentRenderList.transparent;
+
 
 			currentRenderState.setupLightsView( camera );
 
@@ -30148,13 +30289,11 @@ class WebGLRenderer {
 
 			if ( material.toneMapped ) {
 
-				if ( _currentRenderTarget === null || _currentRenderTarget.isXRRenderTarget === true ) {
-
-					toneMapping = _this.toneMapping;
-
-				}
+				toneMapping = _this.toneMapping;
 
 			}
+
+			const outputColorSpace = ( _currentRenderTarget === null ) ? _this.outputColorSpace : ( ( _currentRenderTarget.isXRRenderTarget === true || ( _currentRenderTarget.texture.colorSpace && _currentRenderTarget.texture.colorSpace !== SRGBColorSpace ) ) ? _currentRenderTarget.texture.colorSpace : LinearSRGBColorSpace );
 
 			const morphAttribute = geometry.morphAttributes.position || geometry.morphAttributes.normal || geometry.morphAttributes.color;
 			const morphTargetsCount = ( morphAttribute !== undefined ) ? morphAttribute.length : 0;
@@ -30264,6 +30403,10 @@ class WebGLRenderer {
 					needsProgramChange = true;
 
 				} else if ( capabilities.isWebGL2 === true && materialProperties.morphTargetsCount !== morphTargetsCount ) {
+
+					needsProgramChange = true;
+
+				} else if ( materialProperties.outputColorSpace !== outputColorSpace ) {
 
 					needsProgramChange = true;
 
@@ -30450,6 +30593,17 @@ class WebGLRenderer {
 				materials.refreshMaterialUniforms( m_uniforms, material, _pixelRatio, _height, _transmissionRenderTarget );
 
 				WebGLUniforms.upload( _gl, getUniformList( materialProperties ), m_uniforms, textures );
+
+				if ( material.extraUniformsToUpload ) {
+
+					for ( const name in material.extraUniformsToUpload ) {
+
+						const extra = material.extraUniformsToUpload[ name ];
+						if ( extra && extra.value !== undefined ) p_uniforms.setValue( _gl, name, extra.value, textures );
+
+					}
+
+				}
 
 			}
 
@@ -37346,21 +37500,21 @@ class DodecahedronGeometry extends PolyhedronGeometry {
 
 		const vertices = [
 
-			// (±1, ±1, ±1)
+			// (卤1, 卤1, 卤1)
 			- 1, - 1, - 1,	- 1, - 1, 1,
 			- 1, 1, - 1, - 1, 1, 1,
 			1, - 1, - 1, 1, - 1, 1,
 			1, 1, - 1, 1, 1, 1,
 
-			// (0, ±1/φ, ±φ)
+			// (0, 卤1/蠁, 卤蠁)
 			0, - r, - t, 0, - r, t,
 			0, r, - t, 0, r, t,
 
-			// (±1/φ, ±φ, 0)
+			// (卤1/蠁, 卤蠁, 0)
 			- r, - t, 0, - r, t, 0,
 			r, - t, 0, r, t, 0,
 
-			// (±φ, 0, ±1/φ)
+			// (卤蠁, 0, 卤1/蠁)
 			- t, 0, - r, t, 0, - r,
 			- t, 0, r, t, 0, r
 		];
@@ -44475,7 +44629,7 @@ class SpotLight extends Light {
 	get power() {
 
 		// compute the light's luminous power (in lumens) from its intensity (in candela)
-		// by convention for a spotlight, luminous power (lm) = π * luminous intensity (cd)
+		// by convention for a spotlight, luminous power (lm) = 蟺 * luminous intensity (cd)
 		return this.intensity * Math.PI;
 
 	}
@@ -44620,7 +44774,7 @@ class PointLight extends Light {
 	get power() {
 
 		// compute the light's luminous power (in lumens) from its intensity (in candela)
-		// for an isotropic light source, luminous power (lm) = 4 π luminous intensity (cd)
+		// for an isotropic light source, luminous power (lm) = 4 蟺 luminous intensity (cd)
 		return this.intensity * 4 * Math.PI;
 
 	}
@@ -44861,19 +45015,19 @@ class SphericalHarmonics3 {
 		const coeff = this.coefficients;
 
 		// band 0
-		target.copy( coeff[ 0 ] ).multiplyScalar( 0.886227 ); // π * 0.282095
+		target.copy( coeff[ 0 ] ).multiplyScalar( 0.886227 ); // 蟺 * 0.282095
 
 		// band 1
-		target.addScaledVector( coeff[ 1 ], 2.0 * 0.511664 * y ); // ( 2 * π / 3 ) * 0.488603
+		target.addScaledVector( coeff[ 1 ], 2.0 * 0.511664 * y ); // ( 2 * 蟺 / 3 ) * 0.488603
 		target.addScaledVector( coeff[ 2 ], 2.0 * 0.511664 * z );
 		target.addScaledVector( coeff[ 3 ], 2.0 * 0.511664 * x );
 
 		// band 2
-		target.addScaledVector( coeff[ 4 ], 2.0 * 0.429043 * x * y ); // ( π / 4 ) * 1.092548
+		target.addScaledVector( coeff[ 4 ], 2.0 * 0.429043 * x * y ); // ( 蟺 / 4 ) * 1.092548
 		target.addScaledVector( coeff[ 5 ], 2.0 * 0.429043 * y * z );
-		target.addScaledVector( coeff[ 6 ], 0.743125 * z * z - 0.247708 ); // ( π / 4 ) * 0.315392 * 3
+		target.addScaledVector( coeff[ 6 ], 0.743125 * z * z - 0.247708 ); // ( 蟺 / 4 ) * 0.315392 * 3
 		target.addScaledVector( coeff[ 7 ], 2.0 * 0.429043 * x * z );
-		target.addScaledVector( coeff[ 8 ], 0.429043 * ( x * x - y * y ) ); // ( π / 4 ) * 0.546274
+		target.addScaledVector( coeff[ 8 ], 0.429043 * ( x * x - y * y ) ); // ( 蟺 / 4 ) * 0.546274
 
 		return target;
 

@@ -112,9 +112,14 @@ export class ShaderMaterialEncodingSupport extends ShaderMaterial2 {
   }
 
   onBeforeCompile(shader, renderer) {
-    shader.fragmentShader = this.textures.map((texture) => (
-      `uniform sampler2D ${texture.id}; \n${getTexelDecoding(texture.id ?? 'input', texture.colorSpace ?? NoColorSpace)}`
-    )).join('\n') + shader.fragmentShader;
+    const uniformDeclRe = /uniform\s+sampler2D\s+(\w+)/g;
+    const existingUniforms = new Set();
+    let m;
+    while ((m = uniformDeclRe.exec(shader.fragmentShader)) !== null) existingUniforms.add(m[1]);
+    shader.fragmentShader = this.textures.map((texture) => {
+      const decl = existingUniforms.has(texture.id) ? '' : `uniform sampler2D ${texture.id}; \n`;
+      return decl + getTexelDecoding(texture.id ?? 'input', texture.colorSpace ?? NoColorSpace);
+    }).join('\n') + shader.fragmentShader;
     super.onBeforeCompile(shader, renderer);
   }
 

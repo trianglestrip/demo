@@ -5,19 +5,23 @@ import {
   Matrix4,
   Quaternion,
   ShaderMaterial,
+  SRGBColorSpace,
   Vector2,
   Vector3,
+  Vector4,
 } from '../three.js';
 import { serializeObject } from '../core/serialization.js';
+import { downloadBlob } from '../core/download.js';
 import { MaterialExtender } from './material-extender.js';
 import { diamond_frag, diamond_vert, cubeNormalFrag, cubeNormalVert } from './diamond-shaders.js';
 import { cleanUndefined, copyMaterialUserData, copyProps, diamondMaterialPropList, iMaterialIgnoredUserData } from './material-utils.js';
+import { generateUiConfig } from '../ui/presets.js';
 
 export class NormalCaptureMaterial extends ShaderMaterial {
   constructor() {
     super({
-      vertexShader: cubeNormalVert,
-      fragmentShader: cubeNormalFrag,
+      vertexShader: `varying vec3 vNormal;varying vec3 vecPosition;uniform mat4 offsetMatrixInv;uniform vec3 offsetCenter;void main(){vNormal=normalize((offsetMatrixInv*vec4(normal,0.)).xyz);vecPosition=(modelMatrix*offsetMatrixInv*vec4(position-offsetCenter,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*offsetMatrixInv*vec4(position-offsetCenter,1.);}`,
+      fragmentShader: `varying vec3 vNormal;varying vec3 vecPosition;uniform float radius;void main(){vec3 color=normalize(vNormal);color=color*0.5+0.5;gl_FragColor=vec4(color.x,color.y,color.z,length(vecPosition)/radius);}`,
       side: DoubleSide,
       clipping: false,
       uniforms: {
@@ -58,6 +62,22 @@ export class DiamondMaterial extends ShaderMaterial {
         distanceOffset: { value: 0 },
         colorCorrection: { value: new Vector3(1, 1, 1) },
         transmissionMode: { value: 2 },
+        color: { value: new Color(1, 1, 1) },
+        envMapIntensity: { value: 1 },
+        reflectivity: { value: 0.5 },
+        transmission: { value: 0 },
+        refractiveIndex: { value: 2.17 },
+        gammaFactor: { value: 1 },
+        boostFactors: { value: new Vector3(0.892, 0.892, 0.98595025) },
+        rIndexDelta: { value: 0.0098 },
+        absorptionFactor: { value: 1 },
+        squashFactor: { value: 0.98 },
+        geometryFactor: { value: 0.5 },
+        tCubeMapNormals: { value: null },
+        thinBaseLayerFactors: { value: new Vector4() },
+        thinNoiseLayerFactors: { value: new Vector4() },
+        thinColorNoiseParams: { value: new Vector4() },
+        thinFilmFactor: { value: 0 },
       },
     });
     this.typeSlug = DiamondMaterial.TypeSlug;
@@ -83,12 +103,21 @@ export class DiamondMaterial extends ShaderMaterial {
     this.rayBounces = 5;
     this.diamondOrientedEnvMap = 0;
     this.normalsCaptureMap = null;
+    this.rIndexDelta = 0.0098;
+    this.absorptionFactor = 1;
+    this.squashFactor = 0.98;
+    this.geometryFactor = 0.5;
+    this.thinFilmFactor = 0.8;
+    this.thinBaseLayerFactors = new Vector4();
+    this.thinNoiseLayerFactors = new Vector4();
+    this.thinColorNoiseParams = new Vector4();
     this.extraUniformsToUpload = {
       inverseModelMatrix: { value: new Matrix4().identity() },
       radius: { value: 1 },
       centerOffset: { value: new Vector3(0, 0, 0) },
       modelOffsetMatrix: { value: new Matrix4().identity() },
       modelOffsetMatrixInv: { value: new Matrix4().identity() },
+      offsetMatrixInv: { value: new Matrix4().identity() },
     };
     this.envMapIndex = 0;
     this.setDirty = this.setDirty.bind(this);
@@ -125,6 +154,22 @@ export class DiamondMaterial extends ShaderMaterial {
       this.userData.__envIntensity = this.envMapIntensity;
       this.envMapIntensity = scene.envMapIntensity;
     }
+    this.uniforms.color.value.copy(this.color ?? new Color(1, 1, 1));
+    this.uniforms.envMapIntensity.value = this.envMapIntensity ?? 1;
+    this.uniforms.reflectivity.value = this.reflectivity ?? 0.5;
+    this.uniforms.transmission.value = this.transmission ?? 0;
+    this.uniforms.refractiveIndex.value = this.refractiveIndex ?? 2.17;
+    this.uniforms.gammaFactor.value = this.gammaFactor ?? 1;
+    this.uniforms.rIndexDelta.value = this.rIndexDelta ?? 0.0098;
+    this.uniforms.absorptionFactor.value = this.absorptionFactor ?? 1;
+    this.uniforms.squashFactor.value = this.squashFactor ?? 0.98;
+    this.uniforms.geometryFactor.value = this.geometryFactor ?? 0.5;
+    if (this.boostFactors) this.uniforms.boostFactors.value.copy(this.boostFactors);
+    if (this.normalsCaptureMap) this.uniforms.tCubeMapNormals.value = this.normalsCaptureMap;
+    if (this.thinBaseLayerFactors) this.uniforms.thinBaseLayerFactors.value.copy(this.thinBaseLayerFactors);
+    if (this.thinNoiseLayerFactors) this.uniforms.thinNoiseLayerFactors.value.copy(this.thinNoiseLayerFactors);
+    if (this.thinColorNoiseParams) this.uniforms.thinColorNoiseParams.value.copy(this.thinColorNoiseParams);
+    this.uniforms.thinFilmFactor.value = this.thinFilmFactor ?? 0;
     if (this.envMap !== undefined && scene.fixedEnvMapDirection !== undefined) {
       if (scene.fixedEnvMapDirection && !this.defines.FIX_ENV_DIRECTION) {
         this.defines.FIX_ENV_DIRECTION = '1';
@@ -144,6 +189,7 @@ export class DiamondMaterial extends ShaderMaterial {
       this.extraUniformsToUpload.centerOffset.value.fromArray(offsets.centerOffset);
       this.extraUniformsToUpload.modelOffsetMatrix.value.fromArray(offsets.offsetMatrix).premultiply(object.matrixWorld);
       this.extraUniformsToUpload.modelOffsetMatrixInv.value.copy(this.extraUniformsToUpload.modelOffsetMatrix.value).invert();
+      this.extraUniformsToUpload.offsetMatrixInv.value.copy(this.extraUniformsToUpload.modelOffsetMatrixInv.value);
       this.extraUniformsToUpload.radius.value = offsets.radius;
     }
     const normalMap = geometry?.userData?._normalsCaptureMap?.texture;
@@ -168,6 +214,10 @@ export class DiamondMaterial extends ShaderMaterial {
     if (event?.last !== false) this._uiConfig?.uiRefresh?.('postFrame', true, 1);
   }
 
+  clone() {
+    return super.clone();
+  }
+
   set envMaps(value) {
     this.__envMap = value;
     this.refreshEnvUniform();
@@ -188,7 +238,19 @@ export class DiamondMaterial extends ShaderMaterial {
   }
 
   get uiConfig() {
-    this._uiConfig ??= { type: 'folder', label: 'Diamond Material', expanded: true, children: [], limitedUi: true };
+    const self = this;
+    this._uiConfigChildren ??= [
+      { type: 'input', property: [this, 'name'] },
+      { type: 'checkbox', property: [this, 'wireframe'] },
+      { type: 'dropdown', label: 'Environment', property: [this, 'envMapIndex'], children: [0, 1, 2].map((i) => ({ label: 'env' + (i + 1), value: i })) },
+      ...generateUiConfig(this),
+      { type: 'input', label: 'Mesh count', get value() { return self.userData?.__appliedMeshes?.size ?? 0; }, set value(v) {}, disabled: true },
+      { type: 'input', label: 'uuid', get value() { return self.uuid; }, set value(v) {}, disabled: true },
+      { type: 'checkbox', label: 'Render to Depth', hidden: () => this.transmission === 0, get value() { return self.userData?.renderToDepth === true; }, set value(v) { self.userData.renderToDepth = v || undefined; } },
+      { type: 'button', label: 'Download .dmat', value: () => { downloadBlob(new Blob([JSON.stringify(serializeObject(this, false), null, 2)], { type: 'application/json' }), 'diamond-material.dmat'); } },
+    ];
+    this._uiConfig ??= { type: 'folder', label: 'Diamond Material', expanded: true, children: this._uiConfigChildren, limitedUi: true };
+    this._uiConfig.children = [...this._uiConfigChildren, ...(this.materialExtensions?.map((ext) => ext.getUiConfig?.(this))?.filter(Boolean) ?? [])];
     return this._uiConfig;
   }
 

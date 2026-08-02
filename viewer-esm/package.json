@@ -17,5 +17,11 @@
     "analyze-decompile-coverage": "node scripts/analyze-decompile-coverage.mjs",
     "locate-export-anchors": "node scripts/locate-export-anchors.mjs",
     "generate-missing-source-stubs": "node scripts/generate-missing-source-stubs.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.17.0"
+  },
+  "dependencies": {
+    "playwright": "^1.61.1"
   }
 }

@@ -46,7 +46,7 @@ export async function addPluginByName(viewer, name, options = {}) {
   }
 
   if (name === 'TonemapPlugin') {
-    return viewer.addPlugin(new TonemapPlugin(true));
+    return viewer.addPlugin(new TonemapPlugin(false));
   }
 
   return viewer.addPlugin(PluginClass);

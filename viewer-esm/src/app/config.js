@@ -9,7 +9,7 @@ export const config = {
    * minimal — 仅注册 WebGI 独有插件（推荐）
    * full    — 官方 addBasePlugins（含编辑器 UI 等）
    */
-  pluginMode: 'minimal',
+  pluginMode: 'full',
 
   renderer: {
     useRgbm: true,

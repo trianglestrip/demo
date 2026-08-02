@@ -1,4 +1,4 @@
-import { Color, Vector2 } from '../three.js';
+import { Color, Vector2, Vector4 } from '../three.js';
 import { ShaderPass2 } from './shader-pass2.js';
 import { combineDofShader } from './dof-shaders.js';
 
@@ -12,6 +12,18 @@ export class GenericBlendTexturePass extends ShaderPass2 {
 export class AddBlendPass extends GenericBlendTexturePass {
   constructor() {
     super(blendShader('add'), 'colorTexture', 'blendTexture');
+    Object.defineProperty(this, 'weights1', {
+      get() { return this.material?.uniforms?.weight?.value; },
+      set(v) { if (this.material?.uniforms?.weight?.value) this.material.uniforms.weight.value.copy(v); },
+    });
+    Object.defineProperty(this, 'weights2', {
+      get() { return this.material?.uniforms?.weight2?.value; },
+      set(v) { if (this.material?.uniforms?.weight2?.value) this.material.uniforms.weight2.value.copy(v); },
+    });
+    Object.defineProperty(this, 'blendTexture', {
+      get() { return this.material?.uniforms?.blendTexture?.value; },
+      set(v) { if (this.material?.uniforms?.blendTexture) this.material.uniforms.blendTexture.value = v; },
+    });
   }
 }
 
@@ -43,6 +55,8 @@ function blendShader(mode = 'mix') {
       colorTexture: { value: null },
       blendTexture: { value: null },
       intensity: { value: 1 },
+      weight: { value: new Vector4(1, 1, 1, 1) },
+      weight2: { value: new Vector4(0, 0, 0, 0) },
     },
     vertexShader: defaultVertex(),
     fragmentShader: `

@@ -21,6 +21,23 @@ export function updateMaterialDefines(defines, material) {
   }
 }
 
-export function getTexelDecoding(_id, _colorSpace) {
-  return '';
+import { NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace } from '../three.js';
+
+const RGBM16ColorSpace = 'rgbm-16';
+
+function getTexelDecodingFunction(name, colorSpace) {
+  if (!colorSpace || colorSpace === NoColorSpace || colorSpace === LinearSRGBColorSpace) {
+    return `#define ${name}( value ) ( value )`;
+  }
+  if (colorSpace === SRGBColorSpace || colorSpace === 'srgb') {
+    return `#define ${name}( value ) vec4( mix( (value).rgb / 12.92, pow( (value).rgb + vec3(0.055) ) / vec3(1.055), vec3(2.4) ), (value).a )`;
+  }
+  if (colorSpace === RGBM16ColorSpace || colorSpace === 'rgbm-16') {
+    return `#define ${name}( value ) vec4( (value).rgb * (value).a * 16.0, 1.0 )`;
+  }
+  return `#define ${name}( value ) ( value )`;
+}
+
+export function getTexelDecoding(id, colorSpace) {
+  return getTexelDecodingFunction(id + 'TexelToLinear', colorSpace ?? SRGBColorSpace) + '\n';
 }

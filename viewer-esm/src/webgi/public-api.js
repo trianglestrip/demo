@@ -18,4 +18,5 @@ export {
   CameraViewPlugin,
   LoadingScreenPlugin,
   BaseGroundPlugin,
+  RandomizedDirectionalLight,
 } from './decompiled/index.js';

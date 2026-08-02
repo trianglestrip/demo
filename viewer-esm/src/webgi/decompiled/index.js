@@ -15,7 +15,8 @@ export {
 } from './rendering/postprocessing.js';
 export { ShaderPass2 } from './rendering/shader-pass2.js';
 export { combineDofShader } from './rendering/dof-shaders.js';
-export { AddBlendPass, DepthOfFieldPass, GenericBlendTexturePass, SSBevelPass } from './rendering/extra-passes.js';
+export { GenericBlendTexturePass, AddBlendPass, DepthOfFieldPass, SSBevelPass } from './rendering/extra-passes.js';
+export { BloomPass, CombinedPostPass, SSRTAOPass, SSAOPass, SSRPass, TAAPass, BilateralFilterPass } from './rendering/pp-passes.js';
 export { MaterialExtender } from './materials/material-extender.js';
 export { AShaderMaterial2, ShaderMaterial2, ShaderMaterialEncodingSupport } from './materials/shader-materials.js';
 export { MeshBasicMaterial2, MeshStandardMaterial2 } from './materials/mesh-materials.js';
@@ -71,6 +72,46 @@ export {
   GemRefractionPlugin,
   RainbowDiamondPlugin,
 } from './plugins/jewel-plugins.js';
+export {
+  FBXLoadPlugin, KTX2LoadPlugin, EXRLoadPlugin, ObjMtlLoadPlugin,
+  STLLoadPlugin, Rhino3dmLoadPlugin, GLTFMeshOptPlugin,
+  GLTFKHRMaterialVariantsPlugin,
+} from './plugins/load-plugins.js';
+export { GLTFAnimationPlugin } from './plugins/gltf-animation-plugin.js';
+export { AnisotropyPlugin } from './plugins/anisotropy-plugin.js';
+export { DropzonePlugin, Dropzone } from './plugins/dropzone-plugin.js';
+export { FragmentClippingExtensionPlugin, FragmentClippingMode } from './plugins/fragment-clipping-plugin.js';
+export { FullScreenPlugin } from './plugins/fullscreen-plugin.js';
+export { GenericFilterPlugin } from './plugins/generic-filter-plugin.js';
+export { GroundPlugin } from './plugins/ground-plugin.js';
+export { HDRiGroundPlugin } from './plugins/hdri-ground-plugin.js';
+export { InteractionPromptPlugin } from './plugins/interaction-prompt-plugin.js';
+export { LoadingScreenPlugin } from './plugins/loading-screen-plugin.js';
+export { ModelStagePlugin } from './plugins/model-stage-plugin.js';
+export { NormalBufferPlugin } from './plugins/normal-buffer-plugin.js';
+export { ParallaxCameraControllerPlugin } from './plugins/parallax-camera-controller-plugin.js';
+export { RandomizedDirectionalLightPlugin } from './plugins/randomized-directional-light-plugin.js';
+export { TriplanarUVMappingPlugin } from './plugins/triplanar-uv-mapping-plugin.js';
+export * from './plugins/gltf-material-extension-imports.js';
+export * from './plugins/gltf-material-extensions.js';
+export {
+  MultiFilterPlugin, addBloomData, BloomPlugin, CombinedPostPlugin,
+  DepthOfFieldPlugin, FrameFadePlugin, ProgressivePlugin,
+  SSGIPlugin, SSRPlugin, SSAOPlugin, SSBevelPlugin,
+  TemporalAAPlugin, ChromaticAberrationPlugin, VignettePlugin,
+  FilmicGrainPlugin, addLUTData, LUTPlugin, SSContactShadows,
+} from './plugins/pp-plugins.js';
+export { CameraViewPlugin } from './plugins/camera-view-plugin.js';
+export { GBufferPlugin } from './plugins/gbuffer-plugin.js';
+export { TonemapPlugin } from './plugins/tonemap-plugin.js';
+export { GammaCorrectionPlugin } from './plugins/gamma-correction-plugin.js';
+export { ThinFilmLayerPlugin } from './plugins/thin-film-layer-plugin.js';
+export { NoiseBumpMaterialPlugin } from './plugins/noise-bump-material-plugin.js';
+export { CustomBumpMapPlugin } from './plugins/custom-bump-map-plugin.js';
+export { ClearcoatTintPlugin } from './plugins/clearcoat-tint-plugin.js';
+export { VelocityBufferPlugin } from './plugins/velocity-buffer-plugin.js';
+export { LayeredMaterialPlugin } from './plugins/layered-material-plugin.js';
+export { WatchHandsPlugin } from './plugins/watch-hands-plugin.js';
 export * from './plugins/plugin-stubs.js';
 export * from './geometry/geometry-tools.js';
 export * from './media/recording.js';

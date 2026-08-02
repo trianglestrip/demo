@@ -41,6 +41,7 @@ export class MaterialExtender {
   static RegisterExtensions(material, extensions) {
     const registered = [];
     for (const extension of extensions ?? []) {
+      if (!extension) continue;
       if (extension.isCompatible && !extension.isCompatible(material)) continue;
       registered.push(extension);
       extension.uuid ??= crypto.randomUUID?.() ?? String(Math.random());

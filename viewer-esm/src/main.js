@@ -9,6 +9,7 @@ async function bootstrap() {
       createProjectFromConfig(config),
       createViewerOptionsFromConfig(config)
     );
+    window.__viewer = viewer;
     await viewer.ready;
     if (status) {
       status.textContent = `WebGI ESM · ${config.pluginMode} 插件栈`;

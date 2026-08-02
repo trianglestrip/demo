@@ -209,7 +209,8 @@ export class AMaterialManager extends SimpleEventDispatcher {
 export class MaterialManager extends AMaterialManager {
   _generateFromTemplate(template, params = {}) {
     let material;
-    const config = { ...template, customMaterialExtensions: [...(template.customMaterialExtensions ?? []), ...this._materialExtensions] };
+    const extensionObjects = this._materialExtensions.filter((entry) => entry && typeof entry === 'object' && !(typeof entry === 'string'));
+    const config = { ...template, customMaterialExtensions: [...(template.customMaterialExtensions ?? []), ...extensionObjects] };
     const legacyColor = params.metadata?.version <= 4.5;
     if (legacyColor) ColorManagement.enabled = false;
     try {

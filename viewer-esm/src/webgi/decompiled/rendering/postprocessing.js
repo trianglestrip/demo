@@ -5,14 +5,19 @@ import {
   Color,
   HalfFloatType,
   Mesh,
+  NearestFilter,
   NormalBlending,
   OrthographicCamera,
+  RGBAFormat,
   ShaderMaterial,
   UniformsUtils,
+  UnsignedByteType,
   Vector2,
   WebGLRenderTarget,
 } from '../three.js';
 import { CopyShader } from './copy-shader.js';
+import { setThreeRendererMode } from './renderer-mode.js';
+import { RGBM16ColorSpace_, patchShaderEncodingSupport } from '../generated/remaining-stubs.js';
 
 export class Pass {
   constructor() {
@@ -341,3 +346,203 @@ export class RenderPass extends Pass {
     renderer.autoClear = oldAutoClear;
   }
 }
+
+export class RenderPass2 extends RenderPass {
+  get transparentTarget() {
+    return this._transparentTarget || (this._transparentTarget = this._viewer
+      .renderer.getTempTarget({
+        sizeMultiplier: 1,
+        samples: this._viewer.renderer.composerTarget.samples || 0,
+        colorSpace: RGBM16ColorSpace_,
+        type: this._viewer.renderer.rendererObject.extensions.has(
+          "EXT_color_buffer_half_float") ? HalfFloatType : UnsignedByteType,
+        format: RGBAFormat,
+        minFilter: NearestFilter,
+        magFilter: NearestFilter,
+        depthBuffer: !1
+      })), this._transparentTarget
+  }
+  _releaseTransparentTarget() {
+    this._transparentTarget && this._viewer.renderer.releaseTempTarget(this
+      ._transparentTarget), this._transparentTarget = void 0
+  }
+  constructor(viewer, doTransmissionFix = true) {
+    super();
+    this.blurTransmissionTarget = true;
+    this.preserveTransparentTarget = false;
+    this._viewer = viewer;
+    this._doTransmissionFix = doTransmissionFix;
+    this.clear = true;
+    this.clearColor = new Color(0, 0, 0);
+    this.clearAlpha = 0;
+    this.clearDepth = false;
+    this._blendPass = new ShaderPass(
+      patchShaderEncodingSupport(
+        {
+          uniforms: {
+            tDiffuse: { value: null },
+            tDiffuse2: { value: null },
+          },
+          vertexShader: defaultVertexShader(),
+          fragmentShader: `varying vec2 vUv;
+uniform sampler2D tDiffuse;
+uniform sampler2D tDiffuse2;
+void main() {
+  vec4 a = tDiffuseTexelToLinear(texture2D(tDiffuse, vUv));
+  vec4 b = tDiffuse2TexelToLinear(texture2D(tDiffuse2, vUv));
+  vec4 c;
+  c = vec4(a.rgb * (1. - b.a) + b.rgb * b.a, 1.);
+  gl_FragColor = c;
+}`,
+        },
+        'tDiffuse',
+        'tDiffuse2'
+      ),
+      'tDiffuse'
+    );
+    this._blendPass.clear = false;
+    this._blendPass.needsSwap = true;
+  }
+  render(renderer, writeBuffer, readBuffer, deltaTime, maskActive) {
+    let swap = false;
+    renderer.userData.mainRenderPass = true;
+    if (!this._doTransmissionFix) {
+      super.render(renderer, writeBuffer, readBuffer, deltaTime, maskActive);
+      this.needsSwap = swap;
+      renderer.userData.mainRenderPass = undefined;
+      return;
+    }
+    const userData = renderer.userData;
+    if (!userData) console.error("threejs is not patched?");
+    const useGBufferDepth = this._viewer.useGBufferDepth;
+    let depthRenderBuffer;
+    if (useGBufferDepth) {
+      const target = this._viewer.getPluginByType('GBuffer')?.getTarget();
+      if (target) {
+        const properties = renderer.properties.get(target);
+        depthRenderBuffer = properties.__webglDepthRenderbuffer || properties.__webglDepthbuffer;
+      } else {
+        console.warn("No Gbuffer present for depth prepass.");
+      }
+    }
+    let render = () => {
+      super.render(renderer, undefined, readBuffer, deltaTime, maskActive, depthRenderBuffer);
+    };
+    if (this._viewer.useRgbm) {
+      swap = false;
+      if (!renderer.info.autoReset) throw "renderer.info.autoReset must be true";
+      {
+        const oldAutoClearDepth = renderer.autoClearDepth;
+        renderer.autoClearDepth = !useGBufferDepth;
+        setThreeRendererMode(renderer, {
+          shadowMapRender: true,
+          backgroundRender: true,
+          opaqueRender: true,
+          transparentRender: false,
+          transmissionRender: false,
+        }, render);
+        renderer.autoClearDepth = oldAutoClearDepth;
+      }
+      if (!useGBufferDepth) {
+        const properties = renderer.properties.get(readBuffer);
+        depthRenderBuffer = properties.__webglDepthRenderbuffer || properties.__webglDepthbuffer;
+      }
+      render = () => {
+        super.render(renderer, undefined, this.transparentTarget, deltaTime, maskActive, depthRenderBuffer);
+      };
+      {
+        const oldClear = this.clear;
+        const oldAutoClearDepth = renderer.autoClearDepth;
+        renderer.autoClearDepth = false;
+        this.clear = true;
+        setThreeRendererMode(renderer, {
+          shadowMapRender: false,
+          backgroundRender: false,
+          opaqueRender: false,
+          transparentRender: true,
+          transmissionRender: false,
+        }, render);
+        this.clear = oldClear;
+        renderer.autoClearDepth = oldAutoClearDepth;
+      }
+      if (this._blendPass && renderer.info.render.calls > 0) {
+        this._blendPass.uniforms.tDiffuse2.value = this.transparentTarget.texture;
+        this._blendPass.render(renderer, writeBuffer, readBuffer, deltaTime, maskActive);
+        swap = true;
+      }
+      {
+        const oldClear = this.clear;
+        this.clear = false;
+        userData.transmissionRenderTarget = swap ? writeBuffer : readBuffer;
+        userData.blurTransmissionTarget = this.blurTransmissionTarget;
+        setThreeRendererMode(renderer, {
+          shadowMapRender: false,
+          backgroundRender: false,
+          opaqueRender: false,
+          transparentRender: false,
+          transmissionRender: true,
+        }, render);
+        userData.blurTransmissionTarget = undefined;
+        userData.transmissionRenderTarget = undefined;
+        this.clear = oldClear;
+      }
+      if (this._blendPass && renderer.info.render.calls > 0) {
+        this._blendPass.uniforms.tDiffuse2.value = this.transparentTarget.texture;
+        this._blendPass.render(renderer, writeBuffer, readBuffer, deltaTime, maskActive);
+        swap = true;
+      }
+    } else {
+      {
+        const oldClear = this.clear;
+        const oldAutoClearDepth = renderer.autoClearDepth;
+        renderer.autoClearDepth = !useGBufferDepth;
+        this.clear = true;
+        setThreeRendererMode(renderer, {
+          shadowMapRender: true,
+          backgroundRender: true,
+          opaqueRender: true,
+          transparentRender: true,
+          transmissionRender: false,
+        }, render);
+        this.clear = oldClear;
+        renderer.autoClearDepth = oldAutoClearDepth;
+      }
+      {
+        this._viewer.renderer.blit(readBuffer.texture, writeBuffer, {
+          clear: true
+        });
+        const oldClear = this.clear;
+        this.clear = false;
+        userData.transmissionRenderTarget = writeBuffer;
+        userData.blurTransmissionTarget = this.blurTransmissionTarget;
+        setThreeRendererMode(renderer, {
+          shadowMapRender: false,
+          backgroundRender: false,
+          opaqueRender: false,
+          transparentRender: false,
+          transmissionRender: true,
+        }, render);
+        userData.blurTransmissionTarget = undefined;
+        userData.transmissionRenderTarget = undefined;
+        this.clear = oldClear;
+      }
+      swap = false;
+    }
+    if (!this.preserveTransparentTarget) this._releaseTransparentTarget();
+    this.needsSwap = swap;
+    renderer.userData.mainRenderPass = undefined;
+  }
+  dispose() {
+    this._releaseTransparentTarget();
+    super.dispose();
+  }
+}
+
+function defaultVertexShader() {
+  return `varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}`;
+}
+
