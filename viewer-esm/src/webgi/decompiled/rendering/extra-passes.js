@@ -64,10 +64,13 @@ function blendShader(mode = 'mix') {
       uniform sampler2D colorTexture;
       uniform sampler2D blendTexture;
       uniform float intensity;
+      uniform vec4 weight;
+      uniform vec4 weight2;
       void main() {
-        vec4 base = texture2D(colorTexture, vUv);
-        vec4 blend = texture2D(blendTexture, vUv) * intensity;
-        gl_FragColor = ${mode === 'add' ? 'base + blend' : 'mix(base, blend, clamp(intensity, 0.0, 1.0))'};
+        vec4 base = colorTextureTexelToLinear(texture2D(colorTexture, vUv));
+        vec4 blend = blendTextureTexelToLinear(texture2D(blendTexture, vUv)) * intensity;
+        vec4 result = ${mode === 'add' ? 'base + blend' : 'base * weight + blend * weight2'};
+        gl_FragColor = linearToOutputTexel(result);
       }
     `,
   };

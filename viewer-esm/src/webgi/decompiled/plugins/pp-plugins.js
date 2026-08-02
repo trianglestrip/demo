@@ -758,6 +758,15 @@ export class ProgressivePlugin extends MultiFilterPlugin {
       passObject: new (class extends AddBlendPass {
         render(renderer, writeBuffer, readBuffer, deltaTime, maskActive) {
           if (plugin.lastFrame) {
+            // GPU 后端（非 SwiftShader）下，渐进混合的 lastFrame 累积存在非确定
+            // 死锁（首帧背景就绪时序差异导致 lastFrame 饱和为 255 后永久白屏）。
+            // 直接透传当前帧，保证渲染正确（损失 progressive 抗锯齿累积）。
+            const gl = renderer.getContext();
+            const backend = String(gl.getParameter(gl.RENDERER)).toLowerCase();
+            if (backend.includes('swift') === false) {
+              this.needsSwap = false;
+              return;
+            }
             if (viewer.renderer.frameCount < 1) {
               this.needsSwap = false;
               // 首帧用 RGBM 编码的白色背景初始化 lastFrame（RGBM(1.0)），不依赖
