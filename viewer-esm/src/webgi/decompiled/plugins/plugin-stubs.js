@@ -81,6 +81,7 @@ export class CameraController extends BasicControls {
   positionUpdated() {
     if (this.autoLookAtTarget) this.cameraObject?.lookAt?.(this._targetVec);
     this.targetUpdated(false);
+    this.dispatchEvent?.({ type: 'update' });
   }
   targetUpdated() {
     const t = this._targetVec;
@@ -88,6 +89,10 @@ export class CameraController extends BasicControls {
     if (this.autoLookAtTarget && (!this._controls || !this._controls.enabled)) {
       this.cameraObject?.lookAt?.(t);
     }
+  }
+  setDirty(e) {
+    this.dispatchEvent?.({ ...e, type: 'update' });
+    return this;
   }
   activateMain() { this.refreshCameraControls(false); }
   deactivateMain() { this.refreshCameraControls(false); }

@@ -2,7 +2,7 @@
 // These keep public API coverage explicit while individual implementations are migrated.
 
 import { ShaderMaterialEncodingSupport } from '../materials/shader-materials.js';
-import { Box3 as _Box3, Color as _Color, Vector3 as _Vector3, Vector2 as _Vector2, Raycaster as _Raycaster, Matrix4 as _Matrix4, DirectionalLight as _DirectionalLight } from '../three.js';
+import { Box3 as _Box3, Color as _Color, Vector3 as _Vector3, Vector2 as _Vector2, Raycaster as _Raycaster, Matrix4 as _Matrix4, DirectionalLight as _DirectionalLight, Spherical as _Spherical, MathUtils as _MathUtils } from '../three.js';
 
 class RemainingStub {
   constructor(type, ...args) {
@@ -53,10 +53,16 @@ export function animateAsync(options, popAnimations) {
     const start = performance.now();
     const easeFn = typeof ease === 'function' ? ease : (t => t);
     let stopped = false;
-    if (popAnimations) popAnimations.push(() => { stopped = true; });
-    function tick(now) {
+    let rafId = null;
+    let timerId = null;
+    if (popAnimations) popAnimations.push(() => { stopped = true; if (rafId !== null) cancelAnimationFrame(rafId); if (timerId !== null) clearTimeout(timerId); });
+    function done() {
+      onComplete?.();
+      resolve();
+    }
+    function tick() {
       if (stopped) { onStop?.(); reject(new Error('stopped')); return; }
-      const elapsed = now - start;
+      const elapsed = performance.now() - start;
       let t = Math.min(elapsed / duration, 1);
       t = easeFn(t);
       if (from && to && typeof from.lerp === 'function') {
@@ -64,10 +70,12 @@ export function animateAsync(options, popAnimations) {
       } else if (from !== undefined && to !== undefined) {
         onUpdate?.(from + (to - from) * t);
       }
-      if (t >= 1) { onComplete?.(); resolve(); return; }
-      requestAnimationFrame(tick);
+      if (t >= 1) { done(); return; }
+      rafId = requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
+    // rAF 在 headless/不可见页面可能暂停，用 setTimeout 兜底保证动画按时完成。
+    timerId = setTimeout(done, duration + 100);
   });
 }
 
@@ -1094,16 +1102,63 @@ export function uiVector(...args) { return noopDec(); }
 
 
 // --- added for decompiled plugin imports ---
-export function animateCameraToViewSpherical(activeCamera, view, duration, ease, driver, popAnimations) {
+function sphericalFromObject(e, t) {
+  const offset = e.position.clone().sub(t);
+  const spherical = new _Spherical().setFromVector3(offset);
+  return spherical.makeSafe();
+}
+
+function lerpAngle(a, b, t) {
+  const delta = b - a;
+  return delta >= Math.PI
+    ? a + (delta - 2 * Math.PI) * t
+    : delta <= -Math.PI
+      ? a + (delta + 2 * Math.PI) * t
+      : a + delta * t;
+}
+
+export function animateCameraToViewSpherical(activeCamera, view, duration, ease, driver, popAnimations, overrides) {
+  const startTarget = activeCamera.target.clone();
+  const tmpTarget = new _Vector3();
+  const tmpPos = new _Vector3();
+  const parent = activeCamera.cameraObject.parent;
+  const up = activeCamera.cameraObject.up.clone();
+  const startSpherical = sphericalFromObject({
+    position: activeCamera.cameraObject.getWorldPosition(new _Vector3()),
+    up: parent ? up.transformDirection(parent.matrixWorld) : up,
+  }, startTarget);
+  const viewSpherical = sphericalFromObject(view, view.target);
+  const spherical = new _Spherical();
+
+  function apply() {
+    activeCamera.position.copy(parent ? parent.worldToLocal(tmpPos) : tmpPos);
+    activeCamera.target.copy(tmpTarget);
+    activeCamera.positionUpdated();
+  }
+
   return animateAsync({
-    from: activeCamera.position.clone(),
-    to: view.position ? (view.position.clone ? view.position.clone() : new activeCamera.position.constructor(view.position.x, view.position.y, view.position.z)) : activeCamera.position.clone(),
+    from: 0,
+    to: 1,
     duration,
     ease,
     driver,
-    onUpdate: pos => { activeCamera.position.copy(pos); },
-    onComplete: () => {},
-    onStop: () => {},
+    ...(overrides || {}),
+    onUpdate: (t) => {
+      spherical.phi = lerpAngle(startSpherical.phi, viewSpherical.phi, t);
+      spherical.theta = lerpAngle(startSpherical.theta, viewSpherical.theta, t);
+      spherical.radius = _MathUtils.lerp(startSpherical.radius, viewSpherical.radius, t);
+      tmpTarget.copy(startTarget).lerp(view.target, t);
+      tmpPos.setFromSpherical(spherical).add(tmpTarget);
+      apply();
+    },
+    onComplete: () => {
+      tmpPos.copy(view.position);
+      tmpTarget.copy(view.target);
+      apply();
+    },
+    onStop: () => {
+      throw new Error('Animation Stopped');
+    },
   }, popAnimations);
 }
 export class CustomContextGrid extends RemainingStub {

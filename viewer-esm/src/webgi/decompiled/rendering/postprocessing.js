@@ -6,6 +6,7 @@ import {
   HalfFloatType,
   Mesh,
   NearestFilter,
+  NoColorSpace,
   NormalBlending,
   OrthographicCamera,
   RGBAFormat,
@@ -17,7 +18,7 @@ import {
 } from '../three.js';
 import { CopyShader } from './copy-shader.js';
 import { setThreeRendererMode } from './renderer-mode.js';
-import { RGBM16ColorSpace_, patchShaderEncodingSupport } from '../generated/remaining-stubs.js';
+import { patchShaderEncodingSupport } from '../generated/remaining-stubs.js';
 
 export class Pass {
   constructor() {
@@ -353,7 +354,7 @@ export class RenderPass2 extends RenderPass {
       .renderer.getTempTarget({
         sizeMultiplier: 1,
         samples: this._viewer.renderer.composerTarget.samples || 0,
-        colorSpace: RGBM16ColorSpace_,
+        colorSpace: NoColorSpace,
         type: this._viewer.renderer.rendererObject.extensions.has(
           "EXT_color_buffer_half_float") ? HalfFloatType : UnsignedByteType,
         format: RGBAFormat,
@@ -393,6 +394,7 @@ void main() {
   vec4 c;
   c = vec4(a.rgb * (1. - b.a) + b.rgb * b.a, 1.);
   gl_FragColor = c;
+  #include <colorspace_fragment>
 }`,
         },
         'tDiffuse',

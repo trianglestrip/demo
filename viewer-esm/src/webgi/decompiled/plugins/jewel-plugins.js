@@ -406,7 +406,8 @@ export class GemRefractionPlugin extends AViewerPlugin {
       parsFragmentSnippet: (_renderer, material) => {
         return this.enabled && material?.materialObject?.userData?._gemInclusions?.hasInclusions ? '\n        ' : '';
       },
-      shaderExtender: (shader, _material, _renderer) => {
+      shaderExtender: (shader, material, _renderer) => {
+        if (!this.enabled || !(material?.materialObject?.userData?._gemInclusions?.hasInclusions)) return;
         shader.fragmentShader = shader.fragmentShader.replace('#glMarker diamondFragFlag', '#glMarker diamondFragFlag');
         shader.fragmentShader = shader.fragmentShader.replace('#glMarker inclusionsColorNormalTag', '');
         shader.fragmentShader = shader.fragmentShader.replace('#glMarker inclusionsTag2', '');

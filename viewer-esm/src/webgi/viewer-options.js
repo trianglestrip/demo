@@ -26,6 +26,7 @@ export function resolveBasePluginOptions(userConfig) {
     importPopup: plugins.importPopup === true,
     ground: plugins.ground !== false,
     bloom: plugins.bloom !== false,
+    interactionPrompt: plugins.interactionPrompt !== false,
   };
 }
 

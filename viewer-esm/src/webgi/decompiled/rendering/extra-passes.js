@@ -9,9 +9,34 @@ export class GenericBlendTexturePass extends ShaderPass2 {
   }
 }
 
-export class AddBlendPass extends GenericBlendTexturePass {
-  constructor() {
-    super(blendShader('add'), 'colorTexture', 'blendTexture');
+export class AddBlendPass extends ShaderPass2 {
+  constructor(blendTexture = null, maxIntensity = 120) {
+    super({
+      defines: { MAX_INTENSITY: maxIntensity },
+      uniforms: {
+        tDiffuse: { value: null },
+        tDiffuse2: { value: blendTexture },
+        weight: { value: new Vector4(1, 1, 1, 1) },
+        weight2: { value: new Vector4(1, 1, 1, 1) },
+      },
+      vertexShader: defaultVertex(),
+      fragmentShader: `
+        varying vec2 vUv;
+        uniform vec4 weight;
+        uniform vec4 weight2;
+        void main() {
+          vec4 texel = clamp(
+            weight * tDiffuseTexelToLinear(texture2D(tDiffuse, vUv)) +
+            weight2 * tDiffuse2TexelToLinear(texture2D(tDiffuse2, vUv)),
+            vec4(0), vec4(MAX_INTENSITY)
+          );
+          gl_FragColor = texel;
+          #include <colorspace_fragment>
+        }
+      `,
+    }, 'tDiffuse', 'tDiffuse2');
+    this.clear = false;
+    this.needsSwap = true;
     Object.defineProperty(this, 'weights1', {
       get() { return this.material?.uniforms?.weight?.value; },
       set(v) { if (this.material?.uniforms?.weight?.value) this.material.uniforms.weight.value.copy(v); },
@@ -21,8 +46,8 @@ export class AddBlendPass extends GenericBlendTexturePass {
       set(v) { if (this.material?.uniforms?.weight2?.value) this.material.uniforms.weight2.value.copy(v); },
     });
     Object.defineProperty(this, 'blendTexture', {
-      get() { return this.material?.uniforms?.blendTexture?.value; },
-      set(v) { if (this.material?.uniforms?.blendTexture) this.material.uniforms.blendTexture.value = v; },
+      get() { return this.material?.uniforms?.tDiffuse2?.value; },
+      set(v) { if (this.material?.uniforms?.tDiffuse2) this.material.uniforms.tDiffuse2.value = v; },
     });
   }
 }
@@ -49,7 +74,7 @@ export class SSBevelPass extends ShaderPass2 {
   }
 }
 
-function blendShader(mode = 'mix') {
+function blendShader() {
   return {
     uniforms: {
       colorTexture: { value: null },
@@ -69,7 +94,7 @@ function blendShader(mode = 'mix') {
       void main() {
         vec4 base = colorTextureTexelToLinear(texture2D(colorTexture, vUv));
         vec4 blend = blendTextureTexelToLinear(texture2D(blendTexture, vUv)) * intensity;
-        vec4 result = ${mode === 'add' ? 'base + blend' : 'base * weight + blend * weight2'};
+        vec4 result = base * weight + blend * weight2;
         gl_FragColor = linearToOutputTexel(result);
       }
     `,

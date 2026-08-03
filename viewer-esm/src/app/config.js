@@ -24,6 +24,12 @@ export const config = {
     importPopup: false,
     ground: true,
     bloom: true,
+    /**
+     * 与原版 baseline（test-baseline.html）一致：不注册 InteractionPromptPlugin。
+     * 该插件的自动相机漂移动画会持续调用 positionUpdated -> scene.setDirty ->
+     * renderer.reset，导致 frameCount 永久停留在 1-7，progressive 永远无法收敛。
+     */
+    interactionPrompt: false,
   },
 
   diamond: true,

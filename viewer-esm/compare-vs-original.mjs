@@ -38,6 +38,16 @@ async function capture(browser, url, label) {
   await page.setViewportSize(VIEWPORT);
   await page.goto(url, { waitUntil: 'load', timeout: 30000 }).catch(e => errors.push('NAV: ' + e.message));
   await page.waitForTimeout(waitMs);
+  // Wait for status to indicate viewer is ready (not "加载中"), up to waitMs more.
+  try {
+    await page.waitForFunction(() => {
+      const st = document.getElementById('status');
+      return !!st && !st.textContent.includes('加载中') && !!window.__viewer?.viewer;
+    }, { timeout: Math.max(20000, waitMs) });
+  } catch (e) {
+    errors.push('WAIT_STATUS: ' + e.message);
+  }
+  await page.waitForTimeout(5000);
 
   const probe = await page.evaluate(() => {
     const v = window.viewer || window.__viewer;

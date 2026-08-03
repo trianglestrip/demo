@@ -1,6 +1,5 @@
 import {
   Color,
-  DataTexture,
   HalfFloatType,
   LinearFilter,
   Matrix4,
@@ -758,24 +757,13 @@ export class ProgressivePlugin extends MultiFilterPlugin {
       passObject: new (class extends AddBlendPass {
         render(renderer, writeBuffer, readBuffer, deltaTime, maskActive) {
           if (plugin.lastFrame) {
-            // GPU 后端（非 SwiftShader）下，渐进混合的 lastFrame 累积存在非确定
-            // 死锁（首帧背景就绪时序差异导致 lastFrame 饱和为 255 后永久白屏）。
-            // 直接透传当前帧，保证渲染正确（损失 progressive 抗锯齿累积）。
-            const gl = renderer.getContext();
-            const backend = String(gl.getParameter(gl.RENDERER)).toLowerCase();
-            if (backend.includes('swift') === false) {
-              this.needsSwap = false;
-              return;
-            }
             if (viewer.renderer.frameCount < 1) {
+              // 首帧直接用已渲染的 readBuffer 初始化 lastFrame（与原版一致）。
+              // 不要用 RGBM 白 DataTexture：readBuffer 在 RenderPass 之后已包含
+              // 完整帧（背景+不透明+透明合成），且正确的加权混合 + MAX_INTENSITY
+              // clamp 不会因首帧内容产生永久饱和。
               this.needsSwap = false;
-              // 首帧用 RGBM 编码的白色背景初始化 lastFrame（RGBM(1.0)），不依赖
-              // readBuffer 内容：后端时序差异下首帧背景可能未就绪（clear 白 raw
-              // 1.0），直接 blit 会污染 lastFrame 导致 progressive 混合永久饱和。
-              const bgTex = new DataTexture(new Uint8Array([254, 254, 254, 16]), 1, 1);
-              bgTex.needsUpdate = true;
-              viewer.renderer.blit(bgTex, plugin.lastFrame, {});
-              bgTex.dispose();
+              if (readBuffer?.texture) viewer.renderer.blit(readBuffer.texture, plugin.lastFrame, {});
               return;
             }
             this.needsSwap = true;

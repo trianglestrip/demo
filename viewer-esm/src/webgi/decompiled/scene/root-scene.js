@@ -44,12 +44,13 @@ export class RootScene extends Scene {
     const prev = this.activeCamera;
     if (!camera) camera = this.defaultCamera;
     if (prev !== camera) {
-      if (this._activeCamera >= 0) {
-        const old = this._cameras[this._activeCamera];
-        old.deactivateMain?.();
-      }
+      if (prev && prev.removeEventListener) prev.removeEventListener('update', this._boundCameraUpdate);
       if (camera) {
         camera.activateMain?.();
+        if (camera.addEventListener) {
+          this._boundCameraUpdate = (e) => this._activeCameraUpdate(e);
+          camera.addEventListener('update', this._boundCameraUpdate);
+        }
         let idx = this._cameras.indexOf(camera);
         if (idx < 0) {
           this._cameras.push(camera);
@@ -63,6 +64,13 @@ export class RootScene extends Scene {
       this.setDirty();
       this.refreshActiveCameraNearFar();
     }
+  }
+
+  _activeCameraUpdate(e) {
+    if (e?.optionsUpdate) this._optionsUpdate?.(e);
+    this.setDirty();
+    this.refreshActiveCameraNearFar();
+    this.dispatchEvent({ ...e, type: 'activeCameraUpdate' });
   }
 
   get renderCamera() {
@@ -194,8 +202,38 @@ export class RootScene extends Scene {
 
   getBounds(visible) {
     const box = new Box3();
-    box.setFromObject(this, visible);
+    this._expandByObjectSkippingBboxHidden(box, this, !!visible);
     return box;
+  }
+
+  _expandByObjectSkippingBboxHidden(box, object, precise) {
+    if (object.userData?.bboxVisible === false) return;
+    if (object.boundingBox !== undefined) {
+      if (object.boundingBox === null) object.computeBoundingBox();
+      const _box = new Box3().copy(object.boundingBox);
+      _box.applyMatrix4(object.matrixWorld);
+      box.union(_box);
+    } else {
+      const geometry = object.geometry;
+      if (geometry !== undefined) {
+        if (precise && geometry.attributes?.position !== undefined) {
+          const pos = geometry.attributes.position;
+          for (let i = 0, count = pos.count; i < count; i++) {
+            const v = new Vector3().fromBufferAttribute(pos, i).applyMatrix4(object.matrixWorld);
+            box.expandByPoint(v);
+          }
+        } else {
+          if (geometry.boundingBox === null) geometry.computeBoundingBox();
+          const _box = new Box3().copy(geometry.boundingBox);
+          _box.applyMatrix4(object.matrixWorld);
+          box.union(_box);
+        }
+      }
+    }
+    const children = object.children;
+    for (let i = 0, len = children.length; i < len; i++) {
+      this._expandByObjectSkippingBboxHidden(box, children[i], precise);
+    }
   }
 
   refreshActiveCameraNearFar() {
@@ -203,17 +241,20 @@ export class RootScene extends Scene {
     if (!camera) return;
     const cameraObject = camera.cameraObject;
     if (cameraObject?.userData?.autoNearFar === false) {
-      camera.near = cameraObject.userData.minNearPlane ?? 0.01;
+      camera.near = cameraObject.userData.minNearPlane ?? 0.5;
       camera.far = cameraObject.userData.maxFarPlane ?? 1000;
       return;
     }
     const bounds = this.getBounds(false);
+    if (bounds.isEmpty()) return;
     const center = bounds.getCenter(new Vector3());
-    const toCenter = cameraObject.getWorldPosition(new Vector3()).sub(center);
+    const s = cameraObject.getWorldPosition(new Vector3()).sub(center);
     const radius = 1.5 * bounds.getSize(new Vector3()).length() / 2;
-    const dist = toCenter.length();
-    const near = Math.max(cameraObject.userData.minNearPlane ?? 0.2, dist - radius);
-    const far = Math.min(Math.max(near + 1, dist + radius), cameraObject.userData.maxFarPlane ?? 1000);
+    const worldDir = cameraObject.getWorldDirection(new Vector3());
+    const l = Math.max(0.1, -s.clone().normalize().dot(worldDir));
+    const dist = s.length();
+    const near = Math.max(Math.max(cameraObject.userData.minNearPlane ?? 0.5, 0.001), l * (dist - radius));
+    const far = Math.min(Math.max(near + radius, l * (dist + radius)), cameraObject.userData.maxFarPlane ?? 1000);
     camera.near = near;
     camera.far = far;
     cameraObject.updateProjectionMatrix();
@@ -221,7 +262,7 @@ export class RootScene extends Scene {
 
   getModelBounds(visible) {
     const box = new Box3();
-    box.setFromObject(this.modelRoot, visible);
+    this._expandByObjectSkippingBboxHidden(box, this.modelRoot, !!visible);
     return box;
   }
 
@@ -238,8 +279,30 @@ export class RootScene extends Scene {
     if (super.dispose) super.dispose();
   }
 
+  add(...objects) {
+    const added = super.add(...objects);
+    this._onSceneUpdate();
+    return added;
+  }
+
+  _onSceneUpdate(e = {}) {
+    const isCameraChange = e.object?.isCamera === true;
+    if (isCameraChange) {
+      this.setDirty(e);
+      return this;
+    }
+    this.refreshActiveCameraNearFar();
+    this.dispatchEvent({ ...e, type: 'sceneUpdate' });
+    return this;
+  }
+
   setDirty(event) {
-    this.dispatchEvent({ ...event, type: event?.sceneUpdate ? 'sceneUpdate' : 'update' });
+    const refreshScene = event?.sceneUpdate === true || event?.refreshScene === true;
+    if (refreshScene) {
+      this._onSceneUpdate(event);
+    } else {
+      this.dispatchEvent({ ...event, type: event?.sceneUpdate ? 'sceneUpdate' : 'update' });
+    }
     return this;
   }
 }
