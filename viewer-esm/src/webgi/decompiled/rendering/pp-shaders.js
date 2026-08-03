@@ -237,11 +237,17 @@ uniform vec4 saoBiasEpsilon;
 uniform float sceneBoundingRadius;
 
 float getSAODepth(vec2 uv) {
-  return texture2D(tNormalDepth, uv).a;
+  vec4 uncoded = texture2D(tNormalDepth, uv);
+  float x = uncoded.x + uncoded.y / 255.;
+  return x * x;
 }
 
 vec3 getSAONormal(vec2 uv) {
-  return texture2D(tNormalDepth, uv).xyz * 2.0 - 1.0;
+  vec2 enc = texture2D(tNormalDepth, uv).zw;
+  enc = enc * 4.0 - 2.0;
+  float f = dot(enc, enc);
+  float g = sqrt(1.0 - f / 4.0);
+  return vec3(enc * g, 1.0 - f / 2.0);
 }
 
 void main() {

@@ -88,3 +88,23 @@ B3 (Viewer 应用层) 已基本完成
 1. **B6**：Bloom gbuffer 通道错位 → SSAO 通道错位 → SSR/SSGI passthrough → DOF 崩溃 → 4 个小扩展注入
 2. **B2**：TypeSlug → GLTF 扩展名 → MaterialPreviewGenerator.generate → three-material-loader 纹理
 
+## 七、当前进度与后续批次
+
+### 已完成（decomp 分支）
+
+- [x] 大块功能拆分框架（8 大块 + 71 unique 模块映射）
+- [x] B1 渲染核心验收 PASS（verify-block-b1.mjs）
+- [x] Bloom gbuffer 通道错位修复（getGBufferFlags → ivec4 + 真实 unpackGbuffer）
+- [x] B2/B6 缺口清单（并行分析）
+
+### 后续批次（每批独立验收）
+
+| 批次 | 内容 | 验证 |
+|---|---|---|
+| D4 | SSAO shader 通道对齐（getSAODepth/getSAONormal → .xy/.zw） | 从 ssao-plugin.body.js 移植完整 ssao 5007 字符 |
+| D5 | SSR + SSGI 完整 shader（从 ssr-plugin.body.js / ssgi 模板） | 钻石反射恢复，宝石不再偏灰 |
+| D6 | DepthOfField 完整（computeCoc/expandCoc/dofBlur 材质） | 修 dofPass.computeCocMaterial 崩溃 |
+| D7 | 4 个小扩展（ChromaticAberration/Vignette/FilmicGrain/LUT）注入 shaderExtender | 画面有效果 |
+| D8 | B2：TypeSlug 大小写 + GLTF 扩展名 + MaterialPreviewGenerator.generate | 插件不崩溃 |
+
+
