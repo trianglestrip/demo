@@ -54,3 +54,37 @@ B3 (Viewer 应用层) 已基本完成
 - Batch D2：**B2 材质系统** — 锚定 material-core / three-material-loader
 - Batch D3：**B6 后处理** — 锚定 ssao / ssr / ssgi / temporal-aa / depth-of-field
 - 串行收尾：重生成 DOCCOMPILE 文档 + 覆盖率仪表盘
+
+## 六、大块缺口清单（并行分析结论）
+
+> `source-ready` 只代表"类名从本机源码导出"，不代表渲染效果对等。以下是按块整理的**真实缺口**。
+
+### B6 后处理 — 最大视觉缺口（9 项）
+
+| 插件 | 状态 | 缺口 |
+|---|---|---|
+| **SSRPlugin** | 🔴 无效果 | `pp-shaders.js:414 ssreflectionMain` 只做 `gl_FragColor=color` passthrough；真值 2720 字符反射追踪 |
+| **SSGIPlugin** | 🔴 无效果 | `ssrtao` 299/2990 = passthrough；真值完整 GI |
+| **DepthOfField** | 🔴 崩溃 | 缺 computeCoc/expandCoc/dofBlur 材质；`dofPass.computeCocMaterial` 解引用即崩 |
+| **BloomPlugin** | 🔴 失效 | ① `unpackGbuffer` 用 `.a` 取 depth 但 gbuffer 实际 `.xy` 打包（通道错位）② `getBloomBit(int(0..1 float))` 恒 0 → bloom 每帧输出 0 |
+| **SSAOPlugin** | 🔴 失真 | `getSAODepth` 读 `.a`（实为 normal 位）、`getSAONormal` 读 `.xyz`，与 gbuffer `.xy/.zw` 打包格式不一致 |
+| **ChromaticAberration/Vignette/FilmicGrain/LUT** | 🔴 UI-only | `generateExtension` 只返回 uiConfig，无 `shaderExtender`/`parsFragmentSnippet` |
+| **SSBevelPlugin** | 🟡 stub | bevelShader 只是 +0.02 亮度，非 normal-buffer 斜角检测 |
+| **SSContactShadows** | 🟡 双实现 | `pp-plugins.js` 导出版引用未导入标识符 → ReferenceError |
+
+完整还原的只有 7 个：GBuffer/Tonemap/Progressive/TAA/NormalBuffer/VelocityBuffer/CombinedPost。
+
+### B2 材质系统缺口（按重要性）
+
+1. **TypeSlug 大小写**：原版 `pmat`/`bmat`（小写），decompiled `pMat`/`bMat` → `getMaterialsOfType()` 查询漏
+2. **legacy bump 管线缺失**：`legacyBumpScaleFixSetup()` + `_generateFromTemplate` define 块
+3. **4 个 GLTF 扩展名字符串错误**（`ssbevel`/`triplanar`/`geminclusions`/`fragment_clipping_extension`）→ 导入永不生效
+4. **MaterialPreviewGenerator stub 缺 `generate()`** → MaterialLibrary/Configurator `_refreshUi` 抛 TypeError
+5. **three-material-loader 纹理空转**：依赖 stub `ObjectLoader2`，材质贴图不加载
+6. **模板 `materialType`/`color` 不匹配** → `generateFromTemplateType("MeshStandardMaterial2")` 失效
+
+### 修复优先级
+
+1. **B6**：Bloom gbuffer 通道错位 → SSAO 通道错位 → SSR/SSGI passthrough → DOF 崩溃 → 4 个小扩展注入
+2. **B2**：TypeSlug → GLTF 扩展名 → MaterialPreviewGenerator.generate → three-material-loader 纹理
+

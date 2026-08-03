@@ -18,11 +18,11 @@ uniform sampler2D tNormalDepth;float unpack16(vec2 value){return value.x+value.y
 #if defined(GBUFFER_HAS_FLAGS) && GBUFFER_HAS_FLAGS == 1
 uniform sampler2D tGBufferFlags;
 #endif
-vec4 getGBufferFlags(const in vec2 uv){
+ivec4 getGBufferFlags(const in vec2 uv){
 #if defined(GBUFFER_HAS_FLAGS) && GBUFFER_HAS_FLAGS == 1
-return texture2D(tGBufferFlags,uv);
+return ivec4(texture2D(tGBufferFlags,uv)*255.);
 #else
-return vec4(1.);
+return ivec4(1);
 #endif
 }
 #endif
