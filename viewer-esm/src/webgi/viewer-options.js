@@ -33,6 +33,7 @@ export function resolveBasePluginOptions(userConfig) {
 export function resolveAssetOptions(userConfig, getParam) {
   return {
     environment: userConfig.environment,
+    gemEnvironment: userConfig.gemEnvironment,
     modelPath: resolveModelPath(getParam, userConfig.model),
   };
 }

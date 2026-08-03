@@ -6,6 +6,13 @@ export const config = {
   environment: 'gem_2',
 
   /**
+   * 宝石专用环境贴图（GemEnvironment 预设）。原版通过环境预设从
+   * https://demo-assets.pixotronics.com/pixo/presets/environment/env-gem-1.hdr
+   * 加载并设置到 DiamondPlugin.envMap，供宝石 ray-tracing 反射采样。
+   */
+  gemEnvironment: 'https://demo-assets.pixotronics.com/pixo/presets/environment/env-gem-1.hdr',
+
+  /**
    * minimal — 仅注册 WebGI 独有插件（推荐）
    * full    — 官方 addBasePlugins（含编辑器 UI 等）
    */
