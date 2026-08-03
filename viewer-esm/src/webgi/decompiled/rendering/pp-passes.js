@@ -387,6 +387,22 @@ uniform float ssrMaskFrontFactor;
 uniform vec3 ssrBoost;
 uniform sampler2D tSSRMap;
 uniform sampler2D tLastFrame;
+${getTexelDecoding('tSSRMap', this._target?.texture?.colorSpace)}
+${getTexelDecoding('tLastFrame', this.materialExtension.extraUniforms.tLastFrame.value?.colorSpace)}
+#if 1
+#ifndef BASIC_HELPERS
+#define BASIC_HELPERS 
+float saturate2(float v,float mx){return max(0.,min(mx,v));}vec3 saturate2(vec3 v){return max(vec3(0.),min(vec3(1.),v));}
+#endif
+#define THREE_PACKING_INCLUDED
+${cameraHelpers}
+${randomHelpers}
+${samplePointHelpers}
+${unpackGbuffer}
+${ssrt}
+${ssreflection}
+#endif
+${simpleCameraHelpers}
         `;
       },
       extraUniforms: {

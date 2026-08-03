@@ -6,14 +6,23 @@ void main() {
 }
 `;
 
-export const simpleCameraHelpers = `
-uniform vec2 cameraNearFar;
-uniform vec4 projection;
-uniform vec3 cameraPositionWorld;
-uniform float sceneBoundingRadius;
+export const simpleCameraHelpers = `#ifndef SIMPLE_CAMERA_HELPERS
+#define SIMPLE_CAMERA_HELPERS 
+#ifndef USE_TRANSMISSION
+uniform mat4 projectionMatrix;
+#endif
+vec3 viewToScreen(const in vec3 pos){vec4 projected=projectionMatrix*vec4(pos,1.);return vec3(0.5+0.5*projected.xy/projected.w,projected.w);}
+#endif
 `;
 
 export const basicHelpers = `
+#ifndef BASIC_HELPERS
+#define BASIC_HELPERS 
+float saturate2(float v,float mx){return max(0.,min(mx,v));}vec3 saturate2(vec3 v){return max(vec3(0.),min(vec3(1.),v));}
+#endif
+
+#ifndef BASIC_HELPERS_EXT
+#define BASIC_HELPERS_EXT
 #define PI 3.14159265358979323846
 #define HALF_PI 1.5707963267948966
 
@@ -42,6 +51,7 @@ float updateBit(float v, int bit, float value) {
 int getBloomBit(int number) {
   return (number / 4) % 2;
 }
+#endif
 `;
 
 export const cameraHelpers = `
@@ -59,17 +69,11 @@ float linstep(float edge0,float edge1,float value){return clamp((value-edge0)/(e
 `;
 
 export const randomHelpers = `
-uniform float frameCount;
+#ifndef BASIC_RANDOM_HELPERS
+#define BASIC_RANDOM_HELPERS 
+uniform float frameCount;float random(float n){return fract(sin(n)*43758.5453123);}float random2(vec2 n,float x){n+=x;return fract(sin(dot(n.xy,vec2(12.9898,78.233)))*43758.5453);}float random3(vec3 v){v=fract(v*443.8975);v+=dot(v,v.yzx+19.19);return fract((v.x+v.y)*v.z);}float interleavedGradientNoise(const in vec2 fragCoord,const in float seed){vec3 magic=vec3(0.06711056,0.00583715,52.9829189);return fract(magic.z*fract(dot(fragCoord.xy+seed*vec2(2.083,4.867),magic.xy)));}vec3 hash3(vec2 p){vec3 q=vec3(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)),dot(p,vec2(419.2,371.9)));return fract(sin(q)*43758.5453);}
+#endif
 
-float interleavedGradientNoise(vec2 pos, float frame) {
-  vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);
-  return fract(magic.z * fract(dot(pos, magic.xy / vec2(frame + 1.0, 1.0))));
-}
-
-float interleavedGradientNoise2(vec2 uv) {
-  vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);
-  return fract(magic.z * fract(dot(uv, magic.xy)));
-}
 `;
 
 export const samplePointHelpers = `
@@ -181,256 +185,9 @@ void main() {
 }
 `;
 
-export const computeCoCDoF = `
-varying vec2 vUv;
-uniform sampler2D colorTexture;
-uniform vec2 nearFarBlurScale;
-uniform vec2 focalDepthRange;
-
-void main() {
-  float depth = getDepth(vUv);
-  float coc = (depth - focalDepthRange.x) / focalDepthRange.y;
-  coc = clamp(coc, -1.0, 1.0);
-  coc *= coc > 0.0 ? nearFarBlurScale.y : nearFarBlurScale.x;
-  vec4 color = texture2D(colorTexture, vUv);
-  gl_FragColor = vec4(color.rgb, coc * 0.5 + 0.5);
-}
-`;
-
-export const expandCoCDoF = `
-varying vec2 vUv;
-uniform sampler2D colorTexture;
-uniform vec2 colorTextureSize;
-uniform vec2 direction;
-
-void main() {
-  vec2 texel = 1.0 / colorTextureSize;
-  float coc = texture2D(colorTexture, vUv).a;
-  float maxCoc = coc;
-  for (float i = -3.0; i <= 3.0; i += 1.0) {
-    vec2 uv = vUv + direction * texel * i;
-    float c = texture2D(colorTexture, uv).a;
-    maxCoc = max(maxCoc, c);
-  }
-  vec4 color = texture2D(colorTexture, vUv);
-  gl_FragColor = vec4(color.rgb, maxCoc);
-}
-`;
-
-export const ssaoRandomHelpers = `
-float interleavedGradientNoise(vec2 pos, float frame) {
-  vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);
-  return fract(magic.z * fract(dot(pos, magic.xy / vec2(frame + 1.0, 1.0))));
-}
-`;
-
-export const ssao = `
-varying vec2 vUv;
-#ifndef UNPACK_GBUFFER_SNIPPET
-uniform sampler2D tNormalDepth;
-#endif
-uniform vec2 screenSize;
-uniform vec4 saoData;
-uniform vec2 cameraNearFar;
-uniform mat4 projection;
-uniform vec4 saoBiasEpsilon;
-uniform float sceneBoundingRadius;
-
-float getSAODepth(vec2 uv) {
-  vec4 uncoded = texture2D(tNormalDepth, uv);
-  float x = uncoded.x + uncoded.y / 255.;
-  return x * x;
-}
-
-vec3 getSAONormal(vec2 uv) {
-  vec2 enc = texture2D(tNormalDepth, uv).zw;
-  enc = enc * 4.0 - 2.0;
-  float f = dot(enc, enc);
-  float g = sqrt(1.0 - f / 4.0);
-  return vec3(enc * g, 1.0 - f / 2.0);
-}
-
-void main() {
-  float depth = getSAODepth(vUv);
-  if (depth > 0.999) { gl_FragColor = vec4(1.0); return; }
-  vec3 normal = getSAONormal(vUv);
-  vec2 noiseScale = screenSize / 64.0;
-  float noise = interleavedGradientNoise(gl_FragCoord.xy, frameCount);
-  float ao = 1.0;
-  float intensity = saoData.y;
-  float radius = saoData.z;
-  float bias = saoBiasEpsilon.x;
-  float falloff = saoBiasEpsilon.z;
-  int numSamples = int(saoData.w > 0.5 ? 11 : 8);
-  for (int i = 0; i < 11; i++) {
-    if (i >= numSamples) break;
-    float angle = 6.2831853 * float(i) / float(numSamples) + noise;
-    float dist = float(i + 1) / float(numSamples);
-    vec2 offset = vec2(cos(angle), sin(angle)) * dist * radius / depth;
-    vec2 uv = vUv + offset;
-    float sampleDepth = getSAODepth(uv);
-    if (sampleDepth > 0.999) continue;
-    float diff = sampleDepth - depth;
-    float atten = max(0.0, 1.0 - abs(diff) / falloff);
-    ao -= atten * intensity / float(numSamples);
-  }
-  gl_FragColor = vec4(vec3(clamp(ao, 0.0, 1.0)), 1.0);
-}
-`;
-
-export const ssaoBilateral = `
-varying vec2 vUv;
-uniform vec2 bilDirection;
-uniform vec2 tDiffuseSize;
-#ifndef UNPACK_GBUFFER_SNIPPET
-uniform sampler2D tNormalDepth;
-#endif
-
-void main() {
-  vec2 texel = 1.0 / tDiffuseSize;
-  vec4 center = texture2D(tDiffuse, vUv);
-  float centerDepth = texture2D(tNormalDepth, vUv).a;
-  vec4 sum = center * 0.5;
-  float total = 0.5;
-  for (float i = 1.0; i <= 3.0; i += 1.0) {
-    vec2 uv = vUv + bilDirection * texel * i;
-    vec4 samp = texture2D(tDiffuse, uv);
-    float sampDepth = texture2D(tNormalDepth, uv).a;
-    float w = exp(-abs(sampDepth - centerDepth) * 10.0);
-    sum += samp * w;
-    total += w;
-    uv = vUv - bilDirection * texel * i;
-    samp = texture2D(tDiffuse, uv);
-    sampDepth = texture2D(tNormalDepth, uv).a;
-    w = exp(-abs(sampDepth - centerDepth) * 10.0);
-    sum += samp * w;
-    total += w;
-  }
-  gl_FragColor = sum / total;
-}
-`;
-
-export const ssaoPatch = `
-float ssao = texture2D(tSSAOMap, vUv).r;
-totalAmbientOcclusion = min(totalAmbientOcclusion, ssao);
-`;
-
-export const ssrt = `
-uniform float sceneBoundingRadius;
-
-struct Ray {
-  vec3 origin;
-  vec3 dir;
-};
-
-struct HitResult {
-  vec3 position;
-  bool hit;
-  float iterations;
-};
-
-float getSceneDepth(vec3 pos) {
-  return length(pos);
-}
-
-HitResult traceScreenSpaceRay(vec3 origin, vec3 dir, float maxDist, float steps, float tolerance) {
-  HitResult result;
-  result.hit = false;
-  result.iterations = steps;
-  float t = 0.0;
-  float stepSize = maxDist / steps;
-  for (float i = 0.0; i < 64.0; i++) {
-    if (i >= steps) break;
-    vec3 p = origin + dir * t;
-    float sceneDepth = getSceneDepth(p);
-    float rayDepth = length(p);
-    float diff = sceneDepth - rayDepth;
-    if (diff > 0.0 && diff < tolerance * maxDist) {
-      result.hit = true;
-      result.position = p;
-      result.iterations = i;
-      return result;
-    }
-    t += stepSize * (1.0 + i * 0.05);
-    if (t > maxDist) break;
-  }
-  result.position = origin + dir * min(t, maxDist);
-  return result;
-}
-
-float traceRay(vec3 origin, vec3 dir, float maxDist, inout vec3 state, float steps) {
-  float t = state.x;
-  float stepSize = maxDist / steps;
-  for (float i = 0.0; i < 64.0; i++) {
-    if (i >= steps) break;
-    vec3 p = origin + dir * t;
-    float sceneDepth = getSceneDepth(p);
-    float rayDepth = length(p);
-    float diff = sceneDepth - rayDepth;
-    if (diff > 0.0 && diff < 0.1) {
-      state.z = t / maxDist;
-      return 1.0;
-    }
-    t += stepSize * (1.0 + i * 0.05);
-    if (t > maxDist) break;
-  }
-  state.z = 1.0;
-  return 0.0;
-}
-`;
-
-export const ssrtao = `
-uniform float intensity;
-uniform float power;
-uniform float bias;
-uniform float falloff;
-uniform float tolerance;
-uniform float objectRadius;
-uniform bool autoRadius;
-uniform float rayCount;
-uniform vec2 screenSize;
-
-void main() {
-  vec4 color = texture2D(tDiffuse, vUv);
-  gl_FragColor = color;
-}
-`;
-
-export const ssreflection = `
-uniform float ssrPower;
-uniform float ssrIntensity;
-uniform float ssrMaskFrontFactor;
-uniform vec3 ssrBoost;
-uniform float objectRadius;
-uniform bool autoRadius;
-uniform float tolerance;
-uniform float stepCount;
-uniform float sceneBoundingRadius;
-
-vec3 getPosition(vec2 uv, float depth) {
-  vec4 clip = vec4(uv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
-  vec4 world = inverse(projection) * clip;
-  return world.xyz / world.w;
-}
-`;
-
-export const ssreflectionMain = `
-void main() {
-  vec4 color = texture2D(tDiffuse, vUv);
-  gl_FragColor = color;
-}
-`;
-
-export const ssrPatch = `
-vec3 ssr = texture2D(tSSRMap, vUv).rgb;
-float ssrAmount = length(ssr);
-reflectedLight.indirectSpecular += ssr * ssrIntensity * ssrBoost;
-`;
-
-export const giPatch = `
-vec3 gi = texture2D(tSSGIMap, vUv).rgb;
-totalDiffuse += gi * ssgiIntensity;
-`;
+export { ssaoRandomHelpers, ssao, ssaoBilateral, ssaoPatch } from './ssao-shader.js';
+export { ssrt, ssrtao, ssreflection, ssreflectionMain, ssrPatch, giPatch } from './ssr-shader.js';
+export { computeCoCDoF, expandCoCDoF } from './dof-shaders-full.js';
 
 export const taa = `
 #include <common>
