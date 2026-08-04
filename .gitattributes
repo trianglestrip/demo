@@ -1,0 +1,25 @@
+# Normalize line endings to LF for all text files
+* text=auto
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.bat text eol=lf
+*.dmat text eol=lf
+*.pmat text eol=lf
+.gitignore text eol=lf
+
+# Binary files
+*.wasm binary
+*.zip binary
+*.glb binary
+*.hdr binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.exr binary
+*.ktx2 binary

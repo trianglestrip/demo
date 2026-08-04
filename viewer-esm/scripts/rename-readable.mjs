@@ -1,4 +1,4 @@
-﻿/**
+/**
  * 为 unique/ 可读切片做符号注释与重命名（仅阅读副本，不影响 bundle 运行）
  */
 import fs from 'fs';

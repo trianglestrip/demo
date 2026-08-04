@@ -1,4 +1,4 @@
-﻿// Auto-generated source placeholders for remaining WebGI exports.
+// Auto-generated source placeholders for remaining WebGI exports.
 // These keep public API coverage explicit while individual implementations are migrated.
 
 export { autoCenterObject3D, autoScaleObject3D, copyObject3DUserData, pivotToBBoxCenter, textureDataToImageData } from './object-utils.js';

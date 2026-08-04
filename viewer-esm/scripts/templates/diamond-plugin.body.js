@@ -1,4 +1,4 @@
-﻿class DiamondPlugin extends BaseIJewel3DKeyPlugin {
+class DiamondPlugin extends BaseIJewel3DKeyPlugin {
   get envMapRotation() {
     return this.envMap?.rotation ?? 0
   }
