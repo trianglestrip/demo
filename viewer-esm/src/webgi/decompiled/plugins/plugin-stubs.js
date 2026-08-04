@@ -326,15 +326,6 @@ export class glTFLayeredMaterialsExtensionExportObj {}
 
 // Utility stubs used by material plugins
 export { Box3B } from '../scene/box3b.js';
-export const customBumpMat = '';
-export const noiseBumpMatPars = '';
-export const noiseBumpMat = '';
-export const randomHelpers = {};
-export const voronoise = '';
-export const voronoi = '';
-export const hsvHelpers = {};
-export const thinFilmLayer = '';
-export const makeSamplerUi = () => null;
 
 // Render object stubs used by plugins
 export { Reflector2 } from './reflector2.js';
