@@ -1,6 +1,7 @@
 import { ViewerApp } from './viewer-app.js';
 import { addBasePlugins } from './add-base-plugins.js';
-import { PresetLibraryPlugin, SwitchNodePlugin } from '../plugins/plugin-stubs.js';
+import { PresetLibraryPlugin } from '../plugins/preset-library-plugin.js';
+import { SwitchNodePlugin } from '../plugins/switch-node-plugin.js';
 import { DebugPlugin } from '../plugins/debug-plugin.js';
 import { MaterialConfiguratorPlugin } from '../plugins/material-configurator-plugin.js';
 import { MaterialLibraryPlugin } from '../plugins/material-library-plugin.js';

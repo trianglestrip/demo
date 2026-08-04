@@ -763,9 +763,7 @@ export function uiVector(...args) { return noopDec(); }
 
 
 
-export class CustomContextGrid extends RemainingStub {
-  constructor(...args) { super('CustomContextGrid', ...args); }
-}
+export { CustomContextGrid } from '../ui/custom-context-grid.js';
 export function esm_browser_v4(...args) { return defaultStub('esm_browser_v4', args); }
 export class GyroInputDevice {
   constructor() {}

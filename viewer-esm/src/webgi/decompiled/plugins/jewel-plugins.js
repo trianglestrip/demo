@@ -573,16 +573,4 @@ export class RainbowDiamondPlugin extends AViewerPlugin {
   }
 }
 
-export class GemEnvironmentPresetGroup {
-  constructor(key = 'envMap') {
-    this.key = key;
-    this.name = `GemEnvironment${key.split('Map')[1] ?? ''}`;
-  }
-
-  async apply(viewer, preset) {
-    const texture = Array.isArray(preset) ? preset[0] : preset?.texture ?? preset;
-    const diamond = viewer.getPluginByType?.('Diamond');
-    if (diamond) diamond[this.key] = texture;
-    return texture;
-  }
-}
+export { GemEnvironmentPresetGroup } from '../ui/presets.js';
