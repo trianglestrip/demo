@@ -1,7 +1,13 @@
 import { Box3, Matrix4, Quaternion, Vector3 } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
-import { GroundPlugin, LoadingScreenPlugin, InteractionPromptPlugin, CameraViewPlugin, SnowFallPlugin, GLTFAnimationPlugin, Box3B } from './plugin-stubs.js';
+import { GroundPlugin } from './ground-plugin.js';
+import { LoadingScreenPlugin } from './loading-screen-plugin.js';
+import { InteractionPromptPlugin } from './interaction-prompt-plugin.js';
+import { CameraViewPlugin } from './camera-view-plugin.js';
+import { SnowFallPlugin } from './plugin-stubs.js';
+import { GLTFAnimationPlugin } from './gltf-animation-plugin.js';
+import { Box3B } from '../generated/remaining-stubs.js';
 
 export let ModelStagePlugin = class extends AViewerPlugin {
     constructor() {

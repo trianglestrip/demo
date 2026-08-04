@@ -1,6 +1,9 @@
 import { LinearFilter, LinearMipmapLinearFilter, NoColorSpace, RGBAFormat, UnsignedByteType } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
-import { BaseGroundPlugin, DebugPlugin, Reflector2, ShadowMapBaker } from './plugin-stubs.js';
+import { BaseGroundPlugin } from './ground-base-plugin.js';
+import { DebugPlugin } from './debug-plugin.js';
+import { Reflector2 } from './reflector2.js';
+import { ShadowMapBaker } from './shadow-map-baker.js';
 
 export class GroundPlugin extends BaseGroundPlugin {
     get shadowBaker() { return this._shadowBaker; }
