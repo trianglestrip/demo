@@ -31,6 +31,24 @@ export function copyObject3DUserData(target, source) {
   return target;
 }
 
+export function copyMaterialUserData(target, source) {
+  if (!target || !source) return target;
+  for (const key of Object.keys(source)) {
+    target[key] = source[key];
+  }
+  return target;
+}
+
+export function copyProps(source, target, props) {
+  if (!source || !target) return target;
+  if (props) {
+    for (const key of props) if (source[key] !== undefined) target[key] = source[key];
+  } else {
+    Object.assign(target, source);
+  }
+  return target;
+}
+
 export function pivotToBBoxCenter(obj) {
   if (!obj) return obj;
   const box = new Box3();

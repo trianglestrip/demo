@@ -5,7 +5,6 @@
 export const PLUGIN_REGISTRY = {
   AssetManagerPlugin: {
     readable: 'vendor/readable/bundle/unique/asset-manager-plugin.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-202/asset-manager.js',
     pluginType: 'AssetManager',
     minimal: true,
     order: 10,
@@ -13,7 +12,6 @@ export const PLUGIN_REGISTRY = {
   },
   GBufferPlugin: {
     readable: 'vendor/readable/bundle/unique/gbuffer-plugin.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-202/gbuffer.js',
     pluginType: 'GBuffer',
     minimal: true,
     order: 20,
@@ -21,7 +19,6 @@ export const PLUGIN_REGISTRY = {
   },
   ProgressivePlugin: {
     readable: 'vendor/readable/bundle/unique/progressive-plugin.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-202/progressive.js',
     pluginType: 'Progressive',
     minimal: true,
     order: 30,
@@ -29,7 +26,6 @@ export const PLUGIN_REGISTRY = {
   },
   TonemapPlugin: {
     readable: 'vendor/readable/bundle/unique/tonemap-plugin.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-202/tonemap.js',
     pluginType: 'Tonemap',
     minimal: true,
     order: 40,
@@ -37,7 +33,6 @@ export const PLUGIN_REGISTRY = {
   },
   SSAOPlugin: {
     readable: 'vendor/readable/bundle/unique/ssao-plugin.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-202/ssao.js',
     pluginType: 'SSAO',
     minimal: true,
     order: 50,
@@ -45,7 +40,6 @@ export const PLUGIN_REGISTRY = {
   },
   SSRPlugin: {
     readable: 'vendor/readable/bundle/unique/ssr-plugin.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-202/ssreflection.js',
     pluginType: 'SSR',
     minimal: true,
     order: 60,
@@ -53,7 +47,6 @@ export const PLUGIN_REGISTRY = {
   },
   BloomPlugin: {
     readable: 'vendor/readable/bundle/unique/bloom-plugin.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-202/bloom.js',
     pluginType: 'Bloom',
     minimal: true,
     order: 70,
@@ -61,7 +54,6 @@ export const PLUGIN_REGISTRY = {
   },
   GroundPlugin: {
     readable: 'vendor/readable/bundle/unique/ground-plugin.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-639/contact-shadow-ground.js',
     pluginType: 'Ground',
     minimal: true,
     order: 80,
@@ -69,7 +61,6 @@ export const PLUGIN_REGISTRY = {
   },
   DiamondPlugin: {
     readable: 'vendor/readable/bundle/unique/diamond-plugin.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-202/diamond.js',
     pluginType: 'Diamond',
     minimal: true,
     order: 90,
@@ -77,7 +68,6 @@ export const PLUGIN_REGISTRY = {
   },
   CameraViewPlugin: {
     readable: 'vendor/readable/bundle/unique/camera-view-plugin.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/chunk-202/3036-camera-views.js',
     pluginType: 'CameraView',
     minimal: true,
     order: 100,
@@ -85,14 +75,12 @@ export const PLUGIN_REGISTRY = {
   },
   ViewerApp: {
     readable: 'vendor/readable/bundle/unique/viewer-app.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-639/viewer-app.js',
     minimal: false,
     order: 0,
     description: '查看器主类',
   },
   addBasePlugins: {
     readable: 'vendor/readable/bundle/unique/add-base-plugins.js',
-    viewerChunk: 'viewer/vendor/webgi/readable/unique/chunk-639/viewer-app.js',
     minimal: false,
     order: 0,
     description: '官方完整插件栈（含编辑器 UI）',

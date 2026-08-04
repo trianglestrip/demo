@@ -1,7 +1,7 @@
 // Auto-generated source placeholders for remaining WebGI exports.
 // These keep public API coverage explicit while individual implementations are migrated.
 
-export { autoCenterObject3D, autoScaleObject3D, copyObject3DUserData, pivotToBBoxCenter, textureDataToImageData } from './object-utils.js';
+export { autoCenterObject3D, autoScaleObject3D, copyObject3DUserData, copyMaterialUserData, copyProps, pivotToBBoxCenter, textureDataToImageData } from './object-utils.js';
 export { patchShaderEncodingSupport } from '../rendering/shader-utils.js';
 export { Box3B } from '../scene/box3b.js';
 export { RGBM16ColorSpace_, cRGBMToLinear } from './color-utils.js';
@@ -9,6 +9,10 @@ export { RandomizedDirectionalLight } from './lights.js';
 export { ObjectPicker } from './object-picker.js';
 export { EasingFunctions, animateCameraToViewSpherical, generateUiConfig } from '../scene/camera-utils.js';
 export { computeEigenVectors, CubeNormalsCaptureHelper } from '../geometry/geometry-tools.js';
+export { animateAsync, Damper, now, timeout } from './timing-utils.js';
+export { createDiv } from './dom-utils.js';
+export { basicMaterialPropList, diamondMaterialPropList, iMaterialIgnoredUserData, physicalMaterialPropList, standardMaterialPropList } from './material-props.js';
+export { envMapBackground, khrMaterialsVariantsGLTF } from './constants.js';
 
 class RemainingStub {
   constructor(type, ...args) {
@@ -53,37 +57,6 @@ function noopDec() { return function(t, k, d) { return d || t; }; }
 
 
 
-export function animateAsync(options, popAnimations) {
-  const { from, to, duration = 300, ease, onUpdate, onComplete, onStop, driver } = options;
-  return new Promise((resolve, reject) => {
-    const start = performance.now();
-    const easeFn = typeof ease === 'function' ? ease : (t => t);
-    let stopped = false;
-    let rafId = null;
-    let timerId = null;
-    if (popAnimations) popAnimations.push(() => { stopped = true; if (rafId !== null) cancelAnimationFrame(rafId); if (timerId !== null) clearTimeout(timerId); });
-    function done() {
-      onComplete?.();
-      resolve();
-    }
-    function tick() {
-      if (stopped) { onStop?.(); reject(new Error('stopped')); return; }
-      const elapsed = performance.now() - start;
-      let t = Math.min(elapsed / duration, 1);
-      t = easeFn(t);
-      if (from && to && typeof from.lerp === 'function') {
-        onUpdate?.(from.clone().lerp(to, t));
-      } else if (from !== undefined && to !== undefined) {
-        onUpdate?.(from + (to - from) * t);
-      }
-      if (t >= 1) { done(); return; }
-      rafId = requestAnimationFrame(tick);
-    }
-    rafId = requestAnimationFrame(tick);
-    // rAF 鍦?headless/涓嶅彲瑙侀〉闈㈠彲鑳芥殏鍋滐紝鐢?setTimeout 鍏滃簳淇濊瘉鍔ㄧ敾鎸夋椂瀹屾垚銆?
-    timerId = setTimeout(done, duration + 100);
-  });
-}
 
 
 
@@ -139,10 +112,6 @@ export function animateAsync(options, popAnimations) {
 
 
 
-export const basicMaterialPropList = {
-  color: 1, opacity: 1, transparent: 1, side: 1, depthTest: 1, depthWrite: 1, visible: 1,
-  alphaTest: 1, blending: 1, wireframe: 1, vertexColors: 1, fog: 1, toneMapped: 1,
-};
 
 
 
@@ -184,23 +153,7 @@ export const basicMaterialPropList = {
 
 
 
-export function copyMaterialUserData(target, source) {
-  if (!target || !source) return target;
-  for (const key of Object.keys(source)) {
-    target[key] = source[key];
-  }
-  return target;
-}
 
-export function copyProps(source, target, props) {
-  if (!source || !target) return target;
-  if (props) {
-    for (const key of props) if (source[key] !== undefined) target[key] = source[key];
-  } else {
-    Object.assign(target, source);
-  }
-  return target;
-}
 
 
 
@@ -212,13 +165,6 @@ export function copyProps(source, target, props) {
 
 
 
-export function createDiv(options = {}) {
-  const el = document.createElement('div');
-  if (options.classList) el.classList.add(...options.classList);
-  if (options.id) el.id = options.id;
-  if (options.addToBody !== false) document.body.appendChild(el);
-  return el;
-}
 
 
 
@@ -248,24 +194,6 @@ export function createDiv(options = {}) {
 
 
 
-export class Damper {
-  constructor(decayTime = 50) {
-    this._decayTime = decayTime;
-    this._lastValue = undefined;
-  }
-  setDecayTime(ms) { this._decayTime = ms; }
-  update(current, target, deltaTime, speed = 1) {
-    if (this._lastValue === undefined) {
-      this._lastValue = current;
-      return target;
-    }
-    const dt = Math.min(deltaTime / 1000, 0.064);
-    const factor = this._decayTime > 0 ? 1 - Math.exp(-dt * 1000 / (this._decayTime * speed)) : 1;
-    const result = current + (target - current) * factor;
-    this._lastValue = result;
-    return result;
-  }
-}
 
 
 
@@ -299,11 +227,6 @@ export class Damper {
 
 
 
-export const diamondMaterialPropList = {
-  color: 1, envMapIntensity: 1, reflectivity: 1, transmission: 1, refractiveIndex: 1,
-  gammaFactor: 1, boostFactors: 1, absorptionFactor: 1, rIndexDelta: 1, squashFactor: 1,
-  geometryFactor: 1, thinFilmFactor: 1, rayBounces: 1, envMapRotationOffset: 1,
-};
 
 
 
@@ -332,7 +255,6 @@ export { downloadBlob } from './download.js';
 
 
 
-export const envMapBackground = Symbol('envMapBackground');
 
 
 
@@ -413,10 +335,6 @@ export function glsl(strings, ...values) {
 
 
 
-export const iMaterialIgnoredUserData = [
-  'pluginsDisabled', 'ssaoCastDisabled', 'ssreflDisabled', 'bloomDisabled', 'lutIndex',
-  'postTonemap', 'separateEnvMapIntensity', 'castShadow', 'doubleSided', 'alphaMode',
-];
 
 
 
@@ -446,7 +364,6 @@ export const iMaterialIgnoredUserData = [
 
 
 
-export function khrMaterialsVariantsGLTF() { return 'KHR_materials_variants'; }
 
 
 
@@ -516,7 +433,6 @@ export class MaterialPreviewGenerator {
 
 
 
-export function now() { return performance.now(); }
 
 
 
@@ -535,11 +451,6 @@ export function now() { return performance.now(); }
 
 
 
-export const physicalMaterialPropList = {
-  color: 1, metalness: 1, roughness: 1, clearcoat: 1, clearcoatRoughness: 1, clearcoatMap: 1,
-  envMapIntensity: 1, opacity: 1, transparent: 1, side: 1, depthWrite: 1, reflectivity: 1,
-  sheen: 1, iridescence: 1, transmission: 1, ior: 1, thickness: 1, attenuationColor: 1,
-};
 
 
 
@@ -648,10 +559,6 @@ export function shaderReplaceString(source, search, replace, options = {}) {
 
 
 
-export const standardMaterialPropList = {
-  color: 1, metalness: 1, roughness: 1, envMapIntensity: 1, opacity: 1, transparent: 1,
-  side: 1, depthWrite: 1, emissive: 1, emissiveIntensity: 1, flatShading: 1, wireframe: 1,
-};
 
 
 
@@ -672,7 +579,6 @@ export const standardMaterialPropList = {
 
 
 
-export function timeout(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 
 
 
