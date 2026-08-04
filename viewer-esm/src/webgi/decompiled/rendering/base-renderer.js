@@ -24,7 +24,7 @@ import {
 import { SimpleEventDispatcher } from '../core/plugin-base.js';
 import { EffectComposer2 } from './postprocessing.js';
 import { setThreeRendererMode } from './renderer-mode.js';
-import { autoCenterObject3D, autoScaleObject3D, copyObject3DUserData, pivotToBBoxCenter, textureDataToImageData } from '../generated/remaining-stubs.js';
+import { autoCenterObject3D, autoScaleObject3D, copyObject3DUserData, pivotToBBoxCenter, textureDataToImageData } from '../core/object-utils.js';
 import { toIndexedGeometry } from '../geometry/geometry-tools.js';
 
 export class BaseRenderer extends SimpleEventDispatcher {

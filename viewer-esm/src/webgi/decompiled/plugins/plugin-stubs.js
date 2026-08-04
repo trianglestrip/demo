@@ -325,7 +325,7 @@ export class GLTFLayeredMaterialsExtensionExport {}
 export class glTFLayeredMaterialsExtensionExportObj {}
 
 // Utility stubs used by material plugins
-export { Box3B } from '../generated/remaining-stubs.js';
+export { Box3B } from '../scene/box3b.js';
 export const customBumpMat = '';
 export const noiseBumpMatPars = '';
 export const noiseBumpMat = '';

@@ -1,7 +1,7 @@
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { Vector3 } from '../three.js';
 import { PickingPlugin } from './picking-plugin.js';
-import { autoScaleObject3D } from '../generated/remaining-stubs.js';
+import { autoScaleObject3D } from '../core/object-utils.js';
 
 export function rotateDuplicatedMesh(mesh, count, skips, axis = 'x') {
     if (mesh.userData.rotationCount > 1 && !mesh.userData.rotationRoot) return mesh;

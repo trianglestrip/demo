@@ -18,7 +18,7 @@ import {
 } from '../three.js';
 import { CopyShader } from './copy-shader.js';
 import { setThreeRendererMode } from './renderer-mode.js';
-import { patchShaderEncodingSupport } from '../generated/remaining-stubs.js';
+import { patchShaderEncodingSupport } from './shader-utils.js';
 
 export class Pass {
   constructor() {

@@ -10,7 +10,9 @@ import { RenderPass2 } from '../rendering/postprocessing.js';
 import { RootScene } from '../scene/root-scene.js';
 import { CameraController, DropzonePlugin } from '../plugins/plugin-stubs.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
-import { RGBM16ColorSpace_, envMapBackground, cRGBMToLinear, Box3B } from '../generated/remaining-stubs.js';
+import { RGBM16ColorSpace_, cRGBMToLinear } from '../core/color-utils.js';
+import { Box3B } from '../scene/box3b.js';
+import { envMapBackground } from '../generated/remaining-stubs.js';
 import { ShaderPass2 } from '../rendering/shader-pass2.js';
 import { CopyShader } from '../rendering/copy-shader.js';
 

@@ -7,7 +7,7 @@ import { InteractionPromptPlugin } from './interaction-prompt-plugin.js';
 import { CameraViewPlugin } from './camera-view-plugin.js';
 import { SnowFallPlugin } from './plugin-stubs.js';
 import { GLTFAnimationPlugin } from './gltf-animation-plugin.js';
-import { Box3B } from '../generated/remaining-stubs.js';
+import { Box3B } from '../scene/box3b.js';
 
 export let ModelStagePlugin = class extends AViewerPlugin {
     constructor() {

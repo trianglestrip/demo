@@ -1,8 +1,12 @@
 // Auto-generated source placeholders for remaining WebGI exports.
 // These keep public API coverage explicit while individual implementations are migrated.
 
-import { ShaderMaterialEncodingSupport } from '../materials/shader-materials.js';
-import { Box3 as _Box3, Color as _Color, Vector3 as _Vector3, Vector2 as _Vector2, Raycaster as _Raycaster, Matrix4 as _Matrix4, DirectionalLight as _DirectionalLight, Spherical as _Spherical, MathUtils as _MathUtils } from '../three.js';
+import { Color as _Color, Vector3 as _Vector3, Vector2 as _Vector2, Raycaster as _Raycaster, Matrix4 as _Matrix4, DirectionalLight as _DirectionalLight, Spherical as _Spherical, MathUtils as _MathUtils } from '../three.js';
+
+export { autoCenterObject3D, autoScaleObject3D, copyObject3DUserData, pivotToBBoxCenter, textureDataToImageData } from '../core/object-utils.js';
+export { patchShaderEncodingSupport } from '../rendering/shader-utils.js';
+export { Box3B } from '../scene/box3b.js';
+export { RGBM16ColorSpace_, cRGBMToLinear } from '../core/color-utils.js';
 
 class RemainingStub {
   constructor(type, ...args) {
@@ -125,28 +129,6 @@ export function animateAsync(options, popAnimations) {
 
 
 
-export function autoCenterObject3D(obj) {
-  if (!obj) return obj;
-  const box = new _Box3();
-  box.setFromObject(obj);
-  const center = box.getCenter(new _Vector3());
-  obj.position.sub(center);
-  return obj;
-}
-
-export function autoScaleObject3D(obj, radius = 1) {
-  if (!obj) return obj;
-  const box = new _Box3();
-  box.setFromObject(obj);
-  const size = box.getSize(new _Vector3());
-  const maxDim = Math.max(size.x, size.y, size.z);
-  if (maxDim > 0) {
-    const scale = (radius * 2) / maxDim;
-    obj.scale.multiplyScalar(scale);
-  }
-  return obj;
-}
-
 
 
 
@@ -178,26 +160,7 @@ export const basicMaterialPropList = {
 
 
 
-export class Box3B extends _Box3 {
-  constructor(...args) {
-    super(...args);
-  }
-  expandByObject(object, precise = false, includeTransparent = false) {
-    if (super.expandByObject) return super.expandByObject(object, precise);
-    const box = new _Box3();
-    object.traverse(node => {
-      if (node.geometry) {
-        node.geometry.computeBoundingBox();
-        if (node.geometry.boundingBox) {
-          box.copy(node.geometry.boundingBox);
-          if (node.matrixWorld) box.applyMatrix4(node.matrixWorld);
-          this.union(box);
-        }
-      }
-    });
-    return this;
-  }
-}
+
 
 
 
@@ -250,15 +213,6 @@ export function copyMaterialUserData(target, source) {
   return target;
 }
 
-export function copyObject3DUserData(target, source) {
-  if (!target || !source) return target;
-  for (const key of Object.keys(source)) {
-    if (key.startsWith('_')) continue;
-    target[key] = source[key];
-  }
-  return target;
-}
-
 export function copyProps(source, target, props) {
   if (!source || !target) return target;
   if (props) {
@@ -305,12 +259,6 @@ export function createDiv(options = {}) {
 
 
 
-export function cRGBMToLinear(color, maxVal = 7) {
-  const r = color.x * color.w * (maxVal || 7);
-  const g = color.y * color.w * (maxVal || 7);
-  const b = color.z * color.w * (maxVal || 7);
-  return new _Color(r, g, b);
-}
 
 
 
@@ -812,39 +760,12 @@ export class ObjectPicker {
 
 
 
-export function patchShaderEncodingSupport(shader, ...textureIds) {
-  if (!shader || shader.isMaterial) return shader;
-  if (!shader.fragmentShader) return shader;
-  return new ShaderMaterialEncodingSupport(
-    {
-      defines: Object.assign({}, shader.defines),
-      uniforms: shader.uniforms,
-      vertexShader: shader.vertexShader,
-      fragmentShader: shader.fragmentShader,
-    },
-    textureIds
-  );
-}
-
-
-
 export const physicalMaterialPropList = {
   color: 1, metalness: 1, roughness: 1, clearcoat: 1, clearcoatRoughness: 1, clearcoatMap: 1,
   envMapIntensity: 1, opacity: 1, transparent: 1, side: 1, depthWrite: 1, reflectivity: 1,
   sheen: 1, iridescence: 1, transmission: 1, ior: 1, thickness: 1, attenuationColor: 1,
 };
 
-
-
-export function pivotToBBoxCenter(obj) {
-  if (!obj) return obj;
-  const box = new _Box3();
-  box.setFromObject(obj);
-  const center = box.getCenter(new _Vector3());
-  obj.geometry?.translate(-center.x, -center.y, -center.z);
-  obj.position.add(center);
-  return obj;
-}
 
 
 
@@ -907,7 +828,6 @@ export class RandomizedDirectionalLight extends _DirectionalLight {
 
 
 
-export const RGBM16ColorSpace_ = 'rgbm-16';
 
 
 
@@ -994,19 +914,6 @@ export const standardMaterialPropList = {
 
 
 
-export function textureDataToImageData(data, colorSpace, imageData) {
-  if (!data || !data.data || !imageData) return imageData;
-  const src = data.data;
-  const dst = imageData.data;
-  const len = Math.min(src.length, dst.length);
-  for (let i = 0; i < len; i += 4) {
-    dst[i] = Math.min(255, Math.max(0, Math.round(src[i])));
-    dst[i+1] = Math.min(255, Math.max(0, Math.round(src[i+1])));
-    dst[i+2] = Math.min(255, Math.max(0, Math.round(src[i+2])));
-    dst[i+3] = src[i+3] !== undefined ? Math.min(255, Math.max(0, Math.round(src[i+3]))) : 255;
-  }
-  return imageData;
-}
 
 
 

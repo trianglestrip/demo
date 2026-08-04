@@ -1,5 +1,5 @@
 import { ShaderPass } from './postprocessing.js';
-import { patchShaderEncodingSupport } from '../generated/remaining-stubs.js';
+import { patchShaderEncodingSupport } from './shader-utils.js';
 
 export class ShaderPass2 extends ShaderPass {
   static DEFAULT_TEX_ID = 'tDiffuse';
