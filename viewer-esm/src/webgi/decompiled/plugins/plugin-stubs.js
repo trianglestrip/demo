@@ -122,6 +122,7 @@ export class CameraController extends BasicControls {
     controls.target.copy(this._targetVec);
     this._onControlsChange = () => {
       if (this._controls === controls && controls.target) this._targetVec.copy(controls.target);
+      if (this._controls === controls) this.dispatchEvent({ type: 'update' });
     };
     controls.addEventListener('change', this._onControlsChange);
     this._controls = controls;

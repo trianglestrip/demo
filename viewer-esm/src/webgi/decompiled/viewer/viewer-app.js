@@ -94,15 +94,14 @@ export class ViewerApp extends SimpleEventDispatcher {
       },
       maxHDRIntensity: maxHDRIntensity || (useRgbm ? 16 : 80)
     }), this._isAntialiased = isAntialiased && this._renderer.isWebGL2;
-    let u = !0;
-    this._renderer.rendererObject.userData || (u = !1, this._renderer.rendererObject.userData = {}),
-      this._renderer.rendererObject.userData.renderTransmissionPass = !u;
+    this._renderer.rendererObject.userData ||= {};
+    this._renderer.rendererObject.userData.renderTransmissionPass = false;
     const d = this;
     this.renderFilter = {
       passId: "render",
       get dirty() { return true; },
       set dirty(_) {},
-      passObject: new RenderPass2(this, u),
+      passObject: new RenderPass2(this, true),
       update() {
         const e = this.passObject;
         e.scene = d.scene.modelObject, e.camera = d.scene.renderCamera.cameraObject

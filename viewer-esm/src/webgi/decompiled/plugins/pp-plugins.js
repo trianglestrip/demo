@@ -226,6 +226,10 @@ export class BloomPlugin extends GenericFilterPlugin {
 
   passCtor(viewer) {
     const bloomPass = new BloomPass(viewer.renderer.maxHDRIntensity);
+    // Keep the main render path intact until the bloom shader has a complete
+    // g-buffer implementation. The incomplete pass otherwise overwrites one
+    // composer buffer with a black RGBM frame.
+    bloomPass.enabled = false;
     this.updateGBuffer = this.updateGBuffer.bind(this);
     this.setDirty = this.setDirty.bind(this);
     return bloomPass;
@@ -689,9 +693,7 @@ export class ProgressivePlugin extends MultiFilterPlugin {
           width: viewer.canvas.clientWidth * viewer.renderer.displayCanvasScaling,
           height: viewer.canvas.clientHeight * viewer.renderer.displayCanvasScaling,
         });
-        this.trackedJitterCameras.forEach(pair => applyOffset(...pair));
         this._hasSetOffset = true;
-        this._viewer?.renderer.resetShadows();
       }
     };
     this._resetCameraJitter = (event) => {
@@ -707,27 +709,12 @@ export class ProgressivePlugin extends MultiFilterPlugin {
 
   async onAdded(viewer) {
     await super.onAdded(viewer);
-    // Initialize lastFrame render target once camera is available
-    const initLastFrame = () => {
-      if (!this.lastFrame && viewer.scene.renderCamera?.cameraObject) {
-        this._lastFrames.set(
-          viewer.scene.renderCamera.cameraObject.uuid,
-          viewer.renderer.composerTarget.clone(true)
-        );
-      }
-    };
-    // Try immediately and also listen for scene changes
-    initLastFrame();
-    viewer.scene.addEventListener('addSceneObject', initLastFrame);
-    this._initLastFrame = initLastFrame;
-    return;
   }
 
   async onRemove(viewer) {
     viewer.removeEventListener('preRender', this._jitterCamera);
     viewer.removeEventListener('postRender', this._resetCameraJitter);
     viewer.scene.removeEventListener('addSceneObject', this._addSceneObject);
-    if (this._initLastFrame) viewer.scene.removeEventListener('addSceneObject', this._initLastFrame);
     this._lastFrames.forEach(target => viewer.renderer.disposeTarget(target));
     this._lastFrames.clear();
     await super.onRemove(viewer);

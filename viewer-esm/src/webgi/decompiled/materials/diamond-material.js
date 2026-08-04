@@ -20,8 +20,8 @@ import { generateUiConfig } from '../ui/presets.js';
 export class NormalCaptureMaterial extends ShaderMaterial {
   constructor() {
     super({
-      vertexShader: `varying vec3 vNormal;varying vec3 vecPosition;uniform mat4 offsetMatrixInv;uniform vec3 offsetCenter;void main(){vNormal=normalize((offsetMatrixInv*vec4(normal,0.)).xyz);vecPosition=(modelMatrix*offsetMatrixInv*vec4(position-offsetCenter,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*offsetMatrixInv*vec4(position-offsetCenter,1.);}`,
-      fragmentShader: `varying vec3 vNormal;varying vec3 vecPosition;uniform float radius;void main(){vec3 color=normalize(vNormal);color=color*0.5+0.5;gl_FragColor=vec4(color.x,color.y,color.z,length(vecPosition)/radius);}`,
+      vertexShader: cubeNormalVert,
+      fragmentShader: cubeNormalFrag,
       side: DoubleSide,
       clipping: false,
       uniforms: {
@@ -165,7 +165,6 @@ export class DiamondMaterial extends ShaderMaterial {
     this.uniforms.squashFactor.value = this.squashFactor ?? 0.98;
     this.uniforms.geometryFactor.value = this.geometryFactor ?? 0.5;
     if (this.boostFactors) this.uniforms.boostFactors.value.copy(this.boostFactors);
-    if (this.normalsCaptureMap) this.uniforms.tCubeMapNormals.value = this.normalsCaptureMap;
     if (this.thinBaseLayerFactors) this.uniforms.thinBaseLayerFactors.value.copy(this.thinBaseLayerFactors);
     if (this.thinNoiseLayerFactors) this.uniforms.thinNoiseLayerFactors.value.copy(this.thinNoiseLayerFactors);
     if (this.thinColorNoiseParams) this.uniforms.thinColorNoiseParams.value.copy(this.thinColorNoiseParams);
@@ -189,11 +188,12 @@ export class DiamondMaterial extends ShaderMaterial {
       this.extraUniformsToUpload.centerOffset.value.fromArray(offsets.centerOffset);
       this.extraUniformsToUpload.modelOffsetMatrix.value.fromArray(offsets.offsetMatrix).premultiply(object.matrixWorld);
       this.extraUniformsToUpload.modelOffsetMatrixInv.value.copy(this.extraUniformsToUpload.modelOffsetMatrix.value).invert();
-      this.extraUniformsToUpload.offsetMatrixInv.value.copy(this.extraUniformsToUpload.modelOffsetMatrixInv.value);
+      this.extraUniformsToUpload.offsetMatrixInv.value.fromArray(offsets.offsetMatrixInv);
       this.extraUniformsToUpload.radius.value = offsets.radius;
     }
     const normalMap = geometry?.userData?._normalsCaptureMap?.texture;
     if (this.normalsCaptureMap !== normalMap) this.normalsCaptureMap = normalMap;
+    this.uniforms.tCubeMapNormals.value = normalMap;
     this.uniforms.transmissionMode.value = this.transmissionMode;
     this.dispatchEvent({ type: 'beforeRender', renderer, scene, camera, geometry, object });
   }

@@ -1,6 +1,6 @@
-export const cubeNormalVert = "  varying vec3 vNormalW;\n\n  void main() {\n    vNormalW = normalize(mat3(modelMatrix) * normal);\n    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);\n  }\n";
+export const cubeNormalVert = "varying vec3 vNormal;varying vec3 vecPosition;uniform mat4 offsetMatrixInv;uniform vec3 offsetCenter;\n#include <morphtarget_pars_vertex>\nvoid main(){vNormal=normalize((offsetMatrixInv*vec4(normal,0.)).xyz);\n#include <begin_vertex>\ntransformed-=offsetCenter;\n#include <morphtarget_vertex>\nvec4 offsetPos=offsetMatrixInv*vec4(transformed,1.);vecPosition=(modelMatrix*offsetPos).xyz;gl_Position=projectionMatrix*modelViewMatrix*offsetPos;}";
 
-export const cubeNormalFrag = "  varying vec3 vNormalW;\n\n  void main() {\n    gl_FragColor = vec4(normalize(vNormalW) * 0.5 + 0.5, 1.0);\n  }\n";
+export const cubeNormalFrag = "varying vec3 vNormal;varying vec3 vecPosition;uniform float radius;void main(){vec3 color=normalize(vNormal);color=color*0.5+0.5;gl_FragColor=vec4(color.x,color.y,color.z,length(vecPosition)/radius);}";
 
 export const diamond_vert = "#ifndef USE_ENVMAP\n#define USE_ENVMAP  \n#endif\nvarying vec3 vWorldPosition;varying vec3 vWorldNormal;varying vec3 vViewPosition;varying vec3 vNormal;varying vec2 vUv;void main(){vWorldNormal=(modelMatrix*vec4(normal,0.)).xyz;\n#include <begin_vertex>\n#include <project_vertex>\nvViewPosition=-mvPosition.xyz;vNormal=normalize(normalMatrix*normal);vUv=uv;\n#include <worldpos_vertex>\nvWorldPosition=worldPosition.xyz;}";
 

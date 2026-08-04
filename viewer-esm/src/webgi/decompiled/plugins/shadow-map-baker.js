@@ -31,8 +31,10 @@ export class ShadowMapBaker extends SimpleEventDispatcher {
     this.enabled = true;
     this._lightLayer = 5;
     this._frameNumber = 0;
-    this.maxFrameNumber = 400;
-    this.smoothShadow = false;
+    // Use one deterministic sample. Accumulating randomized light positions
+    // makes the ground shadow visibly change during the initial render.
+    this.maxFrameNumber = 1;
+    this.smoothShadow = true;
     this.shadowMapType = BasicShadowMap;
     this.groundMapMode = 'aoMap';
     this.alphaVignette = true;
@@ -45,7 +47,7 @@ export class ShadowMapBaker extends SimpleEventDispatcher {
         uniform float transitionOpacity;
         `,
       extraUniforms: {
-        transitionOpacity: { value: 1 },
+        transitionOpacity: { value: 0.25 },
       },
       shaderExtender: (shader, material, renderer) => {
         if (this.groundMapMode === 'aoMap') {
@@ -149,7 +151,7 @@ export class ShadowMapBaker extends SimpleEventDispatcher {
     this._shadowBlurMat = new ShaderMaterial2({
       uniforms: {
         colorTexture: { value: null },
-        step: { value: 0.1 },
+        step: { value: 8 },
         size: { value: new Vector2(0.5, 0.5) },
         direction: { value: new Vector2(0.5, 0.5) },
       },
@@ -211,7 +213,8 @@ export class ShadowMapBaker extends SimpleEventDispatcher {
     if (!this.enabled) return false;
     const mesh = this._attachedMesh;
     if (!mesh) return false;
-    if (++this._frameNumber > this.maxFrameNumber) return false;
+    if (this._frameNumber >= this.maxFrameNumber) return false;
+    ++this._frameNumber;
 
     const size = 1024;
     if (!this._target) {

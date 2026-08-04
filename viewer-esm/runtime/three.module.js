@@ -30594,17 +30594,6 @@ class WebGLRenderer {
 
 				WebGLUniforms.upload( _gl, getUniformList( materialProperties ), m_uniforms, textures );
 
-				if ( material.extraUniformsToUpload ) {
-
-					for ( const name in material.extraUniformsToUpload ) {
-
-						const extra = material.extraUniformsToUpload[ name ];
-						if ( extra && extra.value !== undefined ) p_uniforms.setValue( _gl, name, extra.value, textures );
-
-					}
-
-				}
-
 			}
 
 			if ( material.isShaderMaterial && material.uniformsNeedUpdate === true ) {
@@ -30625,6 +30614,17 @@ class WebGLRenderer {
 			p_uniforms.setValue( _gl, 'modelViewMatrix', object.modelViewMatrix );
 			p_uniforms.setValue( _gl, 'normalMatrix', object.normalMatrix );
 			p_uniforms.setValue( _gl, 'modelMatrix', object.matrixWorld );
+
+			// These values can be object-specific even when the material is shared.
+			// Upload them for every draw, matching the WebGI renderer fork.
+			if ( material.extraUniformsToUpload ) {
+
+				for ( const name in material.extraUniformsToUpload ) {
+					const extra = material.extraUniformsToUpload[ name ];
+					if ( extra && extra.value !== undefined ) p_uniforms.setValue( _gl, name, extra.value, textures );
+				}
+
+			}
 
 			// UBOs
 

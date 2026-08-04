@@ -1,7 +1,7 @@
 import {
   Color,
   EquirectangularReflectionMapping,
-  LinearMipmapLinearFilter,
+  LinearFilter,
   Matrix4,
   Vector3,
 } from '../three.js';
@@ -74,7 +74,7 @@ export class DiamondPlugin extends BaseIJewel3DKeyPlugin {
   refreshEnvMaps() {
     if (!this._viewer) return;
     const envMaps = this.getEnvMaps();
-    for (const envMap of envMaps) if (envMap) { envMap.generateMipmaps = true; envMap.minFilter = LinearMipmapLinearFilter; envMap.needsUpdate = true; }
+    for (const envMap of envMaps) if (envMap) { envMap.generateMipmaps = false; envMap.minFilter = LinearFilter; envMap.needsUpdate = true; }
     const materials = this._viewer.getPlugin(AssetManagerPlugin)?.materials?.getMaterialsOfType(DiamondMaterial.TypeSlug) || [];
     for (const material of materials) if (material) material.envMaps = envMaps;
     this._viewer?.scene?.setDirty?.();
