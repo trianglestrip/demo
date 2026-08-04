@@ -1,5 +1,5 @@
-import { AAssetManagerProcessStatePlugin } from './asset-manager-process-state-plugin.js';
-import { timeout as pe, createDiv as ye, uiButton, uiDropdown, uiFolder, uiInput, uiSlider, uiToggle, serialize } from '../generated/remaining-stubs.js';
+﻿import { AAssetManagerProcessStatePlugin } from './asset-manager-process-state-plugin.js';
+import { timeout as pe, createDiv as ye, uiButton, uiDropdown, uiFolder, uiInput, uiSlider, uiToggle, serialize } from '../core/remaining-stubs.js';
 
 const styles_loadingScreen = {
     use: ({ target }) => {

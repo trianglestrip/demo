@@ -1,4 +1,4 @@
-import { createDiv } from '../generated/remaining-stubs.js';
+﻿import { createDiv } from '../core/remaining-stubs.js';
 
 function escapeHtml(value) {
   return String(value)

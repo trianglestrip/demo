@@ -1,5 +1,5 @@
 ﻿import { deserializeObject } from '../core/serialization.js';
-import { khrMaterialsVariantsGLTF } from '../generated/remaining-stubs.js';
+import { khrMaterialsVariantsGLTF } from '../core/remaining-stubs.js';
 
 const LinearSRGBColorSpace = 'srgb-linear';
 

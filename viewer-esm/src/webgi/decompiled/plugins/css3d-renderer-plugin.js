@@ -1,7 +1,7 @@
-import { BackSide, Color, DoubleSide, FrontSide, Matrix4, NormalBlending, Object3D, Quaternion, Raycaster, Scene, Vector2, Vector3 } from '../three.js';
+﻿import { BackSide, Color, DoubleSide, FrontSide, Matrix4, NormalBlending, Object3D, Quaternion, Raycaster, Scene, Vector2, Vector3 } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { PickingPlugin } from './picking-plugin.js';
-import { serialize, uiButton, uiFolder, uiToggle } from '../generated/remaining-stubs.js';
+import { serialize, uiButton, uiFolder, uiToggle } from '../core/remaining-stubs.js';
 
 const _matrix = new Matrix4();
 const _matrix2 = new Matrix4();

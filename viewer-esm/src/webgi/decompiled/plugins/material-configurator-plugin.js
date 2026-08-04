@@ -1,6 +1,6 @@
-import { AViewerPlugin } from '../core/plugin-base.js';
+﻿import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
-import { MaterialPreviewGenerator, standardMaterialPropList, serialize, uiToggle, uiSlider, uiVector, uiInput, uiButton, uiFolder, uiCheckbox, uiDropdown, uiImage, uiColor, uiMonitor } from '../generated/remaining-stubs.js';
+import { MaterialPreviewGenerator, standardMaterialPropList, serialize, uiToggle, uiSlider, uiVector, uiInput, uiButton, uiFolder, uiCheckbox, uiDropdown, uiImage, uiColor, uiMonitor } from '../core/remaining-stubs.js';
 
 export class MaterialConfiguratorBasePlugin extends AViewerPlugin {
     constructor() {

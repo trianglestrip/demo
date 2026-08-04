@@ -1,4 +1,4 @@
-export { AViewerPlugin, SimpleEventDispatcher, makeFilter } from './core/plugin-base.js';
+﻿export { AViewerPlugin, SimpleEventDispatcher, makeFilter } from './core/plugin-base.js';
 export { deserializeObject, serializeObject } from './core/serialization.js';
 export { base64ToArrayBuffer } from './core/binary.js';
 export { CopyShader } from './rendering/copy-shader.js';
@@ -152,4 +152,4 @@ export { SwitchNodeBasePlugin, SwitchNodePlugin } from './plugins/switch-node-pl
 export * from './geometry/geometry-tools.js';
 export * from './media/recording.js';
 export * from './ui/presets.js';
-export * from './generated/remaining-stubs.js';
+export * from './core/remaining-stubs.js';

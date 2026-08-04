@@ -1,7 +1,7 @@
-import { AViewerPlugin } from '../core/plugin-base.js';
+﻿import { AViewerPlugin } from '../core/plugin-base.js';
 import { ObjectPicker } from '../core/object-picker.js';
 import { BoxSelectionWidget } from '../ui/presets.js';
-import { serialize } from '../generated/remaining-stubs.js';
+import { serialize } from '../core/remaining-stubs.js';
 
 export class PickingPlugin extends AViewerPlugin {
     get widgetEnabled() { return this._enableWidget; }

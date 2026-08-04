@@ -1,4 +1,4 @@
-import {
+﻿import {
     CatmullRomCurve3, Color, Matrix4, Quaternion, Spherical, Vector2, Vector3
 } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
@@ -6,7 +6,7 @@ import { CameraView } from './plugin-stubs.js';
 import { InteractionPromptPlugin } from './interaction-prompt-plugin.js';
 import { EasingFunctions } from '../scene/camera-utils.js';
 import { Box3B } from '../scene/box3b.js';
-import { animateAsync, now, timeout } from '../generated/remaining-stubs.js';
+import { animateAsync, now, timeout } from '../core/remaining-stubs.js';
 import { animateCameraToViewSpherical, generateUiConfig } from '../scene/camera-utils.js';
 
 export class CameraViewPlugin extends AViewerPlugin {

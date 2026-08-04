@@ -1,6 +1,6 @@
-import { AViewerPlugin } from '../core/plugin-base.js';
+﻿import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
-import { createDiv } from '../generated/remaining-stubs.js';
+import { createDiv } from '../core/remaining-stubs.js';
 
 export class AAssetManagerProcessStatePlugin extends AViewerPlugin {
   constructor(name, container) {

@@ -1,7 +1,7 @@
 ﻿import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
 import { GLTFMaterialsVariantsExtensionImport } from './gltf-material-extension-imports.js';
-import { khrMaterialsVariantsGLTF } from '../generated/remaining-stubs.js';
+import { khrMaterialsVariantsGLTF } from '../core/remaining-stubs.js';
 
 function safeRegister(viewer, entry) {
     const mgr = viewer.getManager?.();

@@ -1,6 +1,6 @@
-import { MathUtils, Vector3 } from '../three.js';
+﻿import { MathUtils, Vector3 } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
-import { Damper as M, GyroInputDevice, MouseInputDevice } from '../generated/remaining-stubs.js';
+import { Damper as M, GyroInputDevice, MouseInputDevice } from '../core/remaining-stubs.js';
 
 export let ParallaxCameraControllerPlugin = class extends AViewerPlugin {
     constructor() {

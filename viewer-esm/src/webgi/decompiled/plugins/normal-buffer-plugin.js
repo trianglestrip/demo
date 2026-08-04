@@ -1,8 +1,8 @@
-import { Color, HalfFloatType, MeshNormalMaterial, NearestFilter } from '../three.js';
+﻿import { Color, HalfFloatType, MeshNormalMaterial, NearestFilter } from '../three.js';
 import { RenderPass } from '../rendering/postprocessing.js';
 import { setThreeRendererMode } from '../rendering/renderer-mode.js';
 import { GenericFilterPlugin } from './generic-filter-plugin.js';
-import { uiFolder } from '../generated/remaining-stubs.js';
+import { uiFolder } from '../core/remaining-stubs.js';
 
 let NormalRenderPass = class extends RenderPass {
     constructor(scene, camera, overrideMaterial) {

@@ -1,8 +1,8 @@
-import { Matrix3, ShaderChunk } from '../three.js';
+﻿import { Matrix3, ShaderChunk } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
 import { PickingPlugin } from './picking-plugin.js';
-import { shaderReplaceString, getTexelDecoding, glsl as ze } from '../generated/remaining-stubs.js';
+import { shaderReplaceString, getTexelDecoding, glsl as ze } from '../core/remaining-stubs.js';
 import { randomHelpers } from '../rendering/pp-shaders.js';
 
 const anisotropyTBN = `

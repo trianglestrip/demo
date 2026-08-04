@@ -1,5 +1,5 @@
-import { AViewerPlugin } from '../core/plugin-base.js';
-import { serialize, uiToggle, uiDropdown, uiSlider, uiInput, uiButton, uiFolder } from '../generated/remaining-stubs.js';
+﻿import { AViewerPlugin } from '../core/plugin-base.js';
+import { serialize, uiToggle, uiDropdown, uiSlider, uiInput, uiButton, uiFolder } from '../core/remaining-stubs.js';
 
 let WatchHandsPlugin = class extends AViewerPlugin {
   constructor() {

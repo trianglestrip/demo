@@ -1,4 +1,4 @@
-import { Matrix3, PerspectiveCamera, Plane, Vector4 } from '../three.js';
+﻿import { Matrix3, PerspectiveCamera, Plane, Vector4 } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
 import { GBufferPlugin } from './gbuffer-plugin.js';
@@ -7,7 +7,7 @@ import { glTFMaterialsFragmentClippingExtensionExport } from './plugin-stubs.js'
 import {
     serialize, uiToggle, uiFolder, uiSlider, uiInput, uiButton, uiDropdown, uiVector, uiCheckbox, uiColor, uiImage,
     shaderReplaceString
-} from '../generated/remaining-stubs.js';
+} from '../core/remaining-stubs.js';
 
 export let FragmentClippingMode;
 (function(m) {

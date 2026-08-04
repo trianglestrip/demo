@@ -1,12 +1,12 @@
 ﻿// Auto-generated source placeholders for remaining WebGI exports.
 // These keep public API coverage explicit while individual implementations are migrated.
 
-export { autoCenterObject3D, autoScaleObject3D, copyObject3DUserData, pivotToBBoxCenter, textureDataToImageData } from '../core/object-utils.js';
+export { autoCenterObject3D, autoScaleObject3D, copyObject3DUserData, pivotToBBoxCenter, textureDataToImageData } from './object-utils.js';
 export { patchShaderEncodingSupport } from '../rendering/shader-utils.js';
 export { Box3B } from '../scene/box3b.js';
-export { RGBM16ColorSpace_, cRGBMToLinear } from '../core/color-utils.js';
-export { RandomizedDirectionalLight } from '../core/lights.js';
-export { ObjectPicker } from '../core/object-picker.js';
+export { RGBM16ColorSpace_, cRGBMToLinear } from './color-utils.js';
+export { RandomizedDirectionalLight } from './lights.js';
+export { ObjectPicker } from './object-picker.js';
 export { EasingFunctions, animateCameraToViewSpherical, generateUiConfig } from '../scene/camera-utils.js';
 export { computeEigenVectors, CubeNormalsCaptureHelper } from '../geometry/geometry-tools.js';
 
@@ -309,7 +309,7 @@ export const diamondMaterialPropList = {
 
 
 
-export { downloadBlob } from '../core/download.js';
+export { downloadBlob } from './download.js';
 
 
 

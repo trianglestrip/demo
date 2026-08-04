@@ -1,9 +1,9 @@
-import { AViewerPlugin } from '../core/plugin-base.js';
+﻿import { AViewerPlugin } from '../core/plugin-base.js';
 import { Vector3 } from '../three.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
 import { CustomContextGrid } from '../ui/custom-context-grid.js';
 import { snapObject } from '../ui/snap-object.js';
-import { tippy_esm } from '../generated/remaining-stubs.js';
+import { tippy_esm } from '../core/remaining-stubs.js';
 
 export class SwitchNodeBasePlugin extends AViewerPlugin {
   constructor() {

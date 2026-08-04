@@ -1,8 +1,8 @@
-import { AViewerPlugin } from '../core/plugin-base.js';
+﻿import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
 import { MeshStandardMaterial2 } from '../materials/mesh-materials.js';
 import { DiamondMaterial } from '../materials/diamond-material.js';
-import { MaterialLibraryBasePlugin, CustomContextGrid, tippy_esm, esm_browser_v4, serialize, uiToggle, uiInput, uiSlider, uiFolder, uiButton, uiDropdown } from '../generated/remaining-stubs.js';
+import { MaterialLibraryBasePlugin, CustomContextGrid, tippy_esm, esm_browser_v4, serialize, uiToggle, uiInput, uiSlider, uiFolder, uiButton, uiDropdown } from '../core/remaining-stubs.js';
 import { generateUiConfig } from '../scene/camera-utils.js';
 
 export class MaterialLibraryPlugin extends MaterialLibraryBasePlugin {

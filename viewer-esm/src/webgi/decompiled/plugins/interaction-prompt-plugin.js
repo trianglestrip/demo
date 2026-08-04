@@ -1,6 +1,6 @@
-import { Spherical, Vector3 } from '../three.js';
+﻿import { Spherical, Vector3 } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
-import { Damper as M, now as _, uiButton, uiFolder, uiInput, uiMonitor, uiToggle, serialize } from '../generated/remaining-stubs.js';
+import { Damper as M, now as _, uiButton, uiFolder, uiInput, uiMonitor, uiToggle, serialize } from '../core/remaining-stubs.js';
 
 export let InteractionPromptPlugin = class extends AViewerPlugin {
     constructor(enabled = true) {

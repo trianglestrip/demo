@@ -1,5 +1,5 @@
-import { MathUtils, Spherical, Vector3 } from '../three.js';
-import { animateAsync } from '../generated/remaining-stubs.js';
+﻿import { MathUtils, Spherical, Vector3 } from '../three.js';
+import { animateAsync } from '../core/remaining-stubs.js';
 
 export const EasingFunctions = {
   linear: t => t,
