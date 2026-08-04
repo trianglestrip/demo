@@ -1,7 +1,7 @@
 import { Box3, Color, Scene, Group, UVMapping, EquirectangularReflectionMapping, Vector3 } from '../three.js';
 
 export class RootScene extends Scene {
-  static VERSION = 'decompiled';
+  static VERSION = 'local';
 
   get modelObject() {
     return this;

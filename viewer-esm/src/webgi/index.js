@@ -143,7 +143,7 @@ export {
 export { BaseGroundPlugin } from './plugins/ground-base-plugin.js';
 export { DebugPlugin } from './plugins/debug-plugin.js';
 export { MaterialConfiguratorBasePlugin, MaterialConfiguratorPlugin } from './plugins/material-configurator-plugin.js';
-export { MaterialLibraryPlugin } from './plugins/material-library-plugin.js';
+export { MaterialLibraryPlugin, MaterialLibraryBasePlugin } from './plugins/material-library-plugin.js';
 export { CSS3DRendererPlugin } from './plugins/css3d-renderer-plugin.js';
 export { ObjectRotationPlugin, rotateDuplicatedMesh } from './plugins/object-rotation-plugin.js';
 export { PMREMGeneratorPlugin } from './plugins/pmrem-generator-plugin.js';

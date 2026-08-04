@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'fs';
 import { resolve, dirname } from 'path';
 
-const root = 'src/webgi/decompiled';
+const root = 'src/webgi';
 const files = [];
 
 function walk(dir) {

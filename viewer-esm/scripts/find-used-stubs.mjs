@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'fs';
 import { resolve } from 'path';
 
-const root = 'src/webgi/decompiled';
+const root = 'src/webgi';
 const stubsContent = readFileSync(root + '/core/remaining-stubs.js', 'utf-8');
 const stubs = new Set([...stubsContent.matchAll(/export function (\w+)\(\.\.\.args\)/g)].map(m => m[1]));
 

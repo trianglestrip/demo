@@ -10,7 +10,7 @@ const STATUS_DOC = path.join(DOCS_DIR, 'DECOMPILE-STATUS.md');
 const MATRIX_JSON = path.join(DOCS_DIR, 'DECOMPILE-MATRIX.json');
 const MISSING_DOC = path.join(DOCS_DIR, 'DECOMPILE-MISSING.md');
 const PUBLIC_API = path.join(ROOT, 'src', 'webgi', 'public-api.js');
-const DECOMPILED_ENTRY = path.join(ROOT, 'src', 'webgi', 'decompiled', 'index.js');
+const DECOMPILED_ENTRY = path.join(ROOT, 'src', 'webgi', 'index.js');
 
 function readJson(file) {
   return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -121,7 +121,7 @@ const matrix = webgiExports.map((name) => {
     priority: priorityFor(name, status, kind),
     readableFiles,
     sourceExported: decompiledExportSet.has(name),
-    sourceEntry: decompiledExportSet.has(name) ? 'src/webgi/decompiled/index.js' : null,
+    sourceEntry: decompiledExportSet.has(name) ? 'src/webgi/index.js' : null,
     action: status === 'source-ready'
       ? 'verify-and-expand'
       : status === 'readable-only'
@@ -239,7 +239,7 @@ const lines = [
   '',
   '## 本机源码化进展',
   '',
-  `- 本机源码导出入口：${fs.existsSync(DECOMPILED_ENTRY) ? '`src/webgi/decompiled/index.js`' : '未创建'}。`,
+  `- 本机源码导出入口：${fs.existsSync(DECOMPILED_ENTRY) ? '`src/webgi/index.js`' : '未创建'}。`,
   `- 当前本机源码导出：${decompiledExports.length ? decompiledExports.join(', ') : '无'}。`,
   `- 当前本机源码命中 WebGI 专属导出：${sourceCoveredExports.length ? sourceCoveredExports.join(', ') : '无'}。`,
   '- 第一批目标是先源码化底层核心，暂不切换页面运行时，避免破坏现有 bundle 加载。',

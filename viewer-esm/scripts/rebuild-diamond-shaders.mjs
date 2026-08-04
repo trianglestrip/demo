@@ -28,5 +28,5 @@ export const diamond_vert = ${JSON.stringify(vert)};
 export const diamond_frag = ${JSON.stringify(frag)};
 `;
 
-writeFileSync('src/webgi/decompiled/materials/diamond-shaders.js', out);
+writeFileSync('src/webgi/materials/diamond-shaders.js', out);
 console.log('written', out.length);

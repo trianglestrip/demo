@@ -2,8 +2,50 @@
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
 import { MeshStandardMaterial2 } from '../materials/mesh-materials.js';
 import { DiamondMaterial } from '../materials/diamond-material.js';
-import { MaterialLibraryBasePlugin, CustomContextGrid, tippy_esm, esm_browser_v4, serialize, uiToggle, uiInput, uiSlider, uiFolder, uiButton, uiDropdown } from '../core/remaining-stubs.js';
+import { CustomContextGrid, tippy_esm, esm_browser_v4, serialize, uiToggle, uiInput, uiSlider, uiFolder, uiButton, uiDropdown, MaterialPreviewGenerator } from '../core/remaining-stubs.js';
 import { generateUiConfig } from '../scene/camera-utils.js';
+
+export class MaterialLibraryBasePlugin extends AViewerPlugin {
+    constructor() {
+        super();
+        this.enabled = true;
+        this._uiNeedRefresh = false;
+        this._refreshUiConfig = () => {
+            if (this.enabled) this.uiConfig?.uiRefresh?.call(this.uiConfig, 'postFrame', true);
+        };
+        this.dependencies = [AssetManagerPlugin];
+        this._selectedObject = () => this._picking?.getSelectedObject();
+        this._selectedMaterial = () => this._selectedObject()?.material;
+    }
+    async onAdded(viewer) {
+        await super.onAdded(viewer);
+        this.refreshUi = this.refreshUi.bind(this);
+        this._refreshUi = this._refreshUi.bind(this);
+        this._picking = viewer.getPluginByType('Picking');
+        this._previewGenerator = new MaterialPreviewGenerator(this._viewer);
+        this._picking?.addEventListener('selectedObjectChanged', this._refreshUiConfig);
+        viewer.addEventListener('preFrame', this._refreshUi);
+        this.addEventListener('deserialize', this.refreshUi);
+    }
+    async onRemove(viewer) {
+        this._previewGenerator?.dispose?.();
+        this._previewGenerator = undefined;
+        this._picking?.removeEventListener('selectedObjectChanged', this._refreshUiConfig);
+        this.removeEventListener('deserialize', this.refreshUi);
+        viewer.removeEventListener('preFrame', this._refreshUi);
+        this._picking = undefined;
+        return super.onRemove(viewer);
+    }
+    refreshUi() {
+        if (this.enabled) this._uiNeedRefresh = true;
+    }
+    async _refreshUi() {
+        if (this._uiNeedRefresh && this.enabled) this._refreshUiConfig();
+        this._uiNeedRefresh = false;
+        return false;
+    }
+}
+MaterialLibraryBasePlugin.PluginType = 'MaterialLibraryBasePlugin';
 
 export class MaterialLibraryPlugin extends MaterialLibraryBasePlugin {
     constructor() {

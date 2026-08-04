@@ -659,9 +659,6 @@ export class GyroInputDevice {
   static IsCompatible() { return typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'; }
   getOffsetFromCenter() { return { x: 0, y: 0 }; }
 }
-export class MaterialLibraryBasePlugin extends RemainingStub {
-  constructor(...args) { super('MaterialLibraryBasePlugin', ...args); }
-}
 export class MouseInputDevice {
   constructor() {
     this._offsetX = 0;

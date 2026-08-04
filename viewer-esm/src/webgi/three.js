@@ -69,7 +69,7 @@ export {
   WebGLMultipleRenderTargets,
   WebGLRenderTarget,
   WebGLRenderer,
-  // added exports for decompiled modules
+  // added exports for local modules
   CanvasTexture,
   DataTexture,
   DirectionalLight,

@@ -3,7 +3,7 @@ import { join } from 'path';
 
 const ROOT = 'F:/project/diamond3d/viewer-esm';
 const UNIQUE = join(ROOT, 'vendor/readable/bundle/unique');
-const DECOMP = join(ROOT, 'src/webgi/decompiled');
+const DECOMP = join(ROOT, 'src/webgi');
 
 // 大块 -> unique 模块映射
 const BLOCKS = {

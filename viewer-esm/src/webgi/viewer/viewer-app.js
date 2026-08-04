@@ -20,7 +20,7 @@ import { CopyShader } from '../rendering/copy-shader.js';
 export const ViewerState = { None: "none", Loading: "loading", Ready: "ready", Error: "error" };
 
 export class ViewerApp extends SimpleEventDispatcher {
-  static VERSION = "decompiled";
+  static VERSION = "local";
 
   get useRgbm() { return this._useRgbm }
   get screenShader() { return this._screenShader }

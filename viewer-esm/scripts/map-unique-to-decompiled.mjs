@@ -3,7 +3,7 @@ import { join } from 'path';
 
 const ROOT = 'F:/project/diamond3d';
 const UNIQUE_DIR = join(ROOT, 'viewer-esm/vendor/readable/bundle/unique');
-const DECOMPILED_DIR = join(ROOT, 'viewer-esm/src/webgi/decompiled');
+const DECOMPILED_DIR = join(ROOT, 'viewer-esm/src/webgi');
 
 const modules = readdirSync(UNIQUE_DIR).filter(f => f.endsWith('.js'));
 const decompiledFiles = [];

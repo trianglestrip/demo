@@ -17,7 +17,7 @@ function getMethods(source, className) {
 
 const base = 'F:/project/diamond3d/viewer-esm/';
 const unique = readFileSync(base + 'vendor/readable/bundle/unique/webgl-renderer-core.js', 'utf8');
-const decomp = readFileSync(base + 'src/webgi/decompiled/rendering/base-renderer.js', 'utf8');
+const decomp = readFileSync(base + 'src/webgi/rendering/base-renderer.js', 'utf8');
 
 const uniMethods = getMethods(unique, 'BaseRenderer');
 const decompMethods = getMethods(decomp, 'BaseRenderer');

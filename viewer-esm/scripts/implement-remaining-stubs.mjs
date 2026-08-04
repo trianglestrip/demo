@@ -9,9 +9,9 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const STUB = join(__dirname, '..', 'src', 'webgi', 'decompiled', 'generated', 'remaining-stubs.js');
-const FC = join(__dirname, '..', 'src', 'webgi', 'decompiled', 'plugins', 'fragment-clipping-plugin.js');
-const SSC = join(__dirname, '..', 'src', 'webgi', 'decompiled', 'plugins', 'ss-contact-shadows-plugin.js');
+const STUB = join(__dirname, '..', 'src', 'webgi', 'core', 'remaining-stubs.js');
+const FC = join(__dirname, '..', 'src', 'webgi', 'plugins', 'fragment-clipping-plugin.js');
+const SSC = join(__dirname, '..', 'src', 'webgi', 'plugins', 'ss-contact-shadows-plugin.js');
 
 // ---- 1) 删除重复/未用 stub（正则匹配 defaultStub 行）----
 const remove = ['getOrCall', 'randomHelpers', 'setupObject3dModel', 'matDefine', 'uniform'];

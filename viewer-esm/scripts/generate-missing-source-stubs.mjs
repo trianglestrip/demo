@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MATRIX = path.join(ROOT, 'docs', 'DECOMPILE-MATRIX.json');
-const OUT = path.join(ROOT, 'src', 'webgi', 'decompiled', 'generated', 'remaining-stubs.js');
+const OUT = path.join(ROOT, 'src', 'webgi', 'core', 'remaining-stubs.js');
 
 const matrix = JSON.parse(fs.readFileSync(MATRIX, 'utf8')).matrix;
 const rows = matrix.filter((row) => row.status !== 'source-ready').sort((a, b) => a.name.localeCompare(b.name));

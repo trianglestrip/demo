@@ -8,7 +8,7 @@ import { fileURLToPath } from 'url';
 import { parse } from 'acorn';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const STUB = join(__dirname, '..', 'src', 'webgi', 'decompiled', 'generated', 'remaining-stubs.js');
+const STUB = join(__dirname, '..', 'src', 'webgi', 'core', 'remaining-stubs.js');
 const src = readFileSync(STUB, 'utf8');
 const ast = parse(src, { ecmaVersion: 2022, sourceType: 'module' });
 

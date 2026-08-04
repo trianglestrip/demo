@@ -9,8 +9,8 @@ import { fileURLToPath } from 'url';
 import { parse } from 'acorn';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const STUB = join(__dirname, '..', 'src', 'webgi', 'decompiled', 'generated', 'remaining-stubs.js');
-const DECOMPILED = join(__dirname, '..', 'src', 'webgi', 'decompiled');
+const STUB = join(__dirname, '..', 'src', 'webgi', 'core', 'remaining-stubs.js');
+const DECOMPILED = join(__dirname, '..', 'src', 'webgi');
 const SRC = join(__dirname, '..', 'src');
 
 // 收集所有 js 文件（除 remaining-stubs.js 与各 index.js）

@@ -1,5 +1,5 @@
 import { PLUGIN_REGISTRY } from './plugin-registry.js';
-import { Quaternion, Vector3 } from './decompiled/three.js';
+import { Quaternion, Vector3 } from './three.js';
 
 export function exposeViewerGlobals(viewer, options = {}, globalObject = window) {
   if (options.exposeGlobal === false) return;
