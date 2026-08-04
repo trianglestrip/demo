@@ -103,6 +103,7 @@ export {
 } from './plugins/pp-plugins.js';
 export { CameraViewPlugin } from './plugins/camera-view-plugin.js';
 export { GBufferPlugin } from './plugins/gbuffer-plugin.js';
+export { PickingPlugin } from './plugins/picking-plugin.js';
 export { TonemapPlugin } from './plugins/tonemap-plugin.js';
 export { GammaCorrectionPlugin } from './plugins/gamma-correction-plugin.js';
 export { ThinFilmLayerPlugin } from './plugins/thin-film-layer-plugin.js';

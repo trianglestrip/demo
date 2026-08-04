@@ -12,7 +12,7 @@ import { copyMaterialUserData } from '../materials/material-utils.js';
 import { computeEigenVectors, CubeNormalsCaptureHelper } from '../generated/remaining-stubs.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
 import { ThreeMaterialLoader } from '../assets/asset-io.js';
-import { PickingPlugin } from './plugin-stubs.js';
+import { PickingPlugin } from './picking-plugin.js';
 import { autoGPUInstanceMeshes } from '../rendering/base-renderer.js';
 
 let _ktStore = {};

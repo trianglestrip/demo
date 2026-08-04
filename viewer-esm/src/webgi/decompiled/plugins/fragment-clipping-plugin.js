@@ -1,7 +1,7 @@
 import { Matrix3, PerspectiveCamera, Plane, Vector4 } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
-import { GBufferPlugin } from './plugin-stubs.js';
+import { GBufferPlugin } from './gbuffer-plugin.js';
 import { GLTFMaterialsFragmentClippingExtensionImport } from './gltf-material-extension-imports.js';
 import { glTFMaterialsFragmentClippingExtensionExport } from './plugin-stubs.js';
 import {
