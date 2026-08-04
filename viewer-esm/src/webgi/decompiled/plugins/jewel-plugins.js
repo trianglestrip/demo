@@ -9,7 +9,7 @@ import { AViewerPlugin } from '../core/plugin-base.js';
 import { DiamondMaterial } from '../materials/diamond-material.js';
 import { MeshStandardMaterial2 } from '../materials/mesh-materials.js';
 import { copyMaterialUserData } from '../materials/material-utils.js';
-import { computeEigenVectors, CubeNormalsCaptureHelper } from '../generated/remaining-stubs.js';
+import { computeEigenVectors, CubeNormalsCaptureHelper } from '../geometry/geometry-tools.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
 import { ThreeMaterialLoader } from '../assets/asset-io.js';
 import { PickingPlugin } from './picking-plugin.js';

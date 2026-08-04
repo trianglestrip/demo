@@ -1,5 +1,5 @@
 import { AViewerPlugin } from '../core/plugin-base.js';
-import { ObjectPicker } from '../generated/remaining-stubs.js';
+import { ObjectPicker } from '../core/object-picker.js';
 import { BoxSelectionWidget } from '../ui/presets.js';
 import { serialize } from '../generated/remaining-stubs.js';
 

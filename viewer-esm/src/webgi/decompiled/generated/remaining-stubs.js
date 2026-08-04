@@ -1,12 +1,14 @@
-// Auto-generated source placeholders for remaining WebGI exports.
+﻿// Auto-generated source placeholders for remaining WebGI exports.
 // These keep public API coverage explicit while individual implementations are migrated.
-
-import { Color as _Color, Vector3 as _Vector3, Vector2 as _Vector2, Raycaster as _Raycaster, Matrix4 as _Matrix4, DirectionalLight as _DirectionalLight, Spherical as _Spherical, MathUtils as _MathUtils } from '../three.js';
 
 export { autoCenterObject3D, autoScaleObject3D, copyObject3DUserData, pivotToBBoxCenter, textureDataToImageData } from '../core/object-utils.js';
 export { patchShaderEncodingSupport } from '../rendering/shader-utils.js';
 export { Box3B } from '../scene/box3b.js';
 export { RGBM16ColorSpace_, cRGBMToLinear } from '../core/color-utils.js';
+export { RandomizedDirectionalLight } from '../core/lights.js';
+export { ObjectPicker } from '../core/object-picker.js';
+export { EasingFunctions, animateCameraToViewSpherical, generateUiConfig } from '../scene/camera-utils.js';
+export { computeEigenVectors, CubeNormalsCaptureHelper } from '../geometry/geometry-tools.js';
 
 class RemainingStub {
   constructor(type, ...args) {
@@ -78,7 +80,7 @@ export function animateAsync(options, popAnimations) {
       rafId = requestAnimationFrame(tick);
     }
     rafId = requestAnimationFrame(tick);
-    // rAF 在 headless/不可见页面可能暂停，用 setTimeout 兜底保证动画按时完成。
+    // rAF 鍦?headless/涓嶅彲瑙侀〉闈㈠彲鑳芥殏鍋滐紝鐢?setTimeout 鍏滃簳淇濊瘉鍔ㄧ敾鎸夋椂瀹屾垚銆?
     timerId = setTimeout(done, duration + 100);
   });
 }
@@ -182,29 +184,6 @@ export const basicMaterialPropList = {
 
 
 
-export function computeEigenVectors(geometry) {
-  const pos = geometry.getAttribute('position');
-  if (!pos) return new _Matrix4();
-  const centroid = new _Vector3();
-  for (let i = 0; i < pos.count; i++) {
-    centroid.x += pos.getX(i);
-    centroid.y += pos.getY(i);
-    centroid.z += pos.getZ(i);
-  }
-  centroid.divideScalar(pos.count);
-  return new _Matrix4();
-}
-
-
-
-
-
-
-
-
-
-
-
 export function copyMaterialUserData(target, source) {
   if (!target || !source) return target;
   for (const key of Object.keys(source)) {
@@ -264,114 +243,6 @@ export function createDiv(options = {}) {
 
 
 
-import {
-  Color as _Color2, CubeCamera, FloatType, HalfFloatType, Mesh, NearestFilter,
-  Scene, UnsignedByteType, WebGLCubeRenderTarget
-} from '../three.js';
-import { NormalCaptureMaterial } from '../materials/diamond-material.js';
-
-export class CubeNormalsCaptureHelper {
-  constructor(renderer) {
-    this._normalsCache = {};
-    this._renderer = renderer;
-    this._scene = new Scene();
-    this._mesh = new Mesh();
-    this._mesh.frustumCulled = false;
-    this._scene.add(this._mesh);
-    this._mesh.position.set(0, 0, 0);
-    this._mesh.material = new NormalCaptureMaterial();
-  }
-  dispose() {
-    var e;
-    null === (e = this._mesh.geometry) || void 0 === e || e.dispose();
-    this._mesh.material.dispose();
-    this.disposeAllTargets();
-  }
-  disposeTarget(e) {
-    e.split(";").forEach((e => {
-      var t;
-      return null === (t = this._normalsCache[e]) || void 0 === t ? void 0 : t.dispose();
-    }));
-  }
-  disposeAllTargets() {
-    Object.values(this._normalsCache).forEach((e) => e.dispose());
-    this._normalsCache = {};
-  }
-  hasCapturedNormalMap(e) {
-    return !!e.userData._normalsCaptureMap;
-  }
-  _getPrecisionType(e) {
-    return "low" === e ? UnsignedByteType : "medium" === e ? HalfFloatType :
-      "high" === e ? FloatType : HalfFloatType;
-  }
-  captureNormalMap(e, t, r = 512, n = "medium", i) {
-    if (!e) throw "No geometry";
-    if (this.hasCapturedNormalMap(e)) return false;
-    const o = null == t ? void 0 : t.split(";").find((e => this._normalsCache[e]));
-    if (o) {
-      const n = this._normalsCache[o];
-      return null == t || t.split(";").forEach((e => e !== o && (this._normalsCache[e] = n))), n
-        .width !== r && console.warn("last cacheKey normalMapRes mismatch, check model", r), e
-        .userData._normalsCaptureMap = n, false;
-    }
-    const s = this._renderer.createTargetCustom({
-      width: r,
-      height: r
-    }, {
-      minFilter: NearestFilter,
-      magFilter: NearestFilter,
-      generateMipmaps: false,
-      type: this._getPrecisionType(n)
-    }, WebGLCubeRenderTarget);
-    if (s.attachedGeometries = [], s.autoDispose = CubeNormalsCaptureHelper.AutoDisposeTargets, !s)
-      throw "Unable to create render target";
-    const a = () => {
-      var t;
-      const r = new CubeCamera(1e-4, 100, s);
-      this._scene.add(r);
-      const n = e.userData.normalsCaptureOffsets;
-      void 0 !== n.center && this._mesh.material.uniforms.offsetCenter.value.fromArray(n
-        .center);
-      void 0 !== n.offsetMatrixInv && this._mesh.material.uniforms.offsetMatrixInv
-        .value.fromArray(n.offsetMatrixInv);
-      void 0 !== n.radius && (this._mesh.material.uniforms.radius.value = n.radius);
-      this._mesh.geometry = e;
-      (null == i ? void 0 : i.morphTargetInfluences) && (null === (t = e.morphAttributes) ||
-        void 0 === t ? void 0 : t.position) && (this._mesh.morphTargetInfluences = i
-        .morphTargetInfluences, this._mesh.morphTargetDictionary = i.morphTargetDictionary);
-      const o = this._renderer.rendererObject.getClearColor(new _Color()),
-        a = this._renderer.rendererObject.getClearAlpha();
-      this._renderer.rendererObject.setClearColor(new _Color(0, 0, 0), 1);
-      r.update(this._renderer.rendererObject, this._scene);
-      this._renderer.rendererObject.setClearColor(o, a);
-      this._mesh.morphTargetInfluences = void 0;
-      this._mesh.morphTargetDictionary = void 0;
-      this._scene.remove(r);
-      this._mesh.geometry = void 0;
-      e.userData._normalsCaptureMap = s;
-    };
-    return a(), this._renderer.addEventListener("contextRestored", a), s.attachedGeometries.push(e),
-      e.addEventListener("dispose", (() => {
-      var t, r;
-      s.attachedGeometries = null !== (r = null === (t = s.attachedGeometries) || void 0 ===
-          t ? void 0 : t.filter((t => t !== e))) && void 0 !== r ? r : [];
-      delete e.userData._normalsCaptureMap;
-      this._renderer.removeEventListener("contextRestored", a);
-      s.autoDispose && !s.attachedGeometries.length && s.dispose();
-    })), null == t || t.split(";").forEach((e => this._normalsCache[e] = s)), s
-      .addEventListener("dispose", (() => {
-      var e;
-      null == t || t.split(";").forEach((e => delete this._normalsCache[e]));
-      this._renderer.removeEventListener("contextRestored", a);
-      null === (e = s.attachedGeometries) || void 0 === e || e.forEach((e => delete e
-        .userData._normalsCaptureMap));
-    })), true;
-  }
-  removeNormalMap(e) {
-    e.userData._normalsCaptureMap && (e.userData._normalsCaptureMap.dispose(), delete e.userData
-      ._normalsCaptureMap);
-  }
-}
 
 
 
@@ -450,44 +321,6 @@ export { downloadBlob } from '../core/download.js';
 
 
 
-export const EasingFunctions = {
-  linear: t => t,
-  easeIn: t => t * t,
-  easeOut: t => t * (2 - t),
-  easeInOut: t => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t,
-  easeInSine: t => 1 - Math.cos(t * Math.PI / 2),
-  easeOutSine: t => Math.sin(t * Math.PI / 2),
-  easeInOutSine: t => -(Math.cos(Math.PI * t) - 1) / 2,
-  easeInCubic: t => t * t * t,
-  easeOutCubic: t => (--t) * t * t + 1,
-  easeInOutCubic: t => t < 0.5 ? 4 * t * t * t : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1,
-  easeInQuart: t => t * t * t * t,
-  easeOutQuart: t => 1 - (--t) * t * t * t,
-  easeInOutQuart: t => t < 0.5 ? 8 * t * t * t * t : 1 - 8 * (--t) * t * t * t,
-  easeInQuint: t => t * t * t * t * t,
-  easeOutQuint: t => 1 + (--t) * t * t * t * t,
-  easeInOutQuint: t => t < 0.5 ? 16 * t * t * t * t * t : 1 + 16 * (--t) * t * t * t * t,
-  bounceIn: t => 1 - EasingFunctions.bounceOut(1 - t),
-  bounceOut: t => {
-    if (t < 1 / 2.75) return 7.5625 * t * t;
-    if (t < 2 / 2.75) return 7.5625 * (t -= 1.5 / 2.75) * t + 0.75;
-    if (t < 2.5 / 2.75) return 7.5625 * (t -= 2.25 / 2.75) * t + 0.9375;
-    return 7.5625 * (t -= 2.625 / 2.75) * t + 0.984375;
-  },
-  bounceInOut: t => t < 0.5 ? (1 - EasingFunctions.bounceOut(1 - 2 * t)) / 2 : (1 + EasingFunctions.bounceOut(2 * t - 1)) / 2,
-  backIn: t => t * t * (2.70158 * t - 1.70158),
-  backOut: t => (--t) * t * (2.70158 * t + 1.70158) + 1,
-  backInOut: t => {
-    const s = 1.70158 * 1.525;
-    if ((t *= 2) < 1) return 0.5 * (t * t * ((s + 1) * t - s));
-    return 0.5 * ((t -= 2) * t * ((s + 1) * t + s) + 2);
-  },
-  elasticIn: t => t === 0 ? 0 : t === 1 ? 1 : -Math.pow(2, 10 * (t - 1)) * Math.sin((t - 1.1) * 5 * Math.PI),
-  elasticOut: t => t === 0 ? 0 : t === 1 ? 1 : Math.pow(2, -10 * t) * Math.sin((t - 0.1) * 5 * Math.PI) + 1,
-  elasticInOut: t => t === 0 ? 0 : t === 1 ? 1 : t < 0.5
-    ? -(Math.pow(2, 20 * t - 10) * Math.sin((20 * t - 11.125) * 2 * Math.PI / 4.5)) / 2
-    : (Math.pow(2, -20 * t + 10) * Math.sin((20 * t - 11.125) * 2 * Math.PI / 4.5)) / 2 + 1,
-};
 
 
 
@@ -689,64 +522,6 @@ export function now() { return performance.now(); }
 
 
 
-export class ObjectPicker {
-  constructor(scene, canvas, filterFn, onSelect) {
-    this._scene = scene;
-    this._canvas = canvas;
-    this._filterFn = filterFn;
-    this._onSelect = onSelect;
-    this._listeners = {};
-    this._selectedObject = null;
-    this._hoverObject = null;
-    this._raycaster = new _Raycaster();
-    this._pointer = new _Vector2();
-    this._onPointerMove = this._onPointerMove.bind(this);
-    this._onPointerDown = this._onPointerDown.bind(this);
-    canvas.addEventListener('pointermove', this._onPointerMove);
-    canvas.addEventListener('pointerdown', this._onPointerDown);
-  }
-  get selectedObject() { return this._selectedObject; }
-  set selectedObject(obj) { this._selectedObject = obj; this._emit('selectedObjectChanged', { object: obj }); }
-  get hoverObject() { return this._hoverObject; }
-  addEventListener(type, fn) { (this._listeners[type] = this._listeners[type] || []).push(fn); }
-  removeEventListener(type, fn) { if (this._listeners[type]) this._listeners[type] = this._listeners[type].filter(f => f !== fn); }
-  _emit(type, data) { (this._listeners[type] || []).forEach(fn => fn(data)); }
-  _getPointerNDC(e) {
-    const rect = this._canvas.getBoundingClientRect();
-    this._pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    this._pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-  }
-  _raycast() {
-    this._raycaster.setFromCamera(this._pointer, this._scene.activeCamera?.cameraObject);
-    const intersects = this._raycaster.intersectObjects(this._scene.modelRoot?.modelObject?.children || [], true);
-    for (const hit of intersects) {
-      let obj = hit.object;
-      while (obj && !obj.isMesh) obj = obj.parent;
-      if (obj && (!this._filterFn || this._filterFn(obj))) return obj;
-    }
-    return null;
-  }
-  _onPointerMove(e) {
-    this._getPointerNDC(e);
-    const hit = this._raycast();
-    if (hit !== this._hoverObject) {
-      this._hoverObject = hit;
-      this._emit('hoverObjectChanged', { object: hit });
-    }
-  }
-  _onPointerDown(e) {
-    this._getPointerNDC(e);
-    const hit = this._raycast();
-    this._selectedObject = hit;
-    this._emit('selectedObjectChanged', { object: hit });
-    if (hit) this._emit('hitObject', { object: hit });
-    this._onSelect?.(hit);
-  }
-  dispose() {
-    this._canvas.removeEventListener('pointermove', this._onPointerMove);
-    this._canvas.removeEventListener('pointerdown', this._onPointerDown);
-  }
-}
 
 
 
@@ -791,26 +566,6 @@ export const physicalMaterialPropList = {
 
 
 
-export class RandomizedDirectionalLight extends _DirectionalLight {
-  constructor(color, intensity) {
-    super(color, intensity);
-    this.randomParams = { positionRadius: 0.5, positionHeight: 5 };
-    this.shadowParams = { bias: 0.001, normalBias: 0.02, radius: 4 };
-  }
-  randomizePosition(frame) {
-    const r = this.randomParams.positionRadius || 0.5;
-    const angle = frame * 0.618033988749895 * Math.PI * 2;
-    this.position.set(Math.cos(angle) * r, this.randomParams.positionHeight || 5, Math.sin(angle) * r);
-    this.updateShadowParams();
-  }
-  updateShadowParams() {
-    if (this.shadow) {
-      this.shadow.bias = this.shadowParams.bias || 0.001;
-      this.shadow.normalBias = this.shadowParams.normalBias || 0.02;
-      this.shadow.radius = this.shadowParams.radius || 4;
-    }
-  }
-}
 
 
 
@@ -1008,71 +763,10 @@ export function uiVector(...args) { return noopDec(); }
 
 
 
-// --- added for decompiled plugin imports ---
-function sphericalFromObject(e, t) {
-  const offset = e.position.clone().sub(t);
-  const spherical = new _Spherical().setFromVector3(offset);
-  return spherical.makeSafe();
-}
-
-function lerpAngle(a, b, t) {
-  const delta = b - a;
-  return delta >= Math.PI
-    ? a + (delta - 2 * Math.PI) * t
-    : delta <= -Math.PI
-      ? a + (delta + 2 * Math.PI) * t
-      : a + delta * t;
-}
-
-export function animateCameraToViewSpherical(activeCamera, view, duration, ease, driver, popAnimations, overrides) {
-  const startTarget = activeCamera.target.clone();
-  const tmpTarget = new _Vector3();
-  const tmpPos = new _Vector3();
-  const parent = activeCamera.cameraObject.parent;
-  const up = activeCamera.cameraObject.up.clone();
-  const startSpherical = sphericalFromObject({
-    position: activeCamera.cameraObject.getWorldPosition(new _Vector3()),
-    up: parent ? up.transformDirection(parent.matrixWorld) : up,
-  }, startTarget);
-  const viewSpherical = sphericalFromObject(view, view.target);
-  const spherical = new _Spherical();
-
-  function apply() {
-    activeCamera.position.copy(parent ? parent.worldToLocal(tmpPos) : tmpPos);
-    activeCamera.target.copy(tmpTarget);
-    activeCamera.positionUpdated();
-  }
-
-  return animateAsync({
-    from: 0,
-    to: 1,
-    duration,
-    ease,
-    driver,
-    ...(overrides || {}),
-    onUpdate: (t) => {
-      spherical.phi = lerpAngle(startSpherical.phi, viewSpherical.phi, t);
-      spherical.theta = lerpAngle(startSpherical.theta, viewSpherical.theta, t);
-      spherical.radius = _MathUtils.lerp(startSpherical.radius, viewSpherical.radius, t);
-      tmpTarget.copy(startTarget).lerp(view.target, t);
-      tmpPos.setFromSpherical(spherical).add(tmpTarget);
-      apply();
-    },
-    onComplete: () => {
-      tmpPos.copy(view.position);
-      tmpTarget.copy(view.target);
-      apply();
-    },
-    onStop: () => {
-      throw new Error('Animation Stopped');
-    },
-  }, popAnimations);
-}
 export class CustomContextGrid extends RemainingStub {
   constructor(...args) { super('CustomContextGrid', ...args); }
 }
 export function esm_browser_v4(...args) { return defaultStub('esm_browser_v4', args); }
-export function generateUiConfig(...args) { return []; }
 export class GyroInputDevice {
   constructor() {}
   static IsCompatible() { return typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'; }

@@ -1,6 +1,6 @@
 import { CameraHelper } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
-import { RandomizedDirectionalLight } from '../generated/remaining-stubs.js';
+import { RandomizedDirectionalLight } from '../core/lights.js';
 
 export class RandomizedDirectionalLightPlugin extends AViewerPlugin {
     get cameraHelper() { return this._cameraHelper; }

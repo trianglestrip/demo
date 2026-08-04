@@ -4,10 +4,10 @@ import {
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { CameraView } from './plugin-stubs.js';
 import { InteractionPromptPlugin } from './interaction-prompt-plugin.js';
-import { EasingFunctions } from '../generated/remaining-stubs.js';
+import { EasingFunctions } from '../scene/camera-utils.js';
 import { Box3B } from '../scene/box3b.js';
 import { animateAsync, now, timeout } from '../generated/remaining-stubs.js';
-import { animateCameraToViewSpherical, generateUiConfig } from '../generated/remaining-stubs.js';
+import { animateCameraToViewSpherical, generateUiConfig } from '../scene/camera-utils.js';
 
 export class CameraViewPlugin extends AViewerPlugin {
     get animationLooping() { return this._animationLooping; }
