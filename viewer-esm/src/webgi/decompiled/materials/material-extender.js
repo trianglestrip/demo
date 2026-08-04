@@ -89,7 +89,20 @@ function installExtensionEventBridge(material) {
 }
 
 function materialBeforeRender(material, event) {
-  for (const extension of material.materialExtensions ?? []) extension.onBeforeRender?.(material, event);
+  for (const extension of material.materialExtensions ?? []) {
+    extension.onBeforeRender?.(material, event);
+    extension.onObjectRender?.(event?.object, material, event?.renderer);
+    if (material.lastShader) {
+      const updaters = getOrCall(extension.updaters) || [];
+      for (const updater of updaters) updater?.updateShaderProperties?.(material.lastShader);
+    }
+    const materialObject = material.materialObject ?? material;
+    const versionKey = `_${extension.uuid}_version`;
+    if (materialObject.userData && extension.updateVersion !== materialObject.userData[versionKey]) {
+      materialObject.userData[versionKey] = extension.updateVersion;
+      materialObject.needsUpdate = true;
+    }
+  }
 }
 
 function materialAfterRender(material, event) {

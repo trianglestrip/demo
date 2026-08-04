@@ -197,7 +197,7 @@ export class TransformControls2 extends BasicControls {}
 export class TransformControlsGizmo extends BasicControls {}
 export class TransformControlsPlane extends BasicControls {}
 
-export const AAssetManagerProcessStatePlugin = pluginClass('AAssetManagerProcessStatePlugin');
+export { AAssetManagerProcessStatePlugin } from './asset-manager-process-state-plugin.js';
 export const ACameraControlsPlugin = pluginClass('ACameraControlsPlugin');
 export const AnisotropyPlugin = pluginClass('AnisotropyPlugin');
 export const ARPlugin = pluginClass('ARPlugin');
