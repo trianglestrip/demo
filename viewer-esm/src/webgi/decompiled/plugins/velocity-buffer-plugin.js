@@ -29,8 +29,9 @@ export class SSVelocityPass extends RenderPass {
 
 export class VelocityBufferPlugin extends GenericFilterPlugin {
   get passId() { return 'velocity'; }
-  constructor() {
+  constructor(enabled = true) {
     super();
+    this._enabledTemp = enabled;
     this._beforeFilters = ['render'];
     this._afterFilters = ['gbuffer', 'ssrtgi', 'ssr', 'ssao'];
     this._requiredFilters = ['render'];

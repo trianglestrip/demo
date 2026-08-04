@@ -118,10 +118,43 @@ export class AssetManagerPlugin extends AViewerPlugin {
     if (typeof sceneCfg.envMapIntensity === 'number' && viewer.scene?.environment) {
       viewer.scene.environmentIntensity = sceneCfg.envMapIntensity;
     }
+    this._applyConfigGround(viewer, config, configResources);
     this._applyConfigEnvironment(viewer, sceneCfg, configResources);
     this._applyConfigDiamondEnvMap(viewer, config, configResources);
     viewer.setDirty?.();
     return this;
+  }
+
+  _applyConfigGround(viewer, config, configResources) {
+    const groundConfig = (config.plugins || []).find((plugin) => plugin?.type === 'Ground');
+    const ground = viewer.getPluginByType?.('Ground');
+    if (!groundConfig || !ground) return;
+
+    for (const key of [
+      'bakedShadows',
+      'groundReflection',
+      'physicalReflections',
+      'visible',
+      'size',
+      'yOffset',
+      'renderToDepth',
+      'tonemapGround',
+      'limitCameraAboveGround',
+    ]) {
+      if (groundConfig[key] !== undefined) ground[key] = groundConfig[key];
+    }
+
+    ground.refreshOptions?.();
+
+    const materialRef = groundConfig.material;
+    const materialConfig = materialRef?.resource === 'materials'
+      ? configResources.materials?.[materialRef.uuid]
+      : null;
+    if (materialConfig && ground.material?.copyProps) {
+      ground.material.copyProps(materialConfig, true);
+      ground.material.name = materialConfig.name || ground.material.name;
+      ground.material.setDirty?.();
+    }
   }
 
   async _loadConfigTexture(viewer, configResources, ref) {

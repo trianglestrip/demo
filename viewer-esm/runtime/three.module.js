@@ -29722,13 +29722,17 @@ class WebGLRenderer {
 
 			this.info.render.frame ++;
 
-			if ( _clippingEnabled === true ) clipping.beginShadows();
+			if ( this.userData.shadowMapRender !== false ) {
 
-			const shadowsArray = currentRenderState.state.shadowsArray;
+				if ( _clippingEnabled === true ) clipping.beginShadows();
 
-			if ( true ) shadowMap.render( shadowsArray, scene, camera );
+				const shadowsArray = currentRenderState.state.shadowsArray;
 
-			if ( _clippingEnabled === true ) clipping.endShadows();
+				if ( shadowsArray.length > 0 ) shadowMap.render( shadowsArray, scene, camera );
+
+				if ( _clippingEnabled === true ) clipping.endShadows();
+
+			}
 
 			//
 
@@ -29737,31 +29741,31 @@ class WebGLRenderer {
 
 			//
 
-			if ( true ) background.render( currentRenderList, scene );
+			if ( this.userData.backgroundRender !== false ) background.render( currentRenderList, scene );
 
 			// render scene
 
-			currentRenderState.setupLights( _this._useLegacyLights );
+			if ( this.userData.sceneRender !== false ) {
 
-			if ( camera.isArrayCamera ) {
+				currentRenderState.setupLights( _this._useLegacyLights );
 
-				const cameras = camera.cameras;
+				if ( camera.isArrayCamera ) {
 
-				for ( let i = 0, l = cameras.length; i < l; i ++ ) {
+					const cameras = camera.cameras;
 
-					const camera2 = cameras[ i ];
+					for ( let i = 0, l = cameras.length; i < l; i ++ ) {
 
-					renderScene( currentRenderList, scene, camera2, camera2.viewport );
+						const camera2 = cameras[ i ];
+
+						renderScene( currentRenderList, scene, camera2, camera2.viewport );
+
+					}
+
+				} else {
+
+					renderScene( currentRenderList, scene, camera );
 
 				}
-
-			} else {
-
-				if ( true ) {
-
-				renderScene( currentRenderList, scene, camera );
-
-			}
 
 			}
 
@@ -29941,7 +29945,9 @@ class WebGLRenderer {
 
 			if ( _clippingEnabled === true ) clipping.setGlobalState( _this.clippingPlanes, camera );
 
-			if ( transmissiveObjects.length > 0 ) renderTransmissionPass( opaqueObjects, transmissiveObjects, scene, camera );
+			if ( userData.transmissionRender === undefined && userData.renderTransmissionPass !== false && transmissiveObjects.length > 0 ) {
+				renderTransmissionPass( opaqueObjects, transmissiveObjects, scene, camera );
+			}
 
 			if ( viewport ) state.viewport( _currentViewport.copy( viewport ) );
 
