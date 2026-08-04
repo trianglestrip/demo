@@ -113,7 +113,42 @@ export { ClearcoatTintPlugin } from './plugins/clearcoat-tint-plugin.js';
 export { VelocityBufferPlugin } from './plugins/velocity-buffer-plugin.js';
 export { LayeredMaterialPlugin } from './plugins/layered-material-plugin.js';
 export { WatchHandsPlugin } from './plugins/watch-hands-plugin.js';
-export * from './plugins/plugin-stubs.js';
+export {
+  BasicControls,
+  CameraController,
+  CameraView,
+  OrbitControls3,
+  OrbitControls2,
+  DeviceOrientationControls2,
+  FirstPersonControls2,
+  GyroInputDevice,
+  MouseInputDevice,
+  PointerLockControls2,
+  TransformControls,
+  TransformControls2,
+  TransformControlsGizmo,
+  TransformControlsPlane,
+  AAssetManagerProcessStatePlugin,
+  glTFMaterialsThinFilmLayerExtensionExport,
+  glTFMaterialsNoiseBumpMaterialExtensionExport,
+  glTFMaterialsCustomBumpMapExtensionExport,
+  glTFMaterialsClearcoatTintExtensionExport,
+  glTFLayeredMaterialsExtensionExport,
+  glTFMaterialsFragmentClippingExtensionExport,
+  GLTFLayeredMaterialsExtensionImport,
+  GLTFLayeredMaterialsExtensionExport,
+  glTFLayeredMaterialsExtensionExportObj,
+  SSVelocityMaterial,
+} from './plugins/plugin-stubs.js';
+export { BaseGroundPlugin } from './plugins/ground-base-plugin.js';
+export { DebugPlugin } from './plugins/debug-plugin.js';
+export { MaterialConfiguratorBasePlugin, MaterialConfiguratorPlugin } from './plugins/material-configurator-plugin.js';
+export { MaterialLibraryPlugin } from './plugins/material-library-plugin.js';
+export { CSS3DRendererPlugin } from './plugins/css3d-renderer-plugin.js';
+export { ObjectRotationPlugin, rotateDuplicatedMesh } from './plugins/object-rotation-plugin.js';
+export { PMREMGeneratorPlugin } from './plugins/pmrem-generator-plugin.js';
+export { PresetLibraryPlugin } from './plugins/preset-library-plugin.js';
+export { SwitchNodeBasePlugin, SwitchNodePlugin } from './plugins/switch-node-plugin.js';
 export * from './geometry/geometry-tools.js';
 export * from './media/recording.js';
 export * from './ui/presets.js';

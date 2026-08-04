@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-08-04T17:50:50.484Z",
+  "generatedAt": "2026-08-04T17:59:56.792Z",
   "meta": {
     "webgiExportCount": 569,
     "readableCoveredCount": 89,
-    "sourceCoveredCount": 291,
+    "sourceCoveredCount": 238,
     "statusCounts": {
-      "source-ready": 291,
-      "missing": 276,
-      "readable-only": 2
+      "source-ready": 238,
+      "missing": 328,
+      "readable-only": 3
     },
     "kindCounts": {
       "plugin": 120,
@@ -54,13 +54,13 @@
     },
     {
       "name": "ACameraControlsPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "ACanvasRecorder",
@@ -106,13 +106,13 @@
     },
     {
       "name": "ARPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "ARTouchInputHelper",
@@ -150,13 +150,13 @@
     },
     {
       "name": "AWSClientPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "AddBlendPass",
@@ -204,13 +204,13 @@
     },
     {
       "name": "AssetExporterPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "AssetImporter",
@@ -224,23 +224,23 @@
     },
     {
       "name": "AssetManagerBasicPopupPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "AssetManagerLoadingBarPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "AssetManagerPlugin",
@@ -492,13 +492,13 @@
     },
     {
       "name": "CameraUiPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "CameraView",
@@ -512,13 +512,13 @@
     },
     {
       "name": "CameraViewControlPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "CameraViewPlugin",
@@ -534,13 +534,13 @@
     },
     {
       "name": "CannonPhysicsPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "CanvasMediaRecorder",
@@ -564,13 +564,13 @@
     },
     {
       "name": "CanvasRecorderPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "CanvasSnipper",
@@ -584,13 +584,13 @@
     },
     {
       "name": "CanvasSnipperPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "ChromaticAberrationPlugin",
@@ -640,13 +640,13 @@
     },
     {
       "name": "ContactShadowGroundPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "CoreEditorApp",
@@ -694,13 +694,13 @@
     },
     {
       "name": "CustomAnimationHelperPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "CustomBumpMapPlugin",
@@ -822,13 +822,13 @@
     },
     {
       "name": "DeviceOrientationControlsPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "DiamondMaterial",
@@ -974,13 +974,13 @@
     },
     {
       "name": "ExtrasUiPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "FBXLoadPlugin",
@@ -1016,13 +1016,13 @@
     },
     {
       "name": "FileTransferPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "FilmicGrainPlugin",
@@ -1048,13 +1048,13 @@
     },
     {
       "name": "FirstPersonControlsPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "FragmentClippingExtensionPlugin",
@@ -1125,13 +1125,13 @@
     },
     {
       "name": "GLTFDracoExportPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "GLTFDracoExporter",
@@ -1211,13 +1211,13 @@
     },
     {
       "name": "GLTFSpecGlossinessConverterPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "GLTFWriter2",
@@ -1295,13 +1295,13 @@
     },
     {
       "name": "GeometryGeneratorPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "GroundPlugin",
@@ -1359,13 +1359,13 @@
     },
     {
       "name": "HierarchyUiPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "ImageSequenceRecorder",
@@ -1431,13 +1431,13 @@
     },
     {
       "name": "KTXLoadPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "LUTPlugin",
@@ -1465,13 +1465,13 @@
     },
     {
       "name": "LightsUiPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "Line2",
@@ -1625,13 +1625,13 @@
     },
     {
       "name": "MaterialPresetPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "MaterialPreviewGenerator",
@@ -1657,13 +1657,13 @@
     },
     {
       "name": "MeshOptSimplifyModifierPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "MeshStandardMaterial2",
@@ -1789,13 +1789,13 @@
     },
     {
       "name": "Object3DWidgetsPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "ObjectLoader2",
@@ -1861,13 +1861,13 @@
     },
     {
       "name": "OutlinePlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "PMREMGeneratorPlugin",
@@ -1893,13 +1893,13 @@
     },
     {
       "name": "ParallaxMappingPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "PickingPlugin",
@@ -1945,33 +1945,33 @@
     },
     {
       "name": "PointerLockControlsPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "PopmotionPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "PosePlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "PresetGroup",
@@ -2050,23 +2050,23 @@
     },
     {
       "name": "Reflector2",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "utility",
-      "priority": 0,
+      "priority": 5,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "RendererUiPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "Rhino3dmLoadPlugin",
@@ -2182,43 +2182,43 @@
     },
     {
       "name": "SceneCamerasUiPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "SceneLoopPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "ScrollableCameraViewPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "ScrollableCameraViewPreviewPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "SelectionWidget",
@@ -2268,23 +2268,23 @@
     },
     {
       "name": "ShadowMapBaker",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "utility",
-      "priority": 0,
+      "priority": 5,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "ShapeTubeExtrudePlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "SimpleAssetList",
@@ -2298,13 +2298,13 @@
     },
     {
       "name": "SimpleBackgroundEnvUiPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "SimpleDataSource",
@@ -2358,13 +2358,13 @@
     },
     {
       "name": "SimpleTextPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "SimpleViewerUi",
@@ -2378,23 +2378,23 @@
     },
     {
       "name": "SimplifyModifierPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "SnowFallPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "SphereSelectionWidget",
@@ -2496,25 +2496,25 @@
     },
     {
       "name": "TrackballControlsPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "TransformAnimationPlugin",
-      "status": "source-ready",
+      "status": "readable-only",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [
         "animation-camera-utility-plugins.js"
       ],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
     },
     {
       "name": "TransformControls",
@@ -2558,13 +2558,13 @@
     },
     {
       "name": "TransfrSharePlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "TriplanarUVMappingPlugin",
@@ -2590,13 +2590,13 @@
     },
     {
       "name": "TweakpaneUiPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "TweakpaneWrapper",
@@ -2700,33 +2700,33 @@
     },
     {
       "name": "VariationConfiguratorEditorUiPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "VariationConfiguratorGridUiPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "VariationConfiguratorPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "VelocityBufferPlugin",
@@ -2786,15 +2786,15 @@
     },
     {
       "name": "VirtualCamerasPlugin",
-      "status": "source-ready",
+      "status": "readable-only",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [
         "animation-camera-utility-plugins.js"
       ],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "promote-readable-to-source"
     },
     {
       "name": "WatchHandsPlugin",
@@ -2808,13 +2808,13 @@
     },
     {
       "name": "WaveGroundPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "WebGiViewerElement",
@@ -2830,13 +2830,13 @@
     },
     {
       "name": "WindowiseDialogPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "Wireframe",
@@ -2860,13 +2860,13 @@
     },
     {
       "name": "XAtlasPlugin",
-      "status": "source-ready",
+      "status": "missing",
       "kind": "plugin",
-      "priority": 0,
+      "priority": 3,
       "readableFiles": [],
-      "sourceExported": true,
-      "sourceEntry": "src/webgi/decompiled/index.js",
-      "action": "verify-and-expand"
+      "sourceExported": false,
+      "sourceEntry": null,
+      "action": "locate-anchor-or-implement"
     },
     {
       "name": "Zip",
@@ -5136,15 +5136,15 @@
     },
     {
       "name": "rotateDuplicatedMesh",
-      "status": "readable-only",
+      "status": "source-ready",
       "kind": "utility",
-      "priority": 5,
+      "priority": 0,
       "readableFiles": [
         "object-rotation-plugin.js"
       ],
-      "sourceExported": false,
-      "sourceEntry": null,
-      "action": "promote-readable-to-source"
+      "sourceExported": true,
+      "sourceEntry": "src/webgi/decompiled/index.js",
+      "action": "verify-and-expand"
     },
     {
       "name": "safeSetProperty",

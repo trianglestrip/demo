@@ -1,17 +1,69 @@
 # 反编译缺口清单
 
-生成时间：2026-08-04T17:50:50.484Z
+生成时间：2026-08-04T17:59:56.792Z
 
 ## 统计
 
-- source-ready: 291
-- readable-only: 2
-- missing: 276
+- source-ready: 238
+- readable-only: 3
+- missing: 328
 
 ## 按优先级排序
 
 | Priority | Kind | Status | Export | Action | Readable |
 |---:|---|---|---|---|---|
+| 3 | plugin | missing | `ACameraControlsPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `ARPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `AssetExporterPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `AssetManagerBasicPopupPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `AssetManagerLoadingBarPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `AWSClientPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `CameraUiPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `CameraViewControlPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `CannonPhysicsPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `CanvasRecorderPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `CanvasSnipperPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `ContactShadowGroundPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `CustomAnimationHelperPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `DeviceOrientationControlsPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `ExtrasUiPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `FileTransferPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `FirstPersonControlsPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `GeometryGeneratorPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `GLTFDracoExportPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `GLTFSpecGlossinessConverterPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `HierarchyUiPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `KTXLoadPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `LightsUiPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `MaterialPresetPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `MeshOptSimplifyModifierPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `Object3DWidgetsPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `OutlinePlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `ParallaxMappingPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `PointerLockControlsPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `PopmotionPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `PosePlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `RendererUiPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `SceneCamerasUiPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `SceneLoopPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `ScrollableCameraViewPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `ScrollableCameraViewPreviewPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `ShapeTubeExtrudePlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `SimpleBackgroundEnvUiPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `SimpleTextPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `SimplifyModifierPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `SnowFallPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `TrackballControlsPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | readable-only | `TransformAnimationPlugin` | promote-readable-to-source | `animation-camera-utility-plugins.js` |
+| 3 | plugin | missing | `TransfrSharePlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `TweakpaneUiPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `VariationConfiguratorEditorUiPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `VariationConfiguratorGridUiPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `VariationConfiguratorPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | readable-only | `VirtualCamerasPlugin` | promote-readable-to-source | `animation-camera-utility-plugins.js` |
+| 3 | plugin | missing | `WaveGroundPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `WindowiseDialogPlugin` | locate-anchor-or-implement |  |
+| 3 | plugin | missing | `XAtlasPlugin` | locate-anchor-or-implement |  |
 | 5 | compression | missing | `AsyncCompress` | locate-anchor-or-implement |  |
 | 5 | compression | missing | `AsyncDecompress` | locate-anchor-or-implement |  |
 | 5 | compression | missing | `AsyncDeflate` | locate-anchor-or-implement |  |
@@ -218,13 +270,13 @@
 | 5 | utility | missing | `read` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `readFile` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `reference` | locate-anchor-or-implement |  |
+| 5 | utility | missing | `Reflector2` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `remoteWorkerURL` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `removeDuplicateGeometries` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `replaceAll` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `reverseEasing` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `right` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `RootScene` | locate-anchor-or-implement |  |
-| 5 | utility | readable-only | `rotateDuplicatedMesh` | promote-readable-to-source | `object-rotation-plugin.js` |
 | 5 | utility | missing | `safeSetProperty` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `serializable` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `serializers` | locate-anchor-or-implement |  |
@@ -234,6 +286,7 @@
 | 5 | utility | missing | `setupObject3dModel` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `setupSandboxWebGiEditor` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `setUrlQueryParam` | locate-anchor-or-implement |  |
+| 5 | utility | missing | `ShadowMapBaker` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `sign2` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `SimpleAssetList` | locate-anchor-or-implement |  |
 | 5 | utility | missing | `SimpleDataSource` | locate-anchor-or-implement |  |
