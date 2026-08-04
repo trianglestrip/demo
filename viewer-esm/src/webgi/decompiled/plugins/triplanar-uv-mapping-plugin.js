@@ -1,7 +1,8 @@
 ﻿import { ShaderChunk } from '../three.js';
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
-import { shaderReplaceString, glsl as ze } from '../core/remaining-stubs.js';
+import { shaderReplaceString } from '../materials/shader-utils.js';
+import { glsl as ze } from '../core/remaining-stubs.js';
 
 const triplanarmapping = `
 uniform float triplanarScale;

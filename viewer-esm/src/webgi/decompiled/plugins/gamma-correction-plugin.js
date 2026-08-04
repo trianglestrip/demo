@@ -1,5 +1,5 @@
 ﻿import { GenericExtensionPlugin } from './pp-plugins.js';
-import { shaderReplaceString } from '../core/remaining-stubs.js';
+import { shaderReplaceString } from '../materials/shader-utils.js';
 
 export class GammaCorrectionExtension {
   constructor() {

@@ -2,7 +2,7 @@
 import { AViewerPlugin } from '../core/plugin-base.js';
 import { AssetManagerPlugin } from '../assets/asset-manager-plugin.js';
 import { GLTFLayeredMaterialsExtensionImport, glTFLayeredMaterialsExtensionExport } from './plugin-stubs.js';
-import { shaderReplaceString } from '../core/remaining-stubs.js';
+import { shaderReplaceString } from '../materials/shader-utils.js';
 import { serialize, uiToggle, uiFolder } from '../core/remaining-stubs.js';
 
 let LayeredMaterialPlugin = class extends AViewerPlugin {

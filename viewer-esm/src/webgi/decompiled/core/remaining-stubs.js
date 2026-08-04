@@ -284,12 +284,7 @@ export { downloadBlob } from './download.js';
 
 
 
-export function getTexelDecoding(name, colorSpace) {
-  if (!colorSpace || colorSpace === 'srgb-linear' || colorSpace === '') return '';
-  if (colorSpace === 'srgb') return `#define ${name}TexelToLinear(value)  vec4( mix( (value).rgb / 12.92, pow( (value).rgb + vec3(0.055) ) / vec3(1.055), vec3(2.4) ), (value).a )\n`;
-  if (colorSpace === 'rgbm-16') return `#define ${name}TexelToLinear(value)  vec4( (value).rgb * (value).a * 16.0, 1.0 )\n`;
-  return `#define ${name}TexelToLinear(value)  (value)\n`;
-}
+
 
 
 
@@ -521,19 +516,7 @@ export function serialize(...args) { return noopDec(); }
 
 
 
-export function shaderReplaceString(source, search, replace, options = {}) {
-  if (!source || typeof source !== 'string') return source;
-  if (options.prepend) {
-    return search + '\n' + source;
-  }
-  if (options.append) {
-    return source + '\n' + search;
-  }
-  if (options.replaceAll) {
-    return source.split(search).join(replace);
-  }
-  return source.replace(search, replace);
-}
+export { shaderReplaceString, getTexelDecoding } from '../materials/shader-utils.js';
 
 
 
