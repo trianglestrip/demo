@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>reverse-viewer · viewer-readable</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <script type="module">
+    // 用 reverse-viewer 重建的可读 bundle 启动（等价原始 webgi-bundle）
+    import { ViewerApp, addBasePlugins } from './viewer-readable.mjs';
+
+    const canvas = document.createElement('canvas');
+    document.body.appendChild(canvas);
+
+    const viewer = new ViewerApp({
+      canvas,
+      renderer: { preserveDrawingBuffer: false, antialias: false },
+      useRgbm: true,
+      backgroundColor: '#111111',
+    });
+    await addBasePlugins(viewer);
+    await viewer.load('/viewer-esm/assets/collibriring.glb');
+
+    window.viewer = viewer;
+    window.webGiViewers = [viewer];
+    document.title = 'reverse-viewer · WebGI';
+  </script>
+</body>
+</html>

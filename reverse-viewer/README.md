@@ -18,13 +18,19 @@
 
 ```
 reverse-viewer/
-├── scripts/decompile.mjs      # 五阶段反编译脚本（复用 extract-bundle-core）
+├── scripts/
+│   ├── decompile.mjs      # 五阶段反编译脚本（复用 extract-bundle-core）
+│   ├── reassemble.mjs     # 重建可运行 bundle（模块 beautify）
+│   └── serve.mjs          # 静态服务（端口 5590，服务项目根）
 ├── modules/
-│   ├── generic/               # webpack loader 模块（29 个）
-│   ├── three/                 # Three.js fork 模块 848
-│   ├── unique/                # webgi 独有插件锚点切片（74 个）
-│   ├── runtime/               # webpack 引导
+│   ├── generic/           # webpack loader 模块（29 个）
+│   ├── three/             # Three.js fork 模块 848
+│   ├── unique/            # webgi 独有插件锚点切片（74 个，不连续参考）
+│   ├── runtime/           # webpack 引导
 │   └── module-index.json
+├── rebuilt/
+│   ├── viewer-readable.mjs  # 重建的可读可运行 bundle（3.6MB，994 导出）
+│   └── index.html           # 浏览器入口（已实测可启动 ViewerApp）
 └── report/
     ├── 01-OBSERVE.md
     ├── 02-CAPTURE.md
@@ -32,11 +38,18 @@ reverse-viewer/
     └── 04-SYMBOLS.md
 ```
 
-## 执行
+## 可运行产物（rebuilt/）
+
+`modules/` 的切片是不连续的（锚点切出、无 import），**不能直接运行**。
+`rebuilt/viewer-readable.mjs` 从原始 bundle 重建：保留 webpack 结构 + 对 29 个 loader 模块 beautify，语法完整、994 导出可 import。
+
+启动：
 
 ```powershell
-node scripts/decompile.mjs
+node scripts/serve.mjs        # http://localhost:5590/reverse-viewer/rebuilt/
 ```
+
+已实测：ViewerApp 启动、addBasePlugins 注册 47 插件、collibriring.glb 加载、Ground 生效（外部 HDR/解码器需网络或本地映射）。
 
 ## 与 viewer-esm 的关系
 
