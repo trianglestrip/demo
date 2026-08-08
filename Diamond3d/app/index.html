@@ -96,6 +96,15 @@
     viewer.scene.backgroundColor = null;
     await viewer.load('../assets/collibriring.glb');
 
+    // 默认展开 Configuration 根面板（让各插件面板与材质参数可见），
+    // 之后各 folder 折叠状态由用户控制，选中 mesh 只展开材质参数
+    requestAnimationFrame(() => {
+      const cfgTitle = document.querySelector('.tp-rotv_b');
+      if (cfgTitle && cfgTitle.textContent.trim() === 'Configuration' && cfgTitle.closest('.tp-rotv-cpl')) {
+        cfgTitle.click();
+      }
+    });
+
     // Tweakpane 容器：宽度随面板、高度自适应内容、去掉滚动条
     const tpContainer = document.querySelector('.tp-rotv')?.parentElement;
     if (tpContainer) {
