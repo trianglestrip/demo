@@ -4,9 +4,9 @@
 
 ## 在线演示
 
-<https://trianglestrip.github.io/>
+<https://trianglestrip.github.io/demo/Diamond3d/rebuilt/>
 
-![Diamond3D Demo](../demo-screenshot.png)
+![Diamond3D Demo](demo-screenshot.png)
 
 ## 运行
 

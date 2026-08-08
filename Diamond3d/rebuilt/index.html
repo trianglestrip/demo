@@ -22,9 +22,9 @@
   <script type="importmap">
     {
       "imports": {
-        "https://unpkg.com/meshoptimizer@0.20.0/meshopt_decoder.module.js": "/Diamond3d/runtime/meshopt_decoder.module.js",
-        "https://cdn.jsdelivr.net/gh/zeux/meshoptimizer@master/js/meshopt_decoder.module.js": "/Diamond3d/runtime/meshopt_decoder.module.js",
-        "https://cdn.jsdelivr.net/gh/google/draco@1.4.1/javascript/draco_decoder.js": "/Diamond3d/runtime/draco_decoder.js"
+        "https://unpkg.com/meshoptimizer@0.20.0/meshopt_decoder.module.js": "../runtime/meshopt_decoder.module.js",
+        "https://cdn.jsdelivr.net/gh/zeux/meshoptimizer@master/js/meshopt_decoder.module.js": "../runtime/meshopt_decoder.module.js",
+        "https://cdn.jsdelivr.net/gh/google/draco@1.4.1/javascript/draco_decoder.js": "../runtime/draco_decoder.js"
       }
     }
   </script>
@@ -37,10 +37,10 @@
     window.fetch = function (url, opts) {
       if (typeof url === 'string') {
         if (url.includes('demo-assets.pixotronics.com/pixo/presets/environment/')) {
-          return __origFetch('/Diamond3d/assets/gem_2.hdr', opts);
+          return __origFetch('../assets/gem_2.hdr', opts);
         }
         if (url.includes('/draco_decoder.js')) {
-          return __origFetch('/Diamond3d/runtime/draco_decoder.js', opts);
+          return __origFetch('../runtime/draco_decoder.js', opts);
         }
       }
       return __origFetch(url, opts);
@@ -49,7 +49,7 @@
     const __origOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function (method, url, ...rest) {
       if (typeof url === 'string' && url.includes('demo-assets.pixotronics.com/pixo/presets/environment/')) {
-        url = '/Diamond3d/assets/gem_2.hdr';
+        url = '../assets/gem_2.hdr';
       }
       return __origOpen.call(this, method, url, ...rest);
     };
@@ -85,7 +85,7 @@
       );
     }
     viewer.scene.backgroundColor = null;
-    await viewer.load('/Diamond3d/assets/collibriring.glb');
+    await viewer.load('../assets/collibriring.glb');
 
     // 显示/隐藏 UI 开关
     const uiPlugins = ['RendererParamsUiPlugin', 'HierarchyUiPlugin', 'MaterialConfiguratorPlugin']
