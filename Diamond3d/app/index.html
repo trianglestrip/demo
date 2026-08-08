@@ -136,17 +136,25 @@
     document.title = 'Diamond3d · WebGI';
 
     // 选中 mesh 后：挂载该材质参数面板（Physical Material 等），保持其他面板折叠状态
-    let lastSelected = null;
     let mountedMatUi = null;
-    setInterval(() => {
-      const sel = viewer.getPluginByType?.('Picking')?.getSelectedObject?.();
-      if (sel === lastSelected) return;
-      lastSelected = sel;
-      if (!sel) return;
+    const pick = viewer.getPluginByType?.('Picking');
+    const moveMatToTop = () => {
+      const cfgContent = document.querySelector('.tp-rotv_c');
+      const pmLeaf = [...document.querySelectorAll('div')]
+        .find((d) => d.children.length === 0 && d.textContent.trim() === 'Physical Material');
+      const pmFldv = pmLeaf?.closest('.tp-fldv');
+      if (pmFldv && cfgContent && cfgContent !== pmFldv.parentElement) {
+        cfgContent.prepend(pmFldv);
+      }
+      const pmTitle = pmFldv?.querySelector(':scope > .tp-fldv_b');
+      if (pmTitle && pmFldv.classList.contains('tp-fldv-cpl')) pmTitle.click();
+    };
+    const mountMaterial = () => {
+      const sel = pick?.getSelectedObject?.();
       const tp2 = viewer.getPluginByType?.('TweakpaneUi');
-      if (!tp2) return;
-      const matUi = sel.material?._uiConfig;
-      if (!matUi) return;
+      const mat = sel?.material;
+      const matUi = mat?.uiConfig; // getter：生成材质参数面板（Physical Material）
+      if (!sel || !tp2 || !matUi) return;
       if (mountedMatUi && mountedMatUi !== matUi) {
         tp2.removeUiConfig?.(mountedMatUi);
         mountedMatUi = null;
@@ -154,14 +162,26 @@
       if (!mountedMatUi) {
         tp2.appendUiObject?.({ uiConfig: matUi });
         mountedMatUi = matUi;
-        // 仅展开该材质参数 folder（Physical Material 等），保持其他面板折叠状态
-        requestAnimationFrame(() => {
-          const pmTitle = [...document.querySelectorAll('.tp-fldv_b')]
-            .find((e) => /Physical Material|MeshStandard|MeshBasic|Diamond/i.test(e.textContent?.trim() || ''));
-          if (pmTitle && pmTitle.closest('.tp-fldv-cpl')) pmTitle.click();
-        });
+        // 持续把材质面板移到 Configuration 顶部（Tweakpane uiRefresh 会短暂移回）
+        let tries = 0;
+        const fix = setInterval(() => {
+          const cfgContent = document.querySelector('.tp-rotv_c');
+          const pmLeaf = [...document.querySelectorAll('div')]
+            .find((d) => d.children.length === 0 && d.textContent.trim() === 'Physical Material');
+          const pmFldv = pmLeaf?.closest('.tp-fldv');
+          if (!pmFldv || !cfgContent) { if (++tries > 20) clearInterval(fix); return; }
+          if (cfgContent.firstElementChild === pmFldv) {
+            const pmTitle = pmFldv.querySelector(':scope > .tp-fldv_b');
+            if (pmTitle && pmFldv.classList.contains('tp-fldv-cpl')) pmTitle.click();
+            clearInterval(fix);
+          } else {
+            cfgContent.prepend(pmFldv);
+            if (++tries > 20) clearInterval(fix);
+          }
+        }, 800);
       }
-    }, 400);
+    };
+    pick?.addEventListener?.('selectedObjectChanged', mountMaterial);
   </script>
 </body>
 </html>
