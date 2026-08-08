@@ -15,7 +15,7 @@ import { createRequire } from 'module';
 import {
   extractAllModules,
   findModulesObjectEnd,
-} from '../../viewer-esm/scripts/extract-bundle-core.mjs';
+} from './vendor/extract-bundle-core.mjs';
 
 const require = createRequire(import.meta.url);
 const beautify = require('../../viewer/node_modules/js-beautify/js/index.js').js;
