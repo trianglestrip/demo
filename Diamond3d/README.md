@@ -4,7 +4,7 @@
 
 ## 在线演示
 
-<https://trianglestrip.github.io/demo/Diamond3d/rebuilt/>
+<https://trianglestrip.github.io/demo/Diamond3d/app/>
 
 ![Diamond3D Demo](demo-screenshot.png)
 
@@ -12,7 +12,7 @@
 
 ```powershell
 node scripts/serve.mjs
-# 打开 http://localhost:5590/Diamond3d/rebuilt/
+# 打开 http://localhost:5590/Diamond3d/app/
 ```
 
 ## 功能
@@ -32,7 +32,7 @@ node scripts/serve.mjs
 | **1. Observe** | 观察 bundle 结构 | `report/01-OBSERVE.md` |
 | **2. Capture** | 提取模块源码 | `modules/` + `report/02-CAPTURE.md` |
 | **3. Rebuild** | 可读化重建 | `modules/**` + `report/03-REBUILD.md` |
-| **4. Patch** | 本地化/短路（网络、许可证） | `rebuilt/viewer-readable.mjs` |
+| **4. Patch** | 本地化/短路（网络、许可证） | `app/viewer-readable.mjs` |
 | **5. DeepDive** | 符号/类提取 | `report/04-SYMBOLS.md` |
 
 ## 目录
@@ -48,15 +48,15 @@ Diamond3d/
 ├── assets/                # 运行资产：collibriring.glb + gem_2.hdr
 ├── runtime/               # draco / meshoptimizer 解码器（本地）
 ├── modules/               # 反编译切片（generic/three/unique/runtime）
-├── rebuilt/               # ★ 可运行产物
+├── app/               # ★ 可运行产物
 │   ├── viewer-readable.mjs  # 重建 bundle（3.6MB，994 导出）
 │   └── index.html           # 浏览器入口（已实测可运行）
 └── report/               # 四阶段报告
 ```
 
-## 可运行产物（rebuilt/）
+## 可运行产物（app/）
 
-`modules/` 切片是不连续的（锚点切出、无 import），**不能直接运行**。`rebuilt/viewer-readable.mjs` 从原始 bundle 重建：保留 webpack 结构 + 29 个 loader 模块 beautify，语法完整、994 导出。再经 `patch-license.mjs` 短路许可证校验、本地化解码器路径。
+`modules/` 切片是不连续的（锚点切出、无 import），**不能直接运行**。`app/viewer-readable.mjs` 从原始 bundle 重建：保留 webpack 结构 + 29 个 loader 模块 beautify，语法完整、994 导出。再经 `patch-license.mjs` 短路许可证校验、本地化解码器路径。
 
 > 重新反编译需要原始 bundle（`webgi-bundle.mjs`，已随旧 viewer-esm 目录归档，可从 git 历史恢复）。
 

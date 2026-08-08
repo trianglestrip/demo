@@ -6,7 +6,7 @@
  *   - 保留原始 webpack 结构（模块表 + bootstrap + 应用运行时 + export 表）
  *   - 对 29 个 loader 模块做 js-beautify 可读化
  *   - 848(Three) 与应用运行时保持原文（避免破坏）
- * 输出：Diamond3d/rebuilt/viewer-readable.mjs（浏览器可加载）
+ * 输出：Diamond3d/app/viewer-readable.mjs（浏览器可加载）
  */
 import fs from 'fs';
 import path from 'path';
@@ -22,7 +22,7 @@ const beautify = require('../../viewer/node_modules/js-beautify/js/index.js').js
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BUNDLE = path.join(ROOT, '..', 'viewer-esm', 'vendor', 'webgi-bundle.mjs');
-const OUT_DIR = path.join(ROOT, 'rebuilt');
+const OUT_DIR = path.join(ROOT, 'app');
 const OUT_BUNDLE = path.join(OUT_DIR, 'viewer-readable.mjs');
 
 const BEAUTIFY = { indent_size: 2, wrap_line_length: 100, max_preserve_newlines: 2, end_with_newline: true };
@@ -52,13 +52,13 @@ for (const mod of loaderModules) {
   }
 }
 
-const rebuilt = `${header}${table}${middle}${exportBlock}`;
-fs.writeFileSync(OUT_BUNDLE, rebuilt, 'utf8');
+const app = `${header}${table}${middle}${exportBlock}`;
+fs.writeFileSync(OUT_BUNDLE, app, 'utf8');
 
 console.log('=== reassemble 完成 ===');
 console.log('  header:', header.length, 'bytes');
 console.log('  module table:', table.length, 'bytes (', loaderModules.length, 'loader 模块 beautify )');
 console.log('  middle (bootstrap+runtime):', middle.length, 'bytes');
 console.log('  export block:', exportBlock.length, 'bytes (', (exportBlock.match(/as \w+/g) || []).length, 'exports )');
-console.log('  total:', rebuilt.length, 'bytes');
+console.log('  total:', app.length, 'bytes');
 console.log('  out:', OUT_BUNDLE);

@@ -8,10 +8,19 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: #111; }
     canvas { width: 100%; height: 100%; display: block; touch-action: none; }
-    /* 加宽 WebGI Tweakpane 面板 */
-    body div.tp-rotv { width: 380px !important; }
-    body div.tp-dfwv { width: 380px !important; }
-    .tp-rotv_c { width: auto !important; }
+    /* 加宽 WebGI Tweakpane 面板 + 高度自适应内容 */
+    body div.tp-rotv { width: 380px !important; height: auto !important; }
+    body div.tp-dfwv { width: 380px !important; height: auto !important; }
+    .tp-rotv_c { width: auto !important; height: auto !important; overflow: visible !important; }
+    .tp-fldv_c { overflow: visible !important; }
+    /* Tweakpane 挂载容器：宽度随面板、高度自适应内容、去掉滚动条 */
+    body > div:not([class]):not([id]) {
+      width: 380px !important;
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    body { overflow: auto; }
     #uiToggle {
       position: fixed; left: 12px; top: 12px; z-index: 2000;
       background: #2a2f3a; color: #8cf; border: 1px solid #444; border-radius: 6px;
@@ -86,6 +95,14 @@
     }
     viewer.scene.backgroundColor = null;
     await viewer.load('../assets/collibriring.glb');
+
+    // Tweakpane 容器：宽度随面板、高度自适应内容、去掉滚动条
+    const tpContainer = document.querySelector('.tp-rotv')?.parentElement;
+    if (tpContainer) {
+      Object.assign(tpContainer.style, {
+        width: '380px', maxHeight: 'none', height: 'auto', overflow: 'visible',
+      });
+    }
 
     // 显示/隐藏 UI 开关
     const uiPlugins = ['RendererParamsUiPlugin', 'HierarchyUiPlugin', 'MaterialConfiguratorPlugin']

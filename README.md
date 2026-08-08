@@ -8,6 +8,6 @@
 
 ![Diamond3D](Diamond3d/demo-screenshot.png)
 
-[在线演示](https://trianglestrip.github.io/demo/Diamond3d/rebuilt/)
+[在线演示](https://trianglestrip.github.io/demo/Diamond3d/app/)
 
 更多 Demo 敬请期待…

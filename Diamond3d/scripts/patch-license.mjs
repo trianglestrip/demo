@@ -10,7 +10,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BUNDLE = path.join(ROOT, 'rebuilt', 'viewer-readable.mjs');
+const BUNDLE = path.join(ROOT, 'app', 'viewer-readable.mjs');
 
 const source = fs.readFileSync(BUNDLE, 'utf8');
 

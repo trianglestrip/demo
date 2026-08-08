@@ -26,8 +26,8 @@ function pathDir() {
 
 createServer((req, res) => {
   let url = (req.url || '/').split('?')[0];
-  if (url === '/' || url.endsWith('/Diamond3d/rebuilt/')) {
-    url = '/Diamond3d/rebuilt/index.html';
+  if (url === '/' || url.endsWith('/Diamond3d/app/')) {
+    url = '/Diamond3d/app/index.html';
   }
   if (url.endsWith('/')) url += 'index.html';
   const rel = decodeURIComponent(url.replace(/^\//, ''));
@@ -40,5 +40,5 @@ createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': MIME[extname(file).toLowerCase()] || 'application/octet-stream' });
   res.end(readFileSync(file));
 }).listen(PORT, '127.0.0.1', () => {
-  console.log(`Diamond3d: http://localhost:${PORT}/Diamond3d/rebuilt/`);
+  console.log(`Diamond3d: http://localhost:${PORT}/Diamond3d/app/`);
 });
