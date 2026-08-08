@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+  <title>Diamond3d · viewer-readable</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #111; }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+    /* 加宽 WebGI Tweakpane 面板 */
+    body div.tp-rotv { width: 380px !important; }
+    body div.tp-dfwv { width: 380px !important; }
+    .tp-rotv_c { width: auto !important; }
+    #uiToggle {
+      position: fixed; left: 12px; top: 12px; z-index: 2000;
+      background: #2a2f3a; color: #8cf; border: 1px solid #444; border-radius: 6px;
+      padding: 6px 12px; font: 12px system-ui; cursor: pointer;
+    }
+    #uiToggle:hover { background: #38414f; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "https://unpkg.com/meshoptimizer@0.20.0/meshopt_decoder.module.js": "/Diamond3d/runtime/meshopt_decoder.module.js",
+        "https://cdn.jsdelivr.net/gh/zeux/meshoptimizer@master/js/meshopt_decoder.module.js": "/Diamond3d/runtime/meshopt_decoder.module.js",
+        "https://cdn.jsdelivr.net/gh/google/draco@1.4.1/javascript/draco_decoder.js": "/Diamond3d/runtime/draco_decoder.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <button id="uiToggle">UI 开关</button>
+  <script>
+    // 把外部资源请求重定向到本地（无网络）
+    const __origFetch = window.fetch;
+    window.fetch = function (url, opts) {
+      if (typeof url === 'string') {
+        if (url.includes('demo-assets.pixotronics.com/pixo/presets/environment/')) {
+          return __origFetch('/Diamond3d/assets/gem_2.hdr', opts);
+        }
+        if (url.includes('/draco_decoder.js')) {
+          return __origFetch('/Diamond3d/runtime/draco_decoder.js', opts);
+        }
+      }
+      return __origFetch(url, opts);
+    };
+    // HDR 可能走 XHR（three FileLoader）——同样重定向
+    const __origOpen = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+      if (typeof url === 'string' && url.includes('demo-assets.pixotronics.com/pixo/presets/environment/')) {
+        url = '/Diamond3d/assets/gem_2.hdr';
+      }
+      return __origOpen.call(this, method, url, ...rest);
+    };
+  </script>
+  <script type="module">
+    // Diamond3d 重建的可读 bundle 启动（等价原始 webgi-bundle）
+    import { ViewerApp, addBasePlugins, DiamondPlugin,
+      TweakpaneUiPlugin, RendererUiPlugin, PickingPlugin,
+      HierarchyUiPlugin, MaterialConfiguratorPlugin } from './viewer-readable.mjs';
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'canvas';
+    document.body.appendChild(canvas);
+
+    const viewer = new ViewerApp({
+      canvas,
+      useRgbm: true,
+    });
+    await addBasePlugins(viewer);
+    await viewer.addPlugin(DiamondPlugin);
+    // 内置 WebGI UI 插件：后处理参数 + 点击拾取 + 材质配置
+    await viewer.addPlugin(TweakpaneUiPlugin);
+    await viewer.addPlugin(RendererUiPlugin);
+    await viewer.addPlugin(PickingPlugin);
+    await viewer.addPlugin(HierarchyUiPlugin);
+    await viewer.addPlugin(MaterialConfiguratorPlugin);
+    // 用 webgi 原生 setupPlugins 把各插件 uiConfig 挂载到 Tweakpane
+    const tp = viewer.getPluginByType?.('TweakpaneUi');
+    if (tp?.setupPlugins) {
+      await tp.setupPlugins(
+        'RendererParamsUiPlugin', 'HierarchyUiPlugin', 'MaterialConfiguratorPlugin',
+        'CameraViews', 'Ground'
+      );
+    }
+    viewer.scene.backgroundColor = null;
+    await viewer.load('/Diamond3d/assets/collibriring.glb');
+
+    // 显示/隐藏 UI 开关
+    const uiPlugins = ['RendererParamsUiPlugin', 'HierarchyUiPlugin', 'MaterialConfiguratorPlugin']
+      .map((n) => viewer.getPluginByType?.(n))
+      .filter(Boolean);
+    const btn = document.getElementById('uiToggle');
+    let uiVisible = true;
+    function setUiVisible(v) {
+      uiVisible = v;
+      for (const p of uiPlugins) { if (p) p.enabled = v; }
+      const tpContainer = document.querySelector('.tp-dfwv, .tp-dfwv_c') ||
+        [...document.querySelectorAll('div')].find((d) => /tp-dfwv/.test(d.className || ''));
+      if (tpContainer) tpContainer.style.display = v ? '' : 'none';
+      viewer.setDirty?.();
+      btn.textContent = v ? 'UI 开关（开）' : 'UI 开关（关）';
+    }
+    btn.addEventListener('click', () => setUiVisible(!uiVisible));
+    setUiVisible(true);
+
+    window.viewer = viewer;
+    window.webGiViewers = [viewer];
+    document.title = 'Diamond3d · WebGI';
+
+    // 点击 mesh 选中后，自动展开 Tweakpane 各折叠层直至材质参数可见
+    let lastSelected = null;
+    setInterval(() => {
+      const sel = viewer.getPluginByType?.('Picking')?.getSelectedObject?.();
+      if (sel === lastSelected) return;
+      lastSelected = sel;
+      if (!sel) return;
+      requestAnimationFrame(() => {
+        for (let i = 0; i < 12; i++) {
+          let expanded = false;
+          for (const f of document.querySelectorAll('.tp-fldv-cpl, .tp-rotv-cpl')) {
+            if (getComputedStyle(f).display === 'none') continue;
+            const t = f.querySelector(':scope > .tp-fldv_b, :scope > .tp-rotv_b');
+            if (t) { t.click(); expanded = true; }
+          }
+          if (!expanded) break;
+        }
+      });
+    }, 400);
+  </script>
+</body>
+</html>
