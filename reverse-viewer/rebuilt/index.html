@@ -19,13 +19,37 @@
     {
       "imports": {
         "https://unpkg.com/meshoptimizer@0.20.0/meshopt_decoder.module.js": "/viewer-esm/runtime/meshopt_decoder.module.js",
-        "https://cdn.jsdelivr.net/gh/zeux/meshoptimizer@master/js/meshopt_decoder.module.js": "/viewer-esm/runtime/meshopt_decoder.module.js"
+        "https://cdn.jsdelivr.net/gh/zeux/meshoptimizer@master/js/meshopt_decoder.module.js": "/viewer-esm/runtime/meshopt_decoder.module.js",
+        "https://cdn.jsdelivr.net/gh/google/draco@1.4.1/javascript/draco_decoder.js": "/viewer-esm/runtime/draco_decoder.js"
       }
     }
   </script>
 </head>
 <body>
   <button id="uiToggle">UI 开关</button>
+  <script>
+    // 把外部资源请求重定向到本地（无网络）
+    const __origFetch = window.fetch;
+    window.fetch = function (url, opts) {
+      if (typeof url === 'string') {
+        if (url.includes('demo-assets.pixotronics.com/pixo/presets/environment/')) {
+          return __origFetch('/viewer-esm/assets/gem_2.hdr', opts);
+        }
+        if (url.includes('/draco_decoder.js')) {
+          return __origFetch('/viewer-esm/runtime/draco_decoder.js', opts);
+        }
+      }
+      return __origFetch(url, opts);
+    };
+    // HDR 可能走 XHR（three FileLoader）——同样重定向
+    const __origOpen = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (method, url, ...rest) {
+      if (typeof url === 'string' && url.includes('demo-assets.pixotronics.com/pixo/presets/environment/')) {
+        url = '/viewer-esm/assets/gem_2.hdr';
+      }
+      return __origOpen.call(this, method, url, ...rest);
+    };
+  </script>
   <script type="module">
     // reverse-viewer 重建的可读 bundle 启动（等价原始 webgi-bundle）
     import { ViewerApp, addBasePlugins, DiamondPlugin,
@@ -42,13 +66,13 @@
     });
     await addBasePlugins(viewer);
     await viewer.addPlugin(DiamondPlugin);
-    // 内置 WebGI UI：后处理/渲染参数 + 点击拾取 + 材质配置
+    // 内置 WebGI UI 插件：后处理参数 + 点击拾取 + 材质配置
     await viewer.addPlugin(TweakpaneUiPlugin);
     await viewer.addPlugin(RendererUiPlugin);
     await viewer.addPlugin(PickingPlugin);
     await viewer.addPlugin(HierarchyUiPlugin);
     await viewer.addPlugin(MaterialConfiguratorPlugin);
-    // 把各插件的 uiConfig 渲染进 Tweakpane 面板
+    // 用 webgi 原生 setupPlugins 把各插件 uiConfig 挂载到 Tweakpane
     const tp = viewer.getPluginByType?.('TweakpaneUi');
     if (tp?.setupPlugins) {
       await tp.setupPlugins(
@@ -80,6 +104,28 @@
     window.viewer = viewer;
     window.webGiViewers = [viewer];
     document.title = 'reverse-viewer · WebGI';
+
+    // 点击 mesh 选中后，自动展开 Material Configurator 的材质参数 folder
+    // （Tweakpane 材质 folder 默认折叠，webgi 更新参数但不自动展开）
+    let lastSelected = null;
+    setInterval(() => {
+      const sel = viewer.getPluginByType?.('Picking')?.getSelectedObject?.();
+      if (sel === lastSelected) return;
+      lastSelected = sel;
+      if (!sel) return;
+      requestAnimationFrame(() => {
+        for (let i = 0; i < 5; i++) {
+          let expanded = false;
+          for (const f of document.querySelectorAll('.tp-fldv-cpl')) {
+            if (/Color|Roughness|Metalness|vertexColors/.test(f.textContent || '')) {
+              const t = f.querySelector('.tp-fldv_b');
+              if (t && getComputedStyle(f).display !== 'none') { t.click(); expanded = true; }
+            }
+          }
+          if (!expanded) break;
+        }
+      });
+    }, 400);
   </script>
 </body>
 </html>
