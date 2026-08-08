@@ -4,7 +4,7 @@
 
 ## Diamond3D
 
-钻石戒指 3D 查看器 —— 基于反编译还原的 WebGI viewer，点击任意 mesh 可实时调节材质参数。
+钻石戒指 3D 查看器 —— 点击任意 mesh 可实时调节材质参数、后处理实时调节。
 
 ![Diamond3D](Diamond3d/demo-screenshot.png)
 

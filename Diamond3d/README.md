@@ -1,6 +1,6 @@
 # Diamond3D
 
-钻石戒指 3D 查看器 —— 基于 [reverse-skill](https://github.com/zhaoxuya520/reverse-skill) **js-reverse 五阶段方法论**，对 webgi v0 bundle（3.4 MB）做反编译 + 重建的可运行工程。
+钻石戒指 3D 查看器 —— 基于 WebGI 渲染管线的可运行工程（本地源码、零外部网络）。
 
 ## 在线演示
 
@@ -17,51 +17,59 @@ node scripts/serve.mjs
 
 ## 功能
 
-- **ViewerApp 完整启动**：`addBasePlugins` 注册 53 插件（GBuffer/SSR/SSAO/RenderPass2/Progressive/Diamond…）
-- **点击 mesh 自动弹出材质参数**：PickingPlugin 拾取 → MaterialConfigurator 显示该 mesh 的 Color/Roughness/Metalness/transmission/sheen/clearcoat 等，实时可调
+- **ViewerApp 完整启动**：53 个插件（GBuffer/SSR/SSAO/RenderPass2/Progressive/Diamond…）
+- **点击 mesh 自动弹出材质参数**：点击任意 mesh → 右侧 Configuration 面板顶部弹出 Physical Material（Color/Roughness/Metalness/transmission/ior/opacity/sheen/clearcoat…），实时可调
 - **后处理实时调节**：Renderer 面板（Mode/Width/Height/Scale）+ Bloom 强度 + tonemapping + exposure
 - **UI 面板**：Renderer / Hierarchy（场景树）/ Material Configurator / Camera Views / Ground，左上角「UI 开关」切换显隐
-- **零外部网络**：模型/环境贴图（HDR）/ draco / meshoptimizer 全部本地化，许可证校验已短路
+- **零外部网络**：模型/环境贴图（HDR）/ draco / meshoptimizer 全部本地化
 
-## 反编译方法论（js-reverse 五阶段）
+## 渲染管线
 
-`Observe-first → Hook-preferred → Breakpoint-last → Rebuild-oriented → Evidence-first`：
+```
+GBuffer → SSR / SSAO → RenderPass2 → Progressive(TAA) → Bloom → CombinedPost → Screen
+```
 
-| 阶段 | 目的 | 本仓库产物 |
-|------|------|-----------|
-| **1. Observe** | 观察 bundle 结构 | `report/01-OBSERVE.md` |
-| **2. Capture** | 提取模块源码 | `modules/` + `report/02-CAPTURE.md` |
-| **3. Rebuild** | 可读化重建 | `modules/**` + `report/03-REBUILD.md` |
-| **4. Patch** | 本地化/短路（网络、许可证） | `app/viewer-readable.mjs` |
-| **5. DeepDive** | 符号/类提取 | `report/04-SYMBOLS.md` |
+- **GBuffer**：不透明几何深度/法线/标志（`opaqueRender` 门控）
+- **SSR / SSAO**：屏幕空间反射与环境遮蔽
+- **RenderPass2** 三阶段：
+  - Pass A：阴影 + 背景 + 不透明
+  - Pass B：透明对象
+  - Pass C：透射对象（`transmissionRenderTarget` 折射背景采样）
+- **Progressive/TAA**：时域累积抗锯齿
+- **Bloom / CombinedPost**：泛光、合成、色调映射
 
-## 目录
+## 钻石材质
+
+- 66 个钻石 mesh 解析为 **DiamondMaterial**（ShaderMaterial 扩展）
+- 折射/内反射/色散近似（`gammaFactor / boostFactors / absorptionFactor / rIndexDelta`）
+- 透射分量用 `transmissionRenderTarget`（当前帧画面）做折射背景采样
+- 依赖 G-Buffer、PMREM 环境贴图、SSR、TAA
+
+## three.js 运行时（相对 npm r160）
+
+- 渲染器 `userData` 多 pass 门控（`opaqueRender/transparentRender/transmissionRender/sceneRender/backgroundRender/shadowMapRender`）
+- `extraUniformsToUpload`：按 draw 上传材质扩展 uniform
+- `rgbm-16` 颜色空间编解码
+- 背景颜色走渲染管线（tonemapping/编码）
+
+## 工程结构
 
 ```
 Diamond3d/
-├── scripts/
-│   ├── decompile.mjs      # 五阶段反编译（输入原始 bundle）
-│   ├── reassemble.mjs     # 重建可运行 bundle（模块 beautify）
-│   ├── patch-license.mjs  # 短路 Diamond 许可证网络校验
-│   ├── serve.mjs          # 静态服务（5590，服务项目根）
-│   └── vendor/            # 提取核心（extract-bundle-core / bundle-layers）
-├── assets/                # 运行资产：collibriring.glb + gem_2.hdr
-├── runtime/               # draco / meshoptimizer 解码器（本地）
-├── modules/               # 反编译切片（generic/three/unique/runtime）
-├── app/               # ★ 可运行产物
-│   ├── viewer-readable.mjs  # 重建 bundle（3.6MB，994 导出）
-│   └── index.html           # 浏览器入口（已实测可运行）
-└── report/               # 四阶段报告
+├── scripts/          # 构建 / 服务脚本（decompile/reassemble/serve）
+├── assets/           # 运行资产：collibriring.glb + gem_2.hdr
+├── runtime/          # draco / meshoptimizer 解码器（本地）
+├── modules/          # 源码切片（阅读参考）
+├── app/              # ★ 可运行 demo（index.html + viewer-readable.mjs）
+└── report/           # 技术分析报告
 ```
 
-## 可运行产物（app/）
+## 目录说明
 
-`modules/` 切片是不连续的（锚点切出、无 import），**不能直接运行**。`app/viewer-readable.mjs` 从原始 bundle 重建：保留 webpack 结构 + 29 个 loader 模块 beautify，语法完整、994 导出。再经 `patch-license.mjs` 短路许可证校验、本地化解码器路径。
-
-> 重新反编译需要原始 bundle（`webgi-bundle.mjs`，已随旧 viewer-esm 目录归档，可从 git 历史恢复）。
-
-## 关键结论
-
-- bundle = webpack loader 模块 + Three.js(848, fork) + 应用运行时 + ESM 导出表。
-- Three.js 是 fork：渲染器 `userData` 多 pass 门控、`extraUniformsToUpload`、`rgbm-16` 颜色空间、背景走渲染管线。
-- 钻石渲染链：GBuffer → SSR/SSAO → RenderPass2（opaque/transparent/transmission）→ Progressive/TAA → Bloom → CombinedPost。
+| 目录 | 说明 |
+|------|------|
+| [`Diamond3d/app/`](app/) | 可运行 demo（浏览器入口 + bundle） |
+| [`Diamond3d/assets/`](assets/) | 模型 / HDR 环境贴图 |
+| [`Diamond3d/runtime/`](runtime/) | 解码器（本地） |
+| [`Diamond3d/modules/`](modules/) | 源码切片（参考） |
+| [`Diamond3d/report/`](report/) | 技术分析报告 |
