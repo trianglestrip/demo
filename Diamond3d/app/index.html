@@ -126,24 +126,32 @@
     window.webGiViewers = [viewer];
     document.title = 'Diamond3d · WebGI';
 
-    // 点击 mesh 选中后，自动展开 Tweakpane 各折叠层直至材质参数可见
+    // 选中 mesh 后：挂载该材质参数面板（Physical Material 等），保持其他面板折叠状态
     let lastSelected = null;
+    let mountedMatUi = null;
     setInterval(() => {
       const sel = viewer.getPluginByType?.('Picking')?.getSelectedObject?.();
       if (sel === lastSelected) return;
       lastSelected = sel;
       if (!sel) return;
-      requestAnimationFrame(() => {
-        for (let i = 0; i < 12; i++) {
-          let expanded = false;
-          for (const f of document.querySelectorAll('.tp-fldv-cpl, .tp-rotv-cpl')) {
-            if (getComputedStyle(f).display === 'none') continue;
-            const t = f.querySelector(':scope > .tp-fldv_b, :scope > .tp-rotv_b');
-            if (t) { t.click(); expanded = true; }
-          }
-          if (!expanded) break;
-        }
-      });
+      const tp2 = viewer.getPluginByType?.('TweakpaneUi');
+      if (!tp2) return;
+      const matUi = sel.material?._uiConfig;
+      if (!matUi) return;
+      if (mountedMatUi && mountedMatUi !== matUi) {
+        tp2.removeUiConfig?.(mountedMatUi);
+        mountedMatUi = null;
+      }
+      if (!mountedMatUi) {
+        tp2.appendUiObject?.({ uiConfig: matUi });
+        mountedMatUi = matUi;
+        // 仅展开该材质参数 folder（Physical Material 等），保持其他面板折叠状态
+        requestAnimationFrame(() => {
+          const pmTitle = [...document.querySelectorAll('.tp-fldv_b')]
+            .find((e) => /Physical Material|MeshStandard|MeshBasic|Diamond/i.test(e.textContent?.trim() || ''));
+          if (pmTitle && pmTitle.closest('.tp-fldv-cpl')) pmTitle.click();
+        });
+      }
     }, 400);
   </script>
 </body>
