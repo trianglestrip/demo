@@ -74,6 +74,7 @@ bench/out/<stage>/
 | `sparkle_off` | after 阶段对照：`?sparkle=0` 关闭生产优化，验证回归到 before baseline |
 | `species_off` | after 阶段对照：`?species=0&splitPink=0` 只保留 shader 修正，隔离宝石种类预设的影响 |
 | `species_nocomp` | after 阶段对照：`?reflMatch=0&absComp=0` 物理预设但关闭反射/吸收美术补偿 |
+| `perf_toggle` | 性能 A/B：`?perf=0` 加载后运行时 `apply`/`revert` 交替（跨 parent 实例化 + 静态合批），记录同步帧时、CPU 提交耗时、每帧 draw calls / triangles |
 
 ## 复现性说明
 

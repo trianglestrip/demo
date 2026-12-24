@@ -59,8 +59,9 @@ GBuffer → SSR / SSAO → RenderPass2 → Progressive(TAA) → Bloom → Combin
 - 修正 `f0` 随材质 IOR、色散 R/B 方向、`boostFactors` 多弹射叠加
 - 按宝石种类的 IOR / 色散物理预设（钻石 / 粉蓝宝 / 紫晶 / 橄榄石 / 坦桑石），15 个误命名的粉色材质拆为 `diamond-pink`
 - 低 IOR 彩宝的反射亮度与体色吸收美术补偿；法线捕获图保持 512（降到 256 会出现内部块状锯齿）
+- 性能优化 `app/sparkle-perf.mjs`：跨 parent 钻石实例化（288 个碎钻 → 4 个 InstancedMesh）+ 非钻石静态合批（833 → 2 mesh），每帧 draw calls 2940 → 210、单帧 29.8ms → 2.6ms（MX550/ANGLE）
 
-URL 开关：`?sparkle=0` 全关；`?species=0&splitPink=0` 仅保留 shader 修正；`?reflMatch=0` / `?absComp=0` 关闭补偿；`?dispersionBoost=1.2` 增强火彩。
+URL 开关：`?sparkle=0` 全关；`?species=0&splitPink=0` 仅保留 shader 修正；`?reflMatch=0` / `?absComp=0` 关闭补偿；`?dispersionBoost=1.2` 增强火彩；`?perf=0` 关闭性能优化（或 `?instancing=0` / `?mergeStatic=0`）。
 
 详细改动、基准方法与 before/after 数据：
 

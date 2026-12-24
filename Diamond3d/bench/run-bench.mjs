@@ -85,6 +85,7 @@ const VARIANTS = [
   { id: 'sparkle_off', desc: 'after-stage sanity: production polish disabled via ?sparkle=0', urlQuery: '?sparkle=0', cfg: {} },
   { id: 'species_off', desc: 'after-stage control: physical species presets off (?species=0&splitPink=0), shader fixes only', urlQuery: '?species=0&splitPink=0', cfg: {} },
   { id: 'species_nocomp', desc: 'after-stage control: species presets without reflectivity/absorption art compensation', urlQuery: '?reflMatch=0&absComp=0', cfg: {} },
+  { id: 'perf_toggle', desc: 'perf A/B: start with ?perf=0, then runtime apply cross-parent instancing + static merge', urlQuery: '?perf=0', cfg: { perf: true } },
 ];
 
 // ---------- in-page function: install helpers ----------
@@ -153,7 +154,7 @@ function installBench(maskUrl) {
       const mats = v.getManager().materials.getMaterialsOfType('dmat');
       this.lastBakeMs = null;
       this.lastShaderChanged = null;
-      this._orig = { mats: [], bloom: null, captureRes: null, polishKey: null };
+      this._orig = { mats: [], bloom: null, captureRes: null, polishKey: null, perfApplied: false };
       for (const m of mats) {
         this._orig.mats.push([m, m.dispersion, m.envMapIntensity, m.rayBounces]);
         if (cfg.dispScale) m.dispersion = +(m.dispersion * cfg.dispScale).toFixed(5);
@@ -212,6 +213,10 @@ function installBench(maskUrl) {
           m.needsUpdate = true;
         }
       }
+      if (cfg.perf && window.__sparklePerf && !window.__sparklePerf.isApplied()) {
+        window.__sparklePerf.apply();
+        this._orig.perfApplied = true;
+      }
       v.setDirty();
       return { bakeMs: this.lastBakeMs };
     },
@@ -234,10 +239,11 @@ function installBench(maskUrl) {
           m.needsUpdate = true;
         }
       }
+      if (orig.perfApplied && window.__sparklePerf) window.__sparklePerf.revert();
       this._orig = null;
       v.setDirty();
     },
-    renderLoop(frames = 32) {
+    renderLoop(frames = 32, cpuOut = null) {
       const v = window.viewer, r = v.renderer, gl = r.rendererObject.getContext();
       r.reset();
       const times = [];
@@ -246,10 +252,35 @@ function installBench(maskUrl) {
         if (!r.dirty) break;
         const t0 = performance.now();
         r.render(true);
+        if (cpuOut) cpuOut.push(+(performance.now() - t0).toFixed(3));
         gl.finish();
         times.push(+(performance.now() - t0).toFixed(2));
       }
       return times;
+    },
+    renderStats() {
+      // count draw calls / triangles by wrapping WebGLRenderer.render (info.autoReset=true is enforced)
+      const v = window.viewer, r = v.renderer, rr = r.rendererObject;
+      this.renderLoop(32); // warmup
+      const orig = rr.render;
+      let calls = 0, tris = 0;
+      const self = this;
+      rr.render = function (...a) {
+        const ret = orig.apply(this, a);
+        calls += this.info.render.calls;
+        tris += this.info.render.triangles;
+        return ret;
+      };
+      let frames = 0;
+      try { frames = this.renderLoop(32).length; } finally { rr.render = orig; }
+      return {
+        frames,
+        callsPerFrame: +(calls / Math.max(1, frames)).toFixed(1),
+        trianglesPerFrame: Math.round(tris / Math.max(1, frames)),
+        geometries: rr.info.memory.geometries,
+        textures: rr.info.memory.textures,
+        perfApplied: window.__sparklePerf ? window.__sparklePerf.isApplied() : null,
+      };
     },
     _setPassEnabled(id, en) {
       const p = window.viewer.renderer.passes.find(p => p.passId === id);
@@ -289,18 +320,18 @@ function installBench(maskUrl) {
      */
     perfAlternating(cfg, cycles = 3) {
       this.renderLoop(32);
-      const aLoops = [], bLoops = [];
+      const aLoops = [], bLoops = [], aCpuLoops = [], bCpuLoops = [];
       // captureRes only affects one-off bake + memory, not per-frame shader cost;
       // re-baking every cycle would add GPU allocation hitches -> strip it for perf A/B.
       const perfCfg = Object.assign({}, cfg);
       delete perfCfg.captureRes; delete perfCfg.capturePrecision;
       for (let c = 0; c < cycles; c++) {
-        aLoops.push(this.renderLoop(32));
+        const ac = []; aLoops.push(this.renderLoop(32, ac)); aCpuLoops.push(ac);
         this.applyConfig(perfCfg);
-        bLoops.push(this.renderLoop(32));
+        const bc = []; bLoops.push(this.renderLoop(32, bc)); bCpuLoops.push(bc);
         this.revertConfig(perfCfg);
       }
-      return { aLoops, bLoops };
+      return { aLoops, bLoops, aCpuLoops, bCpuLoops };
     },
     computeStats(px, w, h) {
       const n = w * h;
@@ -613,6 +644,7 @@ for (const variant of selected) {
     }
     // --- visual A1: baseline state ---
     const va1 = await page.evaluate(() => window.__bench.visualCapture());
+    const statsA = await page.evaluate(() => window.__bench.renderStats());
     // --- apply variant -> visual B ---
     const applyRes = await page.evaluate((cfg) => window.__bench.applyConfig(cfg), variant.cfg);
     await page.evaluate(() => new Promise(r => setTimeout(r, 200)));
@@ -636,6 +668,8 @@ for (const variant of selected) {
       const bpc = (t) => (t === 1016 ? 2 : t === 1014 ? 4 : 1);
       return { count: maps.length, res: maps[0]?.width, mib: +(maps.reduce((a, m) => a + m.width * m.height * 6 * 4 * bpc(m.texture.type), 0) / (1024 * 1024)).toFixed(2) };
     });
+    const statsB = await page.evaluate(() => window.__bench.renderStats());
+    rec.renderStats = { a: statsA, b: statsB };
     // --- revert variant -> visual A2 (repeat-noise check) ---
     await page.evaluate((cfg) => window.__bench.revertConfig(cfg), variant.cfg);
     await page.evaluate(() => new Promise(r => setTimeout(r, 200)));
@@ -652,6 +686,7 @@ for (const variant of selected) {
     // --- perf: alternating A/B/A/B/A/B 32-frame loops (drift resistant) ---
     const perfRes = await page.evaluate(([cfg, cycles]) => window.__bench.perfAlternating(cfg, cycles), [variant.cfg, PERF_CYCLES]);
     const sA = summarizeTimes(perfRes.aLoops), sB = summarizeTimes(perfRes.bLoops);
+    const sACpu = summarizeTimes(perfRes.aCpuLoops), sBCpu = summarizeTimes(perfRes.bCpuLoops);
     rec.times = sB; rec.timesBaseline = sA;
     rec.frames = { a: perfRes.aLoops.map(r => r.length), b: perfRes.bLoops.map(r => r.length) };
     rec.perf = {
@@ -659,10 +694,13 @@ for (const variant of selected) {
       ratio: +(sB.medianMs / sA.medianMs).toFixed(3),
       deltaPct: +(((sB.medianMs / sA.medianMs) - 1) * 100).toFixed(1),
       baselineMeanMs: sA.meanMs, variantMeanMs: sB.meanMs,
+      baselineCpuMedianMs: sACpu.medianMs, variantCpuMedianMs: sBCpu.medianMs,
+      cpuRatio: +(sBCpu.medianMs / sACpu.medianMs).toFixed(3),
+      cpuDeltaPct: +(((sBCpu.medianMs / sACpu.medianMs) - 1) * 100).toFixed(1),
       aLoopMedians: sA.roundMedianMs, bLoopMedians: sB.roundMedianMs,
     };
     rec.logs = logs.slice(0, 10);
-    console.log(`[${variant.id}] load=${rec.loadMs}ms | perf A=${sA.medianMs} B=${sB.medianMs}ms ratio=${rec.perf.ratio} (${rec.perf.deltaPct}%) A[]=${sA.roundMedianMs} B[]=${sB.roundMedianMs} | dMean=${rec.stats.diamond?.meanLum} dFire=${rec.stats.diamond?.satFirePct}% dGlints=${rec.stats.diamond?.glints} chroma=${rec.stats.diamond?.chromaMean} diff=${cmp.meanAbsDiff}${cmp.error ? ' err=' + cmp.error : ''} | noise=${JSON.stringify(rec.visualNoise)}`);
+    console.log(`[${variant.id}] load=${rec.loadMs}ms | perf sync A=${sA.medianMs} B=${sB.medianMs}ms ratio=${rec.perf.ratio} (${rec.perf.deltaPct}%) | cpu A=${sACpu.medianMs} B=${sBCpu.medianMs}ms ratio=${rec.perf.cpuRatio} (${rec.perf.cpuDeltaPct}%) | draws A=${statsA.callsPerFrame} B=${statsB.callsPerFrame} tris A=${statsA.trianglesPerFrame} B=${statsB.trianglesPerFrame} | dMean=${rec.stats.diamond?.meanLum} dFire=${rec.stats.diamond?.satFirePct}% dGlints=${rec.stats.diamond?.glints} chroma=${rec.stats.diamond?.chromaMean} diff=${cmp.meanAbsDiff}${cmp.error ? ' err=' + cmp.error : ''} | noise=${JSON.stringify(rec.visualNoise)}`);
   } catch (e) {
     rec.error = String(e && e.stack || e).slice(0, 800);
     console.error(`[${variant.id}] ERROR`, rec.error);

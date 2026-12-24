@@ -69,6 +69,7 @@
       TweakpaneUiPlugin, RendererUiPlugin, PickingPlugin,
       HierarchyUiPlugin, MaterialConfiguratorPlugin } from './viewer-readable.mjs';
     import { installSparklePolish } from './sparkle-polish.mjs';
+    import { installSparklePerf } from './sparkle-perf.mjs';
 
     const canvas = document.createElement('canvas');
     canvas.id = 'canvas';
@@ -100,6 +101,9 @@
     // 把误命名为 diamond-blue 的 15 个粉色材质拆为 diamond-pink；捕获图保持 512 避免内部锯齿
     // 可用 ?sparkle=0 关闭，或 ?species=0&splitPink=0&f0=0&dispersionSwap=0&boostFix=0&captureRes=256 逐项 A/B
     installSparklePolish(viewer);
+    // 性能优化：跨 parent 的钻石实例化 + 非钻石静态网格合批（draw calls ~1186 -> ~70，视觉不变）
+    // 可用 ?perf=0 关闭，或 ?instancing=0 / ?mergeStatic=0 分别关闭
+    installSparklePerf(viewer);
 
     // 默认展开 Configuration 根面板（让各插件面板与材质参数可见），
     // 之后各 folder 折叠状态由用户控制，选中 mesh 只展开材质参数

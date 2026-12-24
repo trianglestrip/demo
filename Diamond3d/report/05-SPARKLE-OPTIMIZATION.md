@@ -2,7 +2,7 @@
 
 - 基线提交：`0a6364d`（main）
 - 日期：2026-12-24
-- 相关代码：`app/sparkle-polish.mjs`（新增）、`app/index.html`（+4 行接入）
+- 相关代码：`app/sparkle-polish.mjs`（闪亮/物理修正）、`app/sparkle-perf.mjs`（性能优化）、`app/index.html`（接入）
 - 基准工具与原始数据：`bench/`（`run-bench.mjs`、`summarize.mjs`、`README.md`、`RESULTS.md`、`out/`）
 
 ## 1. 目标与结论摘要
@@ -151,7 +151,9 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 
 | 文件 | 说明 |
 |---|---|
-| `Diamond3d/app/sparkle-polish.mjs` | 新增：运行时优化模块（shader 修正 + 种类预设 + 粉色拆分 + 美术补偿 + 可选捕获图重烘焙） |
+| `Diamond3d/app/sparkle-polish.mjs` | 新增：运行时闪亮优化模块（shader 修正 + 种类预设 + 粉色拆分 + 美术补偿 + 可选捕获图重烘焙） |
+| `Diamond3d/app/sparkle-perf.mjs` | 新增：运行时性能优化（跨 parent 钻石实例化 350→66 draw；非钻石静态合批 833→2；`?perf=0` / `?instancing=0` / `?mergeStatic=0`） |
+| `Diamond3d/bench/out/perf/**` | 新增：性能基准结果（draw calls 2940→210、CPU 提交/帧时 29.8→2.6ms、视觉 A/B 截图） |
 | `Diamond3d/app/index.html` | 修改（+4 行）：引入 `installSparklePolish` 并在 `viewer.load()` 后调用 |
 | `Diamond3d/bench/run-bench.mjs` | 新增：基准脚本（视觉/性能/diff，含 URL 变体对照） |
 | `Diamond3d/bench/summarize.mjs` | 新增：结果汇总表格输出 |
@@ -168,4 +170,10 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 - **美术参数仍保留**：`reflectivity`、`absorptionFactor`（含补偿倍率）、`boostFactors`、`gammaFactor` 是非物理调色参数；如要更纯粹物理可逐步清理，但观感会明显变化。
 - **观感差异**：物理 IOR 下调后彩色宝石整体比原版略「静」（火彩占比 −18.2%），这是全反射减少的真实结果；如想找回更炸的火彩可尝试 `?dispersionBoost=1.2` 或调高 `sparkle-polish` 中 `SPARKLE_SPECIES_ABSORPTION_COMP` / 为特定种类增加 boost 补偿后重新 bench。
 - **captureRes=256/128 不推荐**：内部块状锯齿已确认由低分辨率法线捕获立方体贴图 + 法线/距离边界线性过滤导致；默认保持 512（60 MiB，5 张共享图）。
-- **后续候选**：`rayBounces=8`（before 扫描：fire +12.3%、glints +9.2%，性能噪声内，移动端风险待评估）、恢复钻石专用环境 HDR / env2/env3 差异化、钻石专属星芒/glint pass、350 节点实例化合并（66 组）、`onBeforeRender` 复用 Euler 减少 GC。
+- **后续候选**：`rayBounces=8`（before 扫描：fire +12.3%、glints +9.2%，性能噪声内，移动端风险待评估）、恢复钻石专用环境 HDR / env2/env3 差异化、钻石专属星芒/glint pass、`onBeforeRender` 复用 Euler 减少 GC。
+
+## 8. 后续性能优化（已落地，详见 `bench/RESULTS.md §8`）
+
+- 新增 `app/sparkle-perf.mjs`：**跨 parent 钻石实例化**（350 mesh 中 4 组 157/55/41/35 共 288 个合成 4 个 `InstancedMesh`，其余 62 个单件）＋**非钻石静态合批**（833 个共享铂金材质 mesh 按属性布局合成 2 个 mesh）。
+- 结果（`bench/out/perf/results.json`）：每帧 draw calls **2940 → 210（−92.9%）**，场景 mesh 1186 → 71；同页 A/B 交替测量单帧 **29.8ms → 2.6ms（ratio 0.087，−91.3%）**，CPU 提交耗时同为 29.8ms → 2.6ms（原场景在 WebGL/ANGLE 下是 draw-call/CPU 受限）；三角形数 +9.2%（合并环整体渲染）；视觉同页 A/B 差 meanAbs 0.61/255（重复噪声 0.35），肉眼无差别；拾取/材质面板验证通过。
+- 运行时开关：`?perf=0` 全关、`?instancing=0`、`?mergeStatic=0`；`window.__sparklePerf = { apply, revert, stats }`。

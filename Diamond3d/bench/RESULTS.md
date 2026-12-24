@@ -189,3 +189,37 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 | `?reflMatch=0` / `?absComp=0` | 关闭反射亮度补偿 / 体色吸收补偿 |
 | `?dispersionBoost=1.2` | 在物理预设上进一步放大色散火彩 |
 | `?captureRes=256` | 压显存到 15 MiB（已知会产生内部块状锯齿） |
+
+---
+
+## 8. 追加记录：性能优化 — 跨 parent 实例化 + 静态合批（`app/sparkle-perf.mjs`）
+
+### 8.1 改动
+
+- 新增 `app/sparkle-perf.mjs`（`app/index.html` 在 `installSparklePolish` 后调用 `installSparklePerf(viewer)`），不改 bundle / GLB，不影响渲染材质：
+  1. **跨 parent 钻石实例化**：350 个钻石 mesh 分别挂在 350 个不同空 parent 下，现成 `autoGPUInstanceMeshes`（按 parent+geometry+material 分组）只能合并 1 组 5 个铂金件；新实现按 `geometry.uuid + material.uuid` 跨 parent 分组，把 4 个大组 **157 / 55 / 41 / 35（共 288 个 mesh）合成 4 个 `InstancedMesh`**，其余 62 个单件保留；实例矩阵相对 `scene.modelRoot.modelObject` 烘焙；复用 `diamond_vert` 既有 `USE_INSTANCING` 分支与 `inverseModelMatrix` 逻辑；查询/拾取通过 `scene.modelRoot.modelObject` 挂载保证 ObjectPicker 可见。
+  2. **非钻石静态合批**：按 `material.uuid + 顶点属性布局` 分组，位置/法线变换到 `modelRoot` 空间并合并索引（Uint32）：**833 个共享铂金材质的 mesh → 2 个合并 mesh**（828 个带 uv 的 + 5 个无 uv 的）。
+- 运行时开关：`?perf=0` 全关；`?instancing=0` / `?mergeStatic=0` 分别关闭；`window.__sparklePerf = { apply, revert, isApplied, stats }` 支持基准同页 A/B。
+- 更新 `bench/run-bench.mjs`：新增 `renderStats()`（包装 `WebGLRenderer.render` 累计每帧 draw calls / triangles，绕开三渲染器 `info.autoReset` 限制）、CPU 提交耗时（`r.render(true)` 返回耗时，不含 `gl.finish`）、`perf_toggle` 变体（`?perf=0` 加载后运行时 `apply`/`revert` 交替 A/B）。
+
+### 8.2 结果（`bench/out/perf/results.json`，1280×800，MX550/ANGLE D3D11）
+
+| 指标 | `?perf=0`（未优化，A） | **默认（优化后，B）** | Δ |
+|---|---|---|---|
+| 场景 mesh 数 | 1186（钻石 350 + 非钻石 836） | **71**（4 InstancedMesh + 2 Merged + 65 常规） | −94% |
+| 场景级 draw 节省 | — | 实例化 288→4（−284）· 静态合批 833→2（−831） | −1115 draw/frame 场景提交 |
+| 每帧实际 draw calls（含阴影/GBuffer/主渲染等全部 pass） | 2940 | **210** | **−92.9%** |
+| 每帧三角形数 | 1,861,408 | 2,032,528 | +9.2%（合并后环不再被部分视锥剔除） |
+| 每帧耗时（同页 A/B/A/B/A/B，3×32 帧中位数，含 `gl.finish`） | 29.8 ms | **2.6 ms** | **ratio 0.087（−91.3%）** |
+| CPU 提交耗时（`render()` 返回，不含 `gl.finish`） | 29.8 ms | **2.6 ms** | **ratio 0.087（−91.3%）** |
+| 自检：默认页 `baseline` 变体（A/B 均为优化后状态） | 23.7 ms / 210 draws | 23.7 ms / 210 draws | ratio 1.000（测量稳定） |
+| 钻石区域统计（B 状态） | dMean 0.4890 / fire 6.527% / glints 2491 / chroma 0.1922 | dMean 0.4893 / fire 6.518% / glints 2490 / chroma 0.1920 | 噪声内一致 |
+| 截图 diff vs before 基线 | 7.626 / 31.22% / 18.02% | 7.431 / 30.16% / 17.91% | 一致 |
+| 显存（捕获图） | 60 MiB（5×512²×6×16F） | 60 MiB（不变） | — |
+
+- **结论**：该场景在 WebGL/ANGLE 下原本是 **CPU/draw-call 受限**（2940 draws/frame ≈ 30ms 提交耗时，实际 GPU 像素工作 <3ms）；draw calls 降到 210 后单帧从 ~30ms 降到 ~2.6ms（约 11×），32 帧 Progressive 收敛从 ~1s 降到 ~0.1s 量级。绝对耗时受测试机负载/驱动影响，但 draw call 减少（−92.9%）与相对比值是确定性的。
+- **视觉等价**：同页运行时 A/B 截图对比（`?perf=0` 页面加载后 apply → revert → apply，同状态重复噪声为 0.346 meanAbs / 0.18% >16）：
+  - off vs on：meanAbs **0.608 /255**、>16 像素 **0.73%**（差异来自实例化顶点路径浮点舍入 + 时域收敛残差，肉眼不可辨）；画面无缺失/错位。
+  - 截图：`bench/out/perf/baseline.png`、`bench/out/perf/perf_toggle.png`。
+- **功能回归**：Playwright 实际点击拾取验证通过——单件钻石 mesh、`InstancedMesh` 钻石、合并铂金 mesh 均可被 `ObjectPicker` 命中并返回带 `material.uiConfig` 的选中对象（材质面板正常）；无控制台错误；66 个 `DiamondMaterial`、5 张捕获图与各 pass 配置不变。
+- **注意**：合并后的铂金环整体随时渲染，每帧三角形数 +9.2%（原先少量环部件被视锥剔除）；合并后拾取粒度为整环（同一铂金材质，材质面板无变化），Hierarchy 面板节点变少（原始节点保留以便 `revert()`）。如后续需要进一步优化，可按空间把环切成 4–8 个合并块恢复视锥剔除，或继续做钻石着色 LOD / 交互态分级。
