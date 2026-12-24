@@ -1,0 +1,2285 @@
+{
+  "stage": "before",
+  "startedAt": "2026-12-24T02:59:13.049Z",
+  "outDir": "D:\\gitProject\\demo\\Diamond3d\\bench\\out\\before",
+  "refUrl": "/Diamond3d/bench/out/before/baseline.png",
+  "env": {},
+  "info": {
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce MX550 (0x00001F9F) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "viewport": [
+      1280,
+      800
+    ],
+    "canvas": [
+      1280,
+      800
+    ],
+    "pixelScale": 1,
+    "useRgbm": true,
+    "maxHDRIntensity": 16,
+    "scene": {
+      "meshes": 1186,
+      "diaMeshes": 350,
+      "uniqueDiaGeos": 5,
+      "diamondMaterials": 66,
+      "matNames": {
+        "diamond": 289,
+        "amethist": 6,
+        "diamond-blue": 23,
+        "peridot": 7,
+        "sapphire-pink": 13,
+        "tansanit": 12
+      }
+    },
+    "capture": {
+      "count": 5,
+      "mapInfo": [
+        {
+          "w": 512,
+          "h": 512,
+          "type": 1016,
+          "faces": 6
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "type": 1016,
+          "faces": 6
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "type": 1016,
+          "faces": 6
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "type": 1016,
+          "faces": 6
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "type": 1016,
+          "faces": 6
+        }
+      ],
+      "captureMiB": 60
+    },
+    "diamondMaterials": {
+      "rayBounces": {
+        "5": 66
+      },
+      "dispersion": {
+        "0": 39,
+        "0.0098": 1,
+        "0.013000000000000001": 23,
+        "0.008700000000000001": 1,
+        "0.012": 2
+      },
+      "refractiveIndex": {
+        "2.17": 2,
+        "2.22": 6,
+        "2.6": 24,
+        "2.65": 7,
+        "1.96": 1,
+        "2.4": 14,
+        "1.9100000000000001": 12
+      },
+      "absorptionFactor": {
+        "1": 37,
+        "1.6": 3,
+        "1.3": 6,
+        "0.9": 7,
+        "0.65": 13
+      },
+      "reflectivity": {
+        "0.5": 53,
+        "0.3": 6,
+        "0.2": 7
+      },
+      "envMapIntensity": {
+        "1": 36,
+        "1.03": 30
+      },
+      "boostFactors": {
+        "1,1,1.2": 1,
+        "1,1,0.6": 6,
+        "0.9,1,1": 23,
+        "1.4,1.1,0.9": 7,
+        "-0.3,1,1": 1,
+        "1.3,1,1": 1,
+        "1.124,1,1": 13,
+        "1.3,0.16,0.9": 1,
+        "1.5,0.7,1.4": 12,
+        "1,1,1": 1
+      },
+      "gammaFactor": {
+        "1": 66
+      },
+      "geometryFactor": {
+        "0.5": 66
+      },
+      "squashFactor": {
+        "0.98": 66
+      },
+      "transmission": {
+        "0": 66
+      },
+      "diamondOrientedEnvMap": {
+        "0": 54,
+        "1": 12
+      },
+      "envMapIndex": {
+        "0": 66
+      }
+    },
+    "plugins": {
+      "progressive": {
+        "maxFrameCount": 32,
+        "jitter": true
+      },
+      "taa": {
+        "enabled": true,
+        "feedBack": [
+          0.88,
+          0.97
+        ]
+      },
+      "bloom": {
+        "threshold": 2,
+        "softThreshold": 0.5,
+        "intensity": 0.5,
+        "iterations": 4,
+        "radius": 0.6,
+        "power": 1
+      },
+      "tonemap": {
+        "toneMapping": 4,
+        "exposure": 1,
+        "saturation": 1,
+        "contrast": 1
+      },
+      "chromaticAberration": {
+        "enabled": false,
+        "intensity": 0.01
+      },
+      "ssr": {
+        "enabled": true,
+        "intensity": 1,
+        "power": 1.1,
+        "tolerance": 0.5,
+        "stepCount": 16
+      },
+      "ssao": {
+        "enabled": true
+      },
+      "diamondEnv": {
+        "rotation": 2.553257332108074,
+        "uuid": "a24800fa-a0c2-4857-861e-11ee7264a780",
+        "forceSceneEnvMap": false,
+        "envMap3": false
+      },
+      "sceneEnvRotation": 0.8567972991695854
+    },
+    "rendererMemory": {
+      "geometries": 849,
+      "textures": 30
+    },
+    "passes": [
+      "render",
+      "screen",
+      "gbuffer",
+      "progressive",
+      "combinedPost",
+      "ssr",
+      "ssao",
+      "frameFade",
+      "taa",
+      "normalBuffer",
+      "ssBevel",
+      "bloom"
+    ]
+  },
+  "variants": {
+    "baseline": {
+      "id": "baseline",
+      "desc": "current app as-is",
+      "cfg": {},
+      "loadMs": 10286,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.689,
+          "bright85": 47.462,
+          "bright92": 1.033,
+          "bright97": 0.442,
+          "clipped": 0.341,
+          "glints": 1542,
+          "glintEnergy": 405.6,
+          "hfEnergy": 14.078
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.4996,
+          "p50": 0.509,
+          "p90": 0.796,
+          "p99": 0.972,
+          "b85": 7.076,
+          "b90": 2.811,
+          "b95": 1.558,
+          "b98": 0.702,
+          "clipped": 0.886,
+          "chromaMean": 0.1914,
+          "chromaPx": 316922,
+          "satFirePct": 7.953,
+          "glints": 2602,
+          "coloredGlints": 69,
+          "glintEnergy": 631.1,
+          "hfEnergy": 43.767
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "178cb360",
+      "hashB": "a3466c00",
+      "shaderChanged": null,
+      "screenshot": "/Diamond3d/bench/out/before/baseline.png",
+      "diffVsRef": {
+        "meanAbsDiff": 0,
+        "pctDiff4": 0,
+        "pctDiff16": 0,
+        "maxDiff": 0
+      },
+      "selfCheck": {
+        "meanAbsDiff": 0,
+        "pctDiff4": 0,
+        "pctDiff16": 0,
+        "maxDiff": 0
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 512,
+        "mib": 60
+      },
+      "hashA2": "bfda0360",
+      "visualNoise": {
+        "dMeanLumDelta": 0.0001,
+        "dFirePctDelta": 0.007,
+        "dGlintsDelta": 40,
+        "dChromaDelta": 0
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          31.9,
+          32.7,
+          38.2
+        ],
+        "roundMedianMs": [
+          32.8,
+          31.4,
+          31.7
+        ],
+        "roundMeanMs": [
+          32.86,
+          31.4,
+          31.76
+        ],
+        "medianMs": 31.9,
+        "meanMs": 32.01,
+        "p95Ms": 34.7,
+        "total32Ms": [
+          1048.8,
+          1006.1,
+          1028.3
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          30.4,
+          31.9,
+          32.6
+        ],
+        "roundMedianMs": [
+          32.2,
+          31.1,
+          31.3
+        ],
+        "roundMeanMs": [
+          32.24,
+          31.3,
+          32.3
+        ],
+        "medianMs": 31.3,
+        "meanMs": 31.95,
+        "p95Ms": 34.2,
+        "total32Ms": [
+          1028.6,
+          1002.6,
+          1032.9
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 31.3,
+        "variantMedianMs": 31.9,
+        "ratio": 1.019,
+        "deltaPct": 1.9,
+        "baselineMeanMs": 31.95,
+        "variantMeanMs": 32.01,
+        "aLoopMedians": [
+          32.2,
+          31.1,
+          31.3
+        ],
+        "bLoopMedians": [
+          32.8,
+          31.4,
+          31.7
+        ]
+      },
+      "logs": []
+    },
+    "param_dispersion_x2": {
+      "id": "param_dispersion_x2",
+      "desc": "all gem dispersion x2 (fire strength)",
+      "cfg": {
+        "dispScale": 2
+      },
+      "loadMs": 6156,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.6895,
+          "bright85": 47.369,
+          "bright92": 1.031,
+          "bright97": 0.431,
+          "clipped": 0.358,
+          "glints": 1517,
+          "glintEnergy": 398,
+          "hfEnergy": 14.055
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.4995,
+          "p50": 0.508,
+          "p90": 0.796,
+          "p99": 0.971,
+          "b85": 7.066,
+          "b90": 2.804,
+          "b95": 1.553,
+          "b98": 0.676,
+          "clipped": 0.93,
+          "chromaMean": 0.1932,
+          "chromaPx": 317118,
+          "satFirePct": 8.316,
+          "glints": 2563,
+          "coloredGlints": 95,
+          "glintEnergy": 625.7,
+          "hfEnergy": 43.786
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "890ff6ea",
+      "hashB": "74cf1841",
+      "shaderChanged": null,
+      "screenshot": "/Diamond3d/bench/out/before/param_dispersion_x2.png",
+      "diffVsRef": {
+        "meanAbsDiff": 1.2726,
+        "pctDiff4": 9.932,
+        "pctDiff16": 2.598,
+        "maxDiff": 221
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 512,
+        "mib": 60
+      },
+      "hashA2": "caeefc8a",
+      "visualNoise": {
+        "dMeanLumDelta": 0.0001,
+        "dFirePctDelta": 0.023,
+        "dGlintsDelta": 43,
+        "dChromaDelta": 0.0001
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          35.5,
+          33.6,
+          31.4
+        ],
+        "roundMedianMs": [
+          36.3,
+          31.4,
+          32
+        ],
+        "roundMeanMs": [
+          37.14,
+          32.12,
+          32.6
+        ],
+        "medianMs": 33,
+        "meanMs": 33.96,
+        "p95Ms": 38.9,
+        "total32Ms": [
+          1184.5,
+          1028.6,
+          1041.8
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          31.1,
+          35.3,
+          34.1
+        ],
+        "roundMedianMs": [
+          31.8,
+          32.2,
+          33.1
+        ],
+        "roundMeanMs": [
+          32.49,
+          32.24,
+          33.38
+        ],
+        "medianMs": 32.3,
+        "meanMs": 32.7,
+        "p95Ms": 36.2,
+        "total32Ms": [
+          1041.1,
+          1037.3,
+          1068.1
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 32.3,
+        "variantMedianMs": 33,
+        "ratio": 1.022,
+        "deltaPct": 2.2,
+        "baselineMeanMs": 32.7,
+        "variantMeanMs": 33.96,
+        "aLoopMedians": [
+          31.8,
+          32.2,
+          33.1
+        ],
+        "bLoopMedians": [
+          36.3,
+          31.4,
+          32
+        ]
+      },
+      "logs": []
+    },
+    "param_envIntensity_x1.2": {
+      "id": "param_envIntensity_x1.2",
+      "desc": "all diamond envMapIntensity x1.2",
+      "cfg": {
+        "envIntensityScale": 1.2
+      },
+      "loadMs": 5590,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.7003,
+          "bright85": 47.777,
+          "bright92": 1.149,
+          "bright97": 0.519,
+          "clipped": 0.402,
+          "glints": 1543,
+          "glintEnergy": 378.4,
+          "hfEnergy": 14.258
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.5304,
+          "p50": 0.552,
+          "p90": 0.82,
+          "p99": 0.978,
+          "b85": 7.957,
+          "b90": 3.188,
+          "b95": 1.771,
+          "b98": 0.95,
+          "clipped": 1.048,
+          "chromaMean": 0.1834,
+          "chromaPx": 327175,
+          "satFirePct": 7.81,
+          "glints": 2796,
+          "coloredGlints": 76,
+          "glintEnergy": 631.6,
+          "hfEnergy": 41.574
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "1b982d3d",
+      "hashB": "dd4ec6e6",
+      "shaderChanged": null,
+      "screenshot": "/Diamond3d/bench/out/before/param_envIntensity_x1.2.png",
+      "diffVsRef": {
+        "meanAbsDiff": 3.5131,
+        "pctDiff4": 28.113,
+        "pctDiff16": 4.415,
+        "maxDiff": 189
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 512,
+        "mib": 60
+      },
+      "hashA2": "f44e2bac",
+      "visualNoise": {
+        "dMeanLumDelta": 0.0016,
+        "dFirePctDelta": -0.061,
+        "dGlintsDelta": 75,
+        "dChromaDelta": -0.0018
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          37.3,
+          37,
+          46.7
+        ],
+        "roundMedianMs": [
+          39.6,
+          37.1,
+          43
+        ],
+        "roundMeanMs": [
+          39.57,
+          37.84,
+          43.64
+        ],
+        "medianMs": 39.6,
+        "meanMs": 40.35,
+        "p95Ms": 47.4,
+        "total32Ms": [
+          1263.2,
+          1212.3,
+          1400.2
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          35.3,
+          43.2,
+          39
+        ],
+        "roundMedianMs": [
+          37.9,
+          38.1,
+          46.1
+        ],
+        "roundMeanMs": [
+          37.49,
+          38.34,
+          44.7
+        ],
+        "medianMs": 38.4,
+        "meanMs": 40.17,
+        "p95Ms": 48.3,
+        "total32Ms": [
+          1196.4,
+          1230.9,
+          1417.5
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 38.4,
+        "variantMedianMs": 39.6,
+        "ratio": 1.031,
+        "deltaPct": 3.1,
+        "baselineMeanMs": 40.17,
+        "variantMeanMs": 40.35,
+        "aLoopMedians": [
+          37.9,
+          38.1,
+          46.1
+        ],
+        "bLoopMedians": [
+          39.6,
+          37.1,
+          43
+        ]
+      },
+      "logs": []
+    },
+    "param_rayBounces_3": {
+      "id": "param_rayBounces_3",
+      "desc": "rayBounces 5 -> 3",
+      "cfg": {
+        "rayBounces": 3
+      },
+      "loadMs": 6719,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.6882,
+          "bright85": 47.408,
+          "bright92": 1.028,
+          "bright97": 0.451,
+          "clipped": 0.329,
+          "glints": 1352,
+          "glintEnergy": 355.7,
+          "hfEnergy": 13.721
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.4991,
+          "p50": 0.507,
+          "p90": 0.793,
+          "p99": 0.973,
+          "b85": 7.034,
+          "b90": 2.784,
+          "b95": 1.566,
+          "b98": 0.731,
+          "clipped": 0.854,
+          "chromaMean": 0.1815,
+          "chromaPx": 315085,
+          "satFirePct": 5.662,
+          "glints": 2370,
+          "coloredGlints": 58,
+          "glintEnergy": 573.3,
+          "hfEnergy": 42.684
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "f561a0b4",
+      "hashB": "209ccefd",
+      "shaderChanged": null,
+      "screenshot": "/Diamond3d/bench/out/before/param_rayBounces_3.png",
+      "diffVsRef": {
+        "meanAbsDiff": 3.4491,
+        "pctDiff4": 19.384,
+        "pctDiff16": 7.825,
+        "maxDiff": 224
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 512,
+        "mib": 60
+      },
+      "hashA2": "3c5cf8a7",
+      "visualNoise": {
+        "dMeanLumDelta": 0,
+        "dFirePctDelta": -0.014,
+        "dGlintsDelta": 33,
+        "dChromaDelta": -0.0004
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          32,
+          34.4,
+          32.4
+        ],
+        "roundMedianMs": [
+          31.8,
+          32.2,
+          31.9
+        ],
+        "roundMeanMs": [
+          31.81,
+          32.44,
+          31.67
+        ],
+        "medianMs": 31.9,
+        "meanMs": 31.97,
+        "p95Ms": 34.1,
+        "total32Ms": [
+          1017.8,
+          1040.3,
+          1013.4
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          31.9,
+          31.5,
+          34.6
+        ],
+        "roundMedianMs": [
+          33,
+          31.7,
+          31.7
+        ],
+        "roundMeanMs": [
+          33.69,
+          32.45,
+          31.97
+        ],
+        "medianMs": 32.2,
+        "meanMs": 32.7,
+        "p95Ms": 36.7,
+        "total32Ms": [
+          1074.7,
+          1037.7,
+          1025.7
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 32.2,
+        "variantMedianMs": 31.9,
+        "ratio": 0.991,
+        "deltaPct": -0.9,
+        "baselineMeanMs": 32.7,
+        "variantMeanMs": 31.97,
+        "aLoopMedians": [
+          33,
+          31.7,
+          31.7
+        ],
+        "bLoopMedians": [
+          31.8,
+          32.2,
+          31.9
+        ]
+      },
+      "logs": []
+    },
+    "param_rayBounces_8": {
+      "id": "param_rayBounces_8",
+      "desc": "rayBounces 5 -> 8",
+      "cfg": {
+        "rayBounces": 8
+      },
+      "loadMs": 5573,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.6895,
+          "bright85": 47.433,
+          "bright92": 1.05,
+          "bright97": 0.446,
+          "clipped": 0.378,
+          "glints": 1607,
+          "glintEnergy": 421.9,
+          "hfEnergy": 14.309
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.4992,
+          "p50": 0.507,
+          "p90": 0.799,
+          "p99": 0.973,
+          "b85": 7.21,
+          "b90": 2.865,
+          "b95": 1.57,
+          "b98": 0.703,
+          "clipped": 0.985,
+          "chromaMean": 0.1947,
+          "chromaPx": 316918,
+          "satFirePct": 8.933,
+          "glints": 2841,
+          "coloredGlints": 110,
+          "glintEnergy": 688.9,
+          "hfEnergy": 44.757
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "89f550bf",
+      "hashB": "e6f30d6c",
+      "shaderChanged": null,
+      "screenshot": "/Diamond3d/bench/out/before/param_rayBounces_8.png",
+      "diffVsRef": {
+        "meanAbsDiff": 2.2966,
+        "pctDiff4": 13.323,
+        "pctDiff16": 4.651,
+        "maxDiff": 243
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 512,
+        "mib": 60
+      },
+      "hashA2": "355e7a42",
+      "visualNoise": {
+        "dMeanLumDelta": 0.0001,
+        "dFirePctDelta": 0.038,
+        "dGlintsDelta": 54,
+        "dChromaDelta": 0
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          47.6,
+          31.8,
+          34.7
+        ],
+        "roundMedianMs": [
+          33.2,
+          31.3,
+          31.4
+        ],
+        "roundMeanMs": [
+          33.91,
+          31.43,
+          31.47
+        ],
+        "medianMs": 31.9,
+        "meanMs": 32.27,
+        "p95Ms": 36.4,
+        "total32Ms": [
+          1105.1,
+          1004.5,
+          1012.4
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          38,
+          32,
+          32.8
+        ],
+        "roundMedianMs": [
+          42.5,
+          31.7,
+          31.4
+        ],
+        "roundMeanMs": [
+          42.87,
+          32.94,
+          31.28
+        ],
+        "medianMs": 32.2,
+        "meanMs": 35.7,
+        "p95Ms": 46.3,
+        "total32Ms": [
+          1361.9,
+          1050.7,
+          1002.4
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 32.2,
+        "variantMedianMs": 31.9,
+        "ratio": 0.991,
+        "deltaPct": -0.9,
+        "baselineMeanMs": 35.7,
+        "variantMeanMs": 32.27,
+        "aLoopMedians": [
+          42.5,
+          31.7,
+          31.4
+        ],
+        "bLoopMedians": [
+          33.2,
+          31.3,
+          31.4
+        ]
+      },
+      "logs": []
+    },
+    "param_bloom_threshold_1.5": {
+      "id": "param_bloom_threshold_1.5",
+      "desc": "Bloom threshold 2.0 -> 1.5",
+      "cfg": {
+        "bloomThreshold": 1.5
+      },
+      "loadMs": 5650,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.6939,
+          "bright85": 47.499,
+          "bright92": 1.078,
+          "bright97": 0.465,
+          "clipped": 0.353,
+          "glints": 1447,
+          "glintEnergy": 363.7,
+          "hfEnergy": 13.717
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.5098,
+          "p50": 0.522,
+          "p90": 0.804,
+          "p99": 0.973,
+          "b85": 7.355,
+          "b90": 2.936,
+          "b95": 1.624,
+          "b98": 0.764,
+          "clipped": 0.918,
+          "chromaMean": 0.1903,
+          "chromaPx": 321256,
+          "satFirePct": 7.849,
+          "glints": 2499,
+          "coloredGlints": 69,
+          "glintEnergy": 585,
+          "hfEnergy": 41.85
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "ddc97c7b",
+      "hashB": "fc938513",
+      "shaderChanged": null,
+      "screenshot": "/Diamond3d/bench/out/before/param_bloom_threshold_1.5.png",
+      "diffVsRef": {
+        "meanAbsDiff": 1.7458,
+        "pctDiff4": 14.049,
+        "pctDiff16": 1.707,
+        "maxDiff": 209
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 512,
+        "mib": 60
+      },
+      "hashA2": "d0570ff4",
+      "visualNoise": {
+        "dMeanLumDelta": 0,
+        "dFirePctDelta": 0.015,
+        "dGlintsDelta": 49,
+        "dChromaDelta": 0.0001
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          31.6,
+          32,
+          31.9
+        ],
+        "roundMedianMs": [
+          31.5,
+          31.8,
+          31.7
+        ],
+        "roundMeanMs": [
+          31.56,
+          31.8,
+          33.21
+        ],
+        "medianMs": 31.7,
+        "meanMs": 32.19,
+        "p95Ms": 34.5,
+        "total32Ms": [
+          1009.2,
+          1018.5,
+          1059.8
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          31.6,
+          33.7,
+          31.6
+        ],
+        "roundMedianMs": [
+          31.4,
+          32,
+          31.9
+        ],
+        "roundMeanMs": [
+          31.46,
+          32.03,
+          32.47
+        ],
+        "medianMs": 31.8,
+        "meanMs": 31.98,
+        "p95Ms": 33.6,
+        "total32Ms": [
+          1006.5,
+          1027.5,
+          1037.4
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 31.8,
+        "variantMedianMs": 31.7,
+        "ratio": 0.997,
+        "deltaPct": -0.3,
+        "baselineMeanMs": 31.98,
+        "variantMeanMs": 32.19,
+        "aLoopMedians": [
+          31.4,
+          32,
+          31.9
+        ],
+        "bLoopMedians": [
+          31.5,
+          31.8,
+          31.7
+        ]
+      },
+      "logs": []
+    },
+    "param_bloom_intensity_0.8": {
+      "id": "param_bloom_intensity_0.8",
+      "desc": "Bloom intensity 0.5 -> 0.8",
+      "cfg": {
+        "bloomIntensity": 0.8
+      },
+      "loadMs": 5688,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.6962,
+          "bright85": 47.66,
+          "bright92": 1.126,
+          "bright97": 0.476,
+          "clipped": 0.379,
+          "glints": 1356,
+          "glintEnergy": 347.4,
+          "hfEnergy": 13.531
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.5156,
+          "p50": 0.53,
+          "p90": 0.812,
+          "p99": 0.973,
+          "b85": 7.751,
+          "b90": 3.166,
+          "b95": 1.661,
+          "b98": 0.794,
+          "clipped": 0.984,
+          "chromaMean": 0.1901,
+          "chromaPx": 323167,
+          "satFirePct": 7.749,
+          "glints": 2425,
+          "coloredGlints": 74,
+          "glintEnergy": 568.7,
+          "hfEnergy": 40.908
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "e41d862c",
+      "hashB": "529b4a17",
+      "shaderChanged": null,
+      "screenshot": "/Diamond3d/bench/out/before/param_bloom_intensity_0.8.png",
+      "diffVsRef": {
+        "meanAbsDiff": 2.36,
+        "pctDiff4": 19.296,
+        "pctDiff16": 4.046,
+        "maxDiff": 211
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 512,
+        "mib": 60
+      },
+      "hashA2": "72a3033b",
+      "visualNoise": {
+        "dMeanLumDelta": 0,
+        "dFirePctDelta": 0.016,
+        "dGlintsDelta": 44,
+        "dChromaDelta": 0.0001
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          33.1,
+          32.3,
+          31.5
+        ],
+        "roundMedianMs": [
+          31.7,
+          31.9,
+          31.3
+        ],
+        "roundMeanMs": [
+          32.95,
+          32.15,
+          32.18
+        ],
+        "medianMs": 31.7,
+        "meanMs": 32.43,
+        "p95Ms": 36.5,
+        "total32Ms": [
+          1052.6,
+          1028.4,
+          1027.8
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          32.7,
+          37.8,
+          32.5
+        ],
+        "roundMedianMs": [
+          31.5,
+          32,
+          32.3
+        ],
+        "roundMeanMs": [
+          31.88,
+          32.29,
+          32.63
+        ],
+        "medianMs": 32,
+        "meanMs": 32.27,
+        "p95Ms": 34.7,
+        "total32Ms": [
+          1021.2,
+          1040.9,
+          1043
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 32,
+        "variantMedianMs": 31.7,
+        "ratio": 0.991,
+        "deltaPct": -0.9,
+        "baselineMeanMs": 32.27,
+        "variantMeanMs": 32.43,
+        "aLoopMedians": [
+          31.5,
+          32,
+          32.3
+        ],
+        "bLoopMedians": [
+          31.7,
+          31.9,
+          31.3
+        ]
+      },
+      "logs": []
+    },
+    "param_capture_256": {
+      "id": "param_capture_256",
+      "desc": "normal capture cubemaps 512 -> 256",
+      "cfg": {
+        "captureRes": 256
+      },
+      "loadMs": 5957,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.69,
+          "bright85": 47.367,
+          "bright92": 1.041,
+          "bright97": 0.438,
+          "clipped": 0.36,
+          "glints": 1521,
+          "glintEnergy": 402.7,
+          "hfEnergy": 14.11
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.4996,
+          "p50": 0.509,
+          "p90": 0.796,
+          "p99": 0.972,
+          "b85": 7.039,
+          "b90": 2.797,
+          "b95": 1.559,
+          "b98": 0.709,
+          "clipped": 0.935,
+          "chromaMean": 0.1908,
+          "chromaPx": 316630,
+          "satFirePct": 8.124,
+          "glints": 2648,
+          "coloredGlints": 86,
+          "glintEnergy": 645.3,
+          "hfEnergy": 43.953
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "b4c817d4",
+      "hashB": "18822348",
+      "bakeMs": 29.7,
+      "shaderChanged": null,
+      "screenshot": "/Diamond3d/bench/out/before/param_capture_256.png",
+      "diffVsRef": {
+        "meanAbsDiff": 1.8286,
+        "pctDiff4": 13.143,
+        "pctDiff16": 3.433,
+        "maxDiff": 235
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 256,
+        "mib": 15
+      },
+      "hashA2": "778c9ace",
+      "visualNoise": {
+        "dMeanLumDelta": 0.0001,
+        "dFirePctDelta": 0.167,
+        "dGlintsDelta": 88,
+        "dChromaDelta": -0.0007
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          31.4,
+          31.7,
+          30.6
+        ],
+        "roundMedianMs": [
+          31.7,
+          31.2,
+          31.7
+        ],
+        "roundMeanMs": [
+          31.9,
+          31.26,
+          31.65
+        ],
+        "medianMs": 31.6,
+        "meanMs": 31.6,
+        "p95Ms": 33.3,
+        "total32Ms": [
+          1020.2,
+          1000.5,
+          1010.5
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          36.1,
+          33,
+          33.8
+        ],
+        "roundMedianMs": [
+          32,
+          31.7,
+          31.5
+        ],
+        "roundMeanMs": [
+          31.68,
+          32.32,
+          31.67
+        ],
+        "medianMs": 31.7,
+        "meanMs": 31.89,
+        "p95Ms": 33.6,
+        "total32Ms": [
+          1018.2,
+          1033.2,
+          1014.9
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 31.7,
+        "variantMedianMs": 31.6,
+        "ratio": 0.997,
+        "deltaPct": -0.3,
+        "baselineMeanMs": 31.89,
+        "variantMeanMs": 31.6,
+        "aLoopMedians": [
+          32,
+          31.7,
+          31.5
+        ],
+        "bLoopMedians": [
+          31.7,
+          31.2,
+          31.7
+        ]
+      },
+      "logs": []
+    },
+    "param_capture_128": {
+      "id": "param_capture_128",
+      "desc": "normal capture cubemaps 512 -> 128",
+      "cfg": {
+        "captureRes": 128
+      },
+      "loadMs": 7391,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.6897,
+          "bright85": 47.369,
+          "bright92": 1.043,
+          "bright97": 0.438,
+          "clipped": 0.357,
+          "glints": 1526,
+          "glintEnergy": 399.5,
+          "hfEnergy": 14.083
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.4998,
+          "p50": 0.509,
+          "p90": 0.796,
+          "p99": 0.972,
+          "b85": 7.056,
+          "b90": 2.802,
+          "b95": 1.563,
+          "b98": 0.713,
+          "clipped": 0.929,
+          "chromaMean": 0.1908,
+          "chromaPx": 316781,
+          "satFirePct": 8.162,
+          "glints": 2640,
+          "coloredGlints": 84,
+          "glintEnergy": 637.5,
+          "hfEnergy": 43.912
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "3dddc046",
+      "hashB": "936835f4",
+      "bakeMs": 24.3,
+      "shaderChanged": null,
+      "screenshot": "/Diamond3d/bench/out/before/param_capture_128.png",
+      "diffVsRef": {
+        "meanAbsDiff": 1.877,
+        "pctDiff4": 12.81,
+        "pctDiff16": 3.625,
+        "maxDiff": 235
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 128,
+        "mib": 3.75
+      },
+      "hashA2": "b8aaa26e",
+      "visualNoise": {
+        "dMeanLumDelta": 0.0001,
+        "dFirePctDelta": 0.16,
+        "dGlintsDelta": 95,
+        "dChromaDelta": -0.0008
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          31.6,
+          46,
+          36.7
+        ],
+        "roundMedianMs": [
+          32.5,
+          35.7,
+          36.5
+        ],
+        "roundMeanMs": [
+          32.55,
+          36.07,
+          36.58
+        ],
+        "medianMs": 35.5,
+        "meanMs": 35.07,
+        "p95Ms": 38.7,
+        "total32Ms": [
+          1039.3,
+          1166.5,
+          1173.2
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          29.9,
+          34.4,
+          35.9
+        ],
+        "roundMedianMs": [
+          30.8,
+          36.2,
+          35.3
+        ],
+        "roundMeanMs": [
+          30.91,
+          36.3,
+          35.43
+        ],
+        "medianMs": 34.7,
+        "meanMs": 34.21,
+        "p95Ms": 37.8,
+        "total32Ms": [
+          987.2,
+          1155.4,
+          1134.9
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 34.7,
+        "variantMedianMs": 35.5,
+        "ratio": 1.023,
+        "deltaPct": 2.3,
+        "baselineMeanMs": 34.21,
+        "variantMeanMs": 35.07,
+        "aLoopMedians": [
+          30.8,
+          36.2,
+          35.3
+        ],
+        "bLoopMedians": [
+          32.5,
+          35.7,
+          36.5
+        ]
+      },
+      "logs": []
+    },
+    "fix_f0_disp": {
+      "id": "fix_f0_disp",
+      "desc": "shader fix: f0 from refractiveIndex + dispersion R/B swap",
+      "cfg": {
+        "polish": {
+          "f0": true,
+          "dispSwap": true
+        }
+      },
+      "loadMs": 6231,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.6877,
+          "bright85": 47.204,
+          "bright92": 1.022,
+          "bright97": 0.428,
+          "clipped": 0.348,
+          "glints": 1563,
+          "glintEnergy": 410.7,
+          "hfEnergy": 14.077
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.4934,
+          "p50": 0.504,
+          "p90": 0.796,
+          "p99": 0.97,
+          "b85": 7.097,
+          "b90": 2.805,
+          "b95": 1.55,
+          "b98": 0.712,
+          "clipped": 0.904,
+          "chromaMean": 0.2021,
+          "chromaPx": 314149,
+          "satFirePct": 7.633,
+          "glints": 2675,
+          "coloredGlints": 70,
+          "glintEnergy": 651.4,
+          "hfEnergy": 44.852
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "7caa20f7",
+      "hashB": "e659bff6",
+      "shaderChanged": true,
+      "screenshot": "/Diamond3d/bench/out/before/fix_f0_disp.png",
+      "diffVsRef": {
+        "meanAbsDiff": 2.3471,
+        "pctDiff4": 21.88,
+        "pctDiff16": 4.361,
+        "maxDiff": 210
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 512,
+        "mib": 60
+      },
+      "hashA2": "7c5d3914",
+      "visualNoise": {
+        "dMeanLumDelta": 0.0005,
+        "dFirePctDelta": -0.096,
+        "dGlintsDelta": 40,
+        "dChromaDelta": -0.0004
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          32.1,
+          32.1,
+          32
+        ],
+        "roundMedianMs": [
+          31.4,
+          32.6,
+          32.3
+        ],
+        "roundMeanMs": [
+          31.42,
+          32.61,
+          33.21
+        ],
+        "medianMs": 32,
+        "meanMs": 32.42,
+        "p95Ms": 35,
+        "total32Ms": [
+          1004.6,
+          1043,
+          1062.9
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          31,
+          33.4,
+          33.3
+        ],
+        "roundMedianMs": [
+          31.3,
+          32.2,
+          32.1
+        ],
+        "roundMeanMs": [
+          32.39,
+          32.15,
+          32.09
+        ],
+        "medianMs": 31.7,
+        "meanMs": 32.21,
+        "p95Ms": 34.4,
+        "total32Ms": [
+          1034.4,
+          1028.8,
+          1027.8
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 31.7,
+        "variantMedianMs": 32,
+        "ratio": 1.009,
+        "deltaPct": 0.9,
+        "baselineMeanMs": 32.21,
+        "variantMeanMs": 32.42,
+        "aLoopMedians": [
+          31.3,
+          32.2,
+          32.1
+        ],
+        "bLoopMedians": [
+          31.4,
+          32.6,
+          32.3
+        ]
+      },
+      "logs": []
+    },
+    "fix_boost": {
+      "id": "fix_boost",
+      "desc": "shader fix: boostFactors not compounded per bounce",
+      "cfg": {
+        "polish": {
+          "boostFix": true
+        }
+      },
+      "loadMs": 5903,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.6894,
+          "bright85": 47.39,
+          "bright92": 1.029,
+          "bright97": 0.441,
+          "clipped": 0.337,
+          "glints": 1533,
+          "glintEnergy": 400.8,
+          "hfEnergy": 14.05
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.4992,
+          "p50": 0.508,
+          "p90": 0.796,
+          "p99": 0.972,
+          "b85": 7.073,
+          "b90": 2.807,
+          "b95": 1.549,
+          "b98": 0.704,
+          "clipped": 0.873,
+          "chromaMean": 0.1893,
+          "chromaPx": 316419,
+          "satFirePct": 7.594,
+          "glints": 2610,
+          "coloredGlints": 74,
+          "glintEnergy": 631.4,
+          "hfEnergy": 43.793
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "d3a11d3c",
+      "hashB": "52d23ef2",
+      "shaderChanged": true,
+      "screenshot": "/Diamond3d/bench/out/before/fix_boost.png",
+      "diffVsRef": {
+        "meanAbsDiff": 0.8926,
+        "pctDiff4": 5.425,
+        "pctDiff16": 1.129,
+        "maxDiff": 207
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 512,
+        "mib": 60
+      },
+      "hashA2": "a721b5a0",
+      "visualNoise": {
+        "dMeanLumDelta": 0,
+        "dFirePctDelta": -0.003,
+        "dGlintsDelta": 41,
+        "dChromaDelta": -0.0003
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          33.6,
+          31.2,
+          36.6
+        ],
+        "roundMedianMs": [
+          31.9,
+          32.3,
+          33.8
+        ],
+        "roundMeanMs": [
+          32.4,
+          32.54,
+          33.66
+        ],
+        "medianMs": 32.6,
+        "meanMs": 32.87,
+        "p95Ms": 36,
+        "total32Ms": [
+          1037,
+          1037.3,
+          1077.9
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          29.7,
+          32.3,
+          34.9
+        ],
+        "roundMedianMs": [
+          31.3,
+          32.2,
+          31.6
+        ],
+        "roundMeanMs": [
+          31.58,
+          32.87,
+          31.81
+        ],
+        "medianMs": 31.7,
+        "meanMs": 32.09,
+        "p95Ms": 34.4,
+        "total32Ms": [
+          1006.8,
+          1049.1,
+          1021.6
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 31.7,
+        "variantMedianMs": 32.6,
+        "ratio": 1.028,
+        "deltaPct": 2.8,
+        "baselineMeanMs": 32.09,
+        "variantMeanMs": 32.87,
+        "aLoopMedians": [
+          31.3,
+          32.2,
+          31.6
+        ],
+        "bLoopMedians": [
+          31.9,
+          32.3,
+          33.8
+        ]
+      },
+      "logs": []
+    },
+    "fix_all": {
+      "id": "fix_all",
+      "desc": "all shader fixes combined",
+      "cfg": {
+        "polish": {
+          "f0": true,
+          "dispSwap": true,
+          "boostFix": true
+        }
+      },
+      "loadMs": 7219,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.6874,
+          "bright85": 47.389,
+          "bright92": 1.021,
+          "bright97": 0.427,
+          "clipped": 0.343,
+          "glints": 1573,
+          "glintEnergy": 416.4,
+          "hfEnergy": 14.068
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.4928,
+          "p50": 0.503,
+          "p90": 0.796,
+          "p99": 0.97,
+          "b85": 7.078,
+          "b90": 2.797,
+          "b95": 1.542,
+          "b98": 0.712,
+          "clipped": 0.889,
+          "chromaMean": 0.1996,
+          "chromaPx": 313513,
+          "satFirePct": 7.229,
+          "glints": 2672,
+          "coloredGlints": 71,
+          "glintEnergy": 652.8,
+          "hfEnergy": 44.877
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "4b5f2820",
+      "hashB": "66a977c8",
+      "shaderChanged": true,
+      "screenshot": "/Diamond3d/bench/out/before/fix_all.png",
+      "diffVsRef": {
+        "meanAbsDiff": 2.2142,
+        "pctDiff4": 20.819,
+        "pctDiff16": 4.079,
+        "maxDiff": 210
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 512,
+        "mib": 60
+      },
+      "hashA2": "e0749987",
+      "visualNoise": {
+        "dMeanLumDelta": 0.0003,
+        "dFirePctDelta": -0.056,
+        "dGlintsDelta": 35,
+        "dChromaDelta": -0.0004
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          33.1,
+          33.9,
+          33.7
+        ],
+        "roundMedianMs": [
+          32,
+          32.3,
+          31.9
+        ],
+        "roundMeanMs": [
+          32.59,
+          33.64,
+          32.65
+        ],
+        "medianMs": 31.9,
+        "meanMs": 32.96,
+        "p95Ms": 38.7,
+        "total32Ms": [
+          1044.1,
+          1075.8,
+          1046.9
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          32.2,
+          32.3,
+          40.7
+        ],
+        "roundMedianMs": [
+          32.8,
+          31.3,
+          35.5
+        ],
+        "roundMeanMs": [
+          32.94,
+          31.4,
+          35.61
+        ],
+        "medianMs": 33,
+        "meanMs": 33.32,
+        "p95Ms": 37.5,
+        "total32Ms": [
+          1052.5,
+          1010.9,
+          1144.4
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 33,
+        "variantMedianMs": 31.9,
+        "ratio": 0.967,
+        "deltaPct": -3.3,
+        "baselineMeanMs": 33.32,
+        "variantMeanMs": 32.96,
+        "aLoopMedians": [
+          32.8,
+          31.3,
+          35.5
+        ],
+        "bLoopMedians": [
+          32,
+          32.3,
+          31.9
+        ]
+      },
+      "logs": []
+    },
+    "candidate": {
+      "id": "candidate",
+      "desc": "f0+dispSwap+boostFix + dispersion x2 + capture 256",
+      "cfg": {
+        "polish": {
+          "f0": true,
+          "dispSwap": true,
+          "boostFix": true
+        },
+        "captureRes": 256,
+        "dispScale": 2
+      },
+      "loadMs": 6093,
+      "loaded": true,
+      "stats": {
+        "whole": {
+          "meanLum": 0.6871,
+          "bright85": 47.378,
+          "bright92": 1.041,
+          "bright97": 0.417,
+          "clipped": 0.379,
+          "glints": 1580,
+          "glintEnergy": 415.7,
+          "hfEnergy": 14.094
+        },
+        "diamond": {
+          "px": 384598,
+          "coverPct": 37.56,
+          "meanLum": 0.4929,
+          "p50": 0.505,
+          "p90": 0.796,
+          "p99": 0.97,
+          "b85": 7.028,
+          "b90": 2.777,
+          "b95": 1.531,
+          "b98": 0.698,
+          "clipped": 0.985,
+          "chromaMean": 0.2008,
+          "chromaPx": 313287,
+          "satFirePct": 7.828,
+          "glints": 2691,
+          "coloredGlints": 106,
+          "glintEnergy": 654.6,
+          "hfEnergy": 44.947
+        }
+      },
+      "canvas": [
+        1280,
+        800
+      ],
+      "hashA1": "de3da65f",
+      "hashB": "f2ae58cf",
+      "bakeMs": 31.6,
+      "shaderChanged": true,
+      "screenshot": "/Diamond3d/bench/out/before/candidate.png",
+      "diffVsRef": {
+        "meanAbsDiff": 2.9813,
+        "pctDiff4": 23.897,
+        "pctDiff16": 6.675,
+        "maxDiff": 236
+      },
+      "captureMaps": {
+        "count": 5,
+        "res": 256,
+        "mib": 15
+      },
+      "hashA2": "a4b69dd",
+      "visualNoise": {
+        "dMeanLumDelta": 0.0001,
+        "dFirePctDelta": 0.104,
+        "dGlintsDelta": 68,
+        "dChromaDelta": -0.0009
+      },
+      "times": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          31.1,
+          32.6,
+          34.2
+        ],
+        "roundMedianMs": [
+          31.6,
+          32.1,
+          31.2
+        ],
+        "roundMeanMs": [
+          31.81,
+          31.91,
+          31.45
+        ],
+        "medianMs": 31.6,
+        "meanMs": 31.72,
+        "p95Ms": 33.8,
+        "total32Ms": [
+          1016.3,
+          1021,
+          1008.9
+        ]
+      },
+      "timesBaseline": {
+        "framesPerRound": [
+          32,
+          32,
+          32
+        ],
+        "firstMs": [
+          30.7,
+          32,
+          31.8
+        ],
+        "roundMedianMs": [
+          31.5,
+          31.3,
+          31.8
+        ],
+        "roundMeanMs": [
+          31.32,
+          32.15,
+          31.79
+        ],
+        "medianMs": 31.5,
+        "meanMs": 31.75,
+        "p95Ms": 33.6,
+        "total32Ms": [
+          1001.4,
+          1027.6,
+          1017.7
+        ]
+      },
+      "frames": {
+        "a": [
+          32,
+          32,
+          32
+        ],
+        "b": [
+          32,
+          32,
+          32
+        ]
+      },
+      "perf": {
+        "baselineMedianMs": 31.5,
+        "variantMedianMs": 31.6,
+        "ratio": 1.003,
+        "deltaPct": 0.3,
+        "baselineMeanMs": 31.75,
+        "variantMeanMs": 31.72,
+        "aLoopMedians": [
+          31.5,
+          31.3,
+          31.8
+        ],
+        "bLoopMedians": [
+          31.6,
+          32.1,
+          31.2
+        ]
+      },
+      "logs": []
+    }
+  },
+  "finishedAt": "2026-12-24T03:04:38.595Z"
+}

@@ -1,0 +1,171 @@
+# 05 — 闪亮钻石效果优化与基准记录
+
+- 基线提交：`0a6364d`（main）
+- 日期：2026-12-24
+- 相关代码：`app/sparkle-polish.mjs`（新增）、`app/index.html`（+4 行接入）
+- 基准工具与原始数据：`bench/`（`run-bench.mjs`、`summarize.mjs`、`README.md`、`RESULTS.md`、`out/`）
+
+## 1. 目标与结论摘要
+
+围绕「钻石闪亮 / 火彩」在**不改 bundle、不改 `modules/` 只读切片、不改 GLB** 的前提下，做了一轮
+「基准测量 → 改动 → 对比 → 记录」：
+
+1. 修正 `diamond_frag` 的三处近似问题（f0 硬编码 2.4、色散 R/B 方向反了、`boostFactors` 在弹射循环里指数叠加）。
+2. 按宝石种类写入 IOR / 色散物理预设（金刚石、刚玉、石英、橄榄石、黝帘石），把 15 个误命名为
+   `diamond-blue` 的粉色材质拆为 `diamond-pink`，给所有彩色宝石补上真实色散（原先全部为 0）。
+3. 为低 IOR 宝石增加两项**美术补偿**（反射亮度按新旧 F0 换算、体色吸收按种类倍率放大），避免彩宝发白发灰。
+4. 法线捕获立方体贴图默认保持 512（曾尝试 512→256 省显存，但导致钻石内部块状/锯齿伪影，已回退为 0=保持 512）。
+5. 基准结果（同掩码 1280×800）：相对原版，**彩色闪点 +52.2%**、整体彩度持平（0.1914→0.1913）、
+   亮度 −1.7%、饱和火彩占比 −18.2%（低 IOR 物理化后内部弹射减少的预期结果）、高频细节持平；每帧
+   shader 成本无变化（仅 uniform 数值变化）。
+
+## 2. 最终生效改动
+
+### 2.1 `app/sparkle-polish.mjs`（运行时注入，加载 GLB 后调用一次）
+
+通过 `MaterialExtender` / `DiamondPlugin` 公共 API 完成：
+
+| # | 改动 | 说明 | 开关（URL 查询参数） |
+|---|---|---|---|
+| 1 | f0 跟随 IOR | `float f0=(2.4-n1)/(2.4+n1)` 3 处替换为 `(refractiveIndex-n1)/(refractiveIndex+n1)`；菲涅尔反射与各向同性透射/反射因子随材质 IOR 变化 | `f0=0` 关闭 |
+| 2 | 色散方向修正 | 原 `+rIndexDelta` 赋给 R、`-rIndexDelta` 赋给 B（蓝光 IOR 更高等，应相反）；交换为 R←−delta、B←+delta | `dispersionSwap=0` 关闭 |
+| 3 | boost 叠加修正 | `attenuationFactor*=brdfReflected*boostFactors` 改为 `attenuationFactor*=brdfReflected`；`boostFactors` 只在出射输出乘一次，不再随弹射次数指数漂移 | `boostFix=0` 关闭 |
+| 4 | 宝石种类物理预设 | 按材质名 + 体色归类，写入 IOR 与 dispersion（±，总跨度 2×） | `species=0` 关闭 |
+| 5 | 粉色材质拆分 | `diamond-blue` 23 个材质中 `color.r > 1.05*color.b` 的 15 个粉色材质运行时时改名为 `diamond-pink`（原 8 个蓝色保留 `diamond-blue`）；原名称记录在 `material.userData.__sparkleOriginalName` | `splitPink=0` 关闭 |
+| 6 | 美术补偿 | `reflectivity *= F0(oldIor)/F0(newIor)`；`absorptionFactor *= 种类倍率`（sapphire 1.8 / amethyst 1.8 / peridot 2.0 / tanzanite 1.6 / diamond 1.0） | `reflMatch=0` / `absComp=0` 关闭 |
+| 7 | 可选色散增强 | 在物理预设上再乘 `dispersionBoost`，默认 1（物理值） | `dispersionBoost=1.2` 等 |
+| 8 | 捕获图分辨率 | 默认 `captureRes=0` 保持 GLB 自带 512；可手动设 256/128 压显存但会产生内部块状锯齿 | `captureRes=256` |
+
+宝石种类预设（66 个材质全部覆盖）：
+
+| 种类（runtime 归类） | 材质数 | 原 IOR / dispersion | 新 IOR / dispersion | 物理参考 |
+|---|---|---|---|---|
+| `diamond`(5) + `diamond-blue`(8) + `diamond-pink`(15) | 28 | 1.96–2.6 / 0–0.013（`diamond-blue`=2.6/0.013） | **2.417 / 0.022**（总 0.044 = B–G 色散） | 金刚石 n≈2.417（589 nm），B–G 色散≈0.044；彩钻颜色来自杂质/晶格吸收，与 IOR 无关 |
+| `sapphire-pink` | 13 | 2.4 / 0 | **1.77 / 0.009**（总 0.018） | 刚玉 n≈1.76–1.77，双折射 0.008，色散≈0.018 |
+| `amethist` | 6 | 2.22 / 0 | **1.55 / 0.0065**（总 0.013） | 石英 n≈1.54–1.55，双折射 0.009，色散≈0.013 |
+| `peridot` | 7 | 2.65 / 0 | **1.67 / 0.010**（总 0.020） | 橄榄石 n≈1.65–1.69，双折射 0.036，色散≈0.020 |
+| `tansanit` | 12 | 1.91 / 0 | **1.695 / 0.0095**（总 0.019） | 黝帘石 n≈1.69–1.70，双折射≈0.009，色散≈0.019，多色性 |
+
+运行后材质名快照：`diamond×289, diamond-pink×15, diamond-blue×8, sapphire-pink×13, tansanit×12, peridot×7, amethist×6`。
+注意：`diamond` 名下的 5 个材质体色含蓝/青/粉/红/白；颜色物理上由各自 `color` 在 Beer-Lambert 体吸收中决定。
+
+### 2.2 `app/index.html`
+
+```js
+import { installSparklePolish } from './sparkle-polish.mjs';
+...
+await viewer.load('../assets/collibriring.glb');
+installSparklePolish(viewer); // 默认启用全部优化
+```
+
+### 2.3 未改动的部分
+
+- `Diamond3d/modules/**`、`app/viewer-readable.mjs`、`assets/collibriring.glb`、`runtime/**` 均未修改，保持原样。
+- 原先的 `bench/out/after-v1` 记录对应中间版本（shader 修正 + dispersion×2 + capture 256），仅作历史保留。
+
+## 3. 基准测试与对比记录
+
+### 3.1 方法（详见 `bench/README.md`）
+
+- 测试机：Chrome headless（Playwright）+ ANGLE D3D11 + NVIDIA MX550，1280×800，固定默认视角、隐藏 UI、暂停应用 rAF。
+- **视觉采集**：完整管线（SSR/SSAO/TAA/Progressive/Bloom/ACES），先 3 轮 ×32 帧预热冲洗时域历史，再采集第 4 轮 32 帧；`gl.readPixels` 统计 + Playwright 截图逐像素 diff；钻戒钻石区域由掩码 `bench/out/before/diamond-mask.png`（覆盖约 37.6% 像素）限定。同状态重复噪声：`meanLum ≤0.0005`、`satFire ≤0.10pp`、`chroma ≤0.0009`、`glints ±~2%`。
+- **性能采集**：同页交替 `A,B,A,B,A,B` 各 32 帧（每轮丢前 2 帧，取 3 轮 90 帧中位数），用 `variant/baseline` 比值抵消共享 GPU 负载/降频漂移。
+- 指标定义：`chromaMean`（彩度）、`satFirePct`（彩色火彩亮斑像素占比）、`glints`（3×3 局部亮度极大值且对比 ≥0.10 的闪点数）、`coloredGlints`（其中彩度 >0.18 的数量）、`glintEnergy`（闪点强度之和）、`hfEnergy`（高频细节）、`diffVsRef`（与 before 基线截图的逐像素平均绝对差，0–255）。
+
+### 3.2 基线快照（before）
+
+- 场景：1186 mesh；350 个钻石节点共用 5 个几何体、66 个 `DiamondMaterial`；法线捕获图 5 张共享 512×512×6×RGBA16F = **60 MiB**。
+- 管线：RGBM16 HDR（max 16）、Progressive 32 帧 + TAA(0.88/0.97)、Bloom(threshold 2 / intensity 0.5 / iterations 4 / radius 0.6)、ACES、SSR(16 步)、SSAO(0.25)、SSBevel；ChromaticAberration 关闭。
+- 材质分布（原 GLB）：`rayBounces=5`×66；`dispersion` 0×39 / 0.013×23 / 0.012×2 / 0.0098×1 / 0.0087×1；`refractiveIndex` 2.6×24 / 2.4×14 / 1.91×12 / 2.65×7 / 2.22×6 / 2.17×2 / 1.96×1；`boostFactors` 有美术手调值（含 1 个负值 `(-0.3,1,1)`）。
+- 基线钻石区域：`meanLum=0.4996, p99=0.972, b90=2.811%, b95=1.558%, clipped=0.886%, chroma=0.1914, satFire=7.953%, glints=2602, coloredGlints=69, glintEnergy=631.1, hf=43.767`。
+
+### 3.3 Before 参数扫描（单变体 vs 同页基线，完整表见 `bench/RESULTS.md §2`）
+
+| 变体 | 性能 ratio | dMean | chroma | fire% | glints | coloredGlints | glintE | 结论 |
+|---|---|---|---|---|---|---|---|---|
+| baseline | 1.019 | 0.4996 | 0.1914 | 7.953 | 2602 | 69 | 631.1 | 噪声基准 |
+| dispersion×2 | 1.022 | 0.4995 | 0.1932 | 8.316 (+4.6%) | 2563 | 95 (+37.7%) | 625.7 | 零成本火彩增强（后被物理预设替代） |
+| envIntensity×1.2 | 1.031 | 0.5304 (+6.2%) | 0.1834 (−4.2%) | 7.810 | 2796 | 76 | 631.6 | 不采用：过曝 +18%、彩度下降 |
+| rayBounces 3 / 8 | 0.991 / 0.991 | 0.4991 / 0.4992 | 0.1815 / 0.1947 | 5.662 / 8.933 | 2370 / 2841 | 58 / 110 | 573.3 / 688.9 | 保持 5；8 可作高画质开关 |
+| bloom threshold 1.5 / intensity 0.8 | 0.997 / 0.991 | 0.5098 / 0.5156 | 0.1903 / 0.1901 | 7.849 / 7.749 | 2499 / 2425 | 69 / 74 | 585.0 / 568.7 | 不采用：光晕融合独立闪点，高频下降 |
+| capture 256 / 128 | 0.997 / 1.023 | 0.4996 / 0.4998 | 0.1908 / 0.1908 | 8.124 / 8.162 | 2648 / 2640 | 86 / 84 | 645.3 / 637.5 | 显存 60→15/3.75 MiB；256 曾采用，后因锯齿回退 |
+| fix_f0_disp | 1.009 | 0.4934 | 0.2021 (+5.6%) | 7.633 | 2675 | 70 | 651.4 | 采用 |
+| fix_boost | 1.028 | 0.4992 | 0.1893 | 7.594 | 2610 | 74 | 631.4 | 采用 |
+| fix_all | 0.967 | 0.4928 | 0.1996 | 7.229 | 2672 | 71 | 652.8 | 三项修正合并 |
+| candidate（+disp×2+capture256） | 1.003 | 0.4929 | 0.2008 | 7.828 | 2691 | 106 | 654.6 | 中间版组合 |
+
+### 3.4 中间版 after-v1（已存档于 `bench/out/after-v1`）
+
+- 改动：f0 / 色散方向 / boost 修正 + dispersion×2 + capture 256。
+- 结果：`chroma 0.2021 (+5.6%)`、`glints 2706 (+4.0%)`、`coloredGlints 112 (+62.3%)`、`glintEnergy 657.8 (+4.2%)`、`hf 44.823 (+2.4%)`、`dMean 0.4920 (−1.5%)`；显存 15 MiB；性能 ratio 0.979（−2.1%，噪声内）。
+- **问题**：capture 256 在页面肉眼验收中出现钻石内部块状/锯齿，裁剪放大对比（512/256/128）确认：128 严重、256 已有切面亮斑错位、512 干净 → `captureRes` 默认回退 0（保持 512，显存回到 60 MiB，详见 `bench/RESULTS.md §6`）。
+
+### 3.5 最终版 after（物理预设 + 粉色拆分 + 补偿，`bench/out/after`）
+
+| 指标（钻石掩码） | before 原版 | **after 最终版** | Δ | 对照 `?sparkle=0` | 对照 `?species=0`（仅 shader 修正） | 对照 `?reflMatch=0&absComp=0`（无补偿） |
+|---|---|---|---|---|---|---|
+| `meanLum` | 0.4996 | 0.4910 | −1.7% | 0.4996 | 0.4920 | 0.4998 |
+| `chromaMean` | 0.1914 | 0.1913 | −0.05% | 0.1914 | **0.2008** | 0.1814 |
+| `satFirePct` | 7.953% | 6.509% | −18.2% | 7.951% | 7.165% | 7.254% |
+| `glints` | 2602 | 2540 | −2.4% | 2596 | 2666 | 2547 |
+| `coloredGlints` | 69 | **105** | **+52.2%** | 71 | 73 | 106 |
+| `glintEnergy` | 631.1 | 610.7 | −3.2% | 629.9 | 650.4 | 610.3 |
+| `hfEnergy` | 43.767 | 43.798 | +0.1% | 43.747 | 44.752 | 43.057 |
+| `b90` / `b95` / `clipped` | 2.811 / 1.558 / 0.886 | 2.806 / 1.484 / 0.886 | — | 2.814 / 1.558 / 0.888 | 2.787 / 1.539 / 0.893 | 2.827 / 1.489 / 0.905 |
+| 截图 diff vs before（meanAbs / >4 / >16） | — | **7.118 / 29.69% / 17.04%** | — | 0.704 / 4.40% / 1.04% | 2.431 / 22.19% / 4.43% | 6.575 / 28.71% / 16.07% |
+| 每帧性能（同页 A/B 交替 ratio） | — | 0.983（−1.7%，no-op 自检噪声 ±2%） | 无变化 | 1.011 | 1.002 | 0.998 |
+| 法线捕获图显存 | 60 MiB（512²） | 60 MiB（512²，默认保持） | 无锯齿 | — | — | — |
+
+**解读**
+
+- 按种类物理化（after vs `species=0`）：整体亮度基本不变（−0.2%），彩度 −4.7%，饱和火彩 −9.1%，闪点 −4.7%，闪点能量 −6.1%，**彩色闪点 +43.8%**。降 IOR 后全反射临界角变大、内部弹射与菲涅尔再反射减少（物理正确），画面略「静」但彩宝有真实色散。
+- 美术补偿有效：对比无补偿组，彩度 0.1814→0.1913（+5.5%），亮度 −1.8%，闪点/闪点能量基本不变。
+- 性能：仅改 uniform 数值，shader/pass/指令数不变，无新增编译；交替自测 ratio 0.983（噪声内），每帧成本与 before 相同。
+- 观感截图：`bench/out/after/baseline.png`（最终版）、`species_off.png`、`species_nocomp.png`、`sparkle_off.png`；局部 2× 裁剪 `bench/out/after/crops/`（`baseline-blue/red.png`、`species_off-blue/red.png`）。
+
+## 4. 运行时开关
+
+| URL 参数 | 作用 |
+|---|---|
+| `?sparkle=0` | 全部关闭（回到原版） |
+| `?species=0&splitPink=0` | 关闭种类物理预设与粉色拆分（保留 f0/色散方向/boost 修正） |
+| `?reflMatch=0` / `?absComp=0` | 关闭反射亮度补偿 / 体色吸收补偿 |
+| `?f0=0` / `?dispersionSwap=0` / `?boostFix=0` | 关闭对应 shader 修正 |
+| `?dispersionBoost=1.2` | 在物理预设上再放大色散火彩 |
+| `?captureRes=256` | 捕获图降到 256（显存 15 MiB，已知有内部块状锯齿） |
+
+## 5. 复现
+
+```powershell
+cd D:\gitProject\demo\Diamond3d
+node scripts/serve.mjs                 # http://localhost:5590/Diamond3d/app/
+# 基准
+node bench/run-bench.mjs --stage=before
+node bench/run-bench.mjs --stage=after --variants=baseline,species_off,species_nocomp,sparkle_off ^
+  --ref-url=/Diamond3d/bench/out/before/baseline.png ^
+  --mask-url=/Diamond3d/bench/out/before/diamond-mask.png
+node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.json
+```
+
+## 6. 文件清单
+
+| 文件 | 说明 |
+|---|---|
+| `Diamond3d/app/sparkle-polish.mjs` | 新增：运行时优化模块（shader 修正 + 种类预设 + 粉色拆分 + 美术补偿 + 可选捕获图重烘焙） |
+| `Diamond3d/app/index.html` | 修改（+4 行）：引入 `installSparklePolish` 并在 `viewer.load()` 后调用 |
+| `Diamond3d/bench/run-bench.mjs` | 新增：基准脚本（视觉/性能/diff，含 URL 变体对照） |
+| `Diamond3d/bench/summarize.mjs` | 新增：结果汇总表格输出 |
+| `Diamond3d/bench/README.md` | 新增：测试方法、指标定义、变体说明、复现 |
+| `Diamond3d/bench/RESULTS.md` | 新增：before / after-v1 / after 完整记录与参数扫描 |
+| `Diamond3d/bench/out/**` | 新增：原始 `results.json`、基线/变体截图、钻石掩码、2× 裁剪图（约 20 MiB） |
+| `Diamond3d/report/05-SPARKLE-OPTIMIZATION.md` | 本文档：改动整理与基准结论 |
+| `Diamond3d/README.md` | 修改：增加「闪亮效果优化」入口说明 |
+
+## 7. 已知限制与后续建议
+
+- **双折射 / 多色性未模拟**：当前 shader 每材质单标量 IOR + 出射三通道色散；蓝宝/紫晶/橄榄/坦桑的双折射（光线加倍/彩虹重影）与坦桑多色性（蓝/紫/粉随视角变化）只有真实 IOR/色散近似，可后续用双通道光线或视角混色近似。
+- **体吸收为单 RGB tint**：`color` 在 Beer-Lambert `exp(-r*(1-color))` 中同时决定色相与饱和度，不是真实吸收光谱；蓝钻/粉钻/蓝宝等目前用美术给定的体色。
+- **美术参数仍保留**：`reflectivity`、`absorptionFactor`（含补偿倍率）、`boostFactors`、`gammaFactor` 是非物理调色参数；如要更纯粹物理可逐步清理，但观感会明显变化。
+- **观感差异**：物理 IOR 下调后彩色宝石整体比原版略「静」（火彩占比 −18.2%），这是全反射减少的真实结果；如想找回更炸的火彩可尝试 `?dispersionBoost=1.2` 或调高 `sparkle-polish` 中 `SPARKLE_SPECIES_ABSORPTION_COMP` / 为特定种类增加 boost 补偿后重新 bench。
+- **captureRes=256/128 不推荐**：内部块状锯齿已确认由低分辨率法线捕获立方体贴图 + 法线/距离边界线性过滤导致；默认保持 512（60 MiB，5 张共享图）。
+- **后续候选**：`rayBounces=8`（before 扫描：fire +12.3%、glints +9.2%，性能噪声内，移动端风险待评估）、恢复钻石专用环境 HDR / env2/env3 差异化、钻石专属星芒/glint pass、350 节点实例化合并（66 组）、`onBeforeRender` 复用 Euler 减少 GC。

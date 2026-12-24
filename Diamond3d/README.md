@@ -52,6 +52,21 @@ GBuffer → SSR / SSAO → RenderPass2 → Progressive(TAA) → Bloom → Combin
 - `rgbm-16` 颜色空间编解码
 - 背景颜色走渲染管线（tonemapping/编码）
 
+## 闪亮效果优化（2026-12）
+
+运行时优化脚本 `app/sparkle-polish.mjs`（不改 bundle / GLB）：
+
+- 修正 `f0` 随材质 IOR、色散 R/B 方向、`boostFactors` 多弹射叠加
+- 按宝石种类的 IOR / 色散物理预设（钻石 / 粉蓝宝 / 紫晶 / 橄榄石 / 坦桑石），15 个误命名的粉色材质拆为 `diamond-pink`
+- 低 IOR 彩宝的反射亮度与体色吸收美术补偿；法线捕获图保持 512（降到 256 会出现内部块状锯齿）
+
+URL 开关：`?sparkle=0` 全关；`?species=0&splitPink=0` 仅保留 shader 修正；`?reflMatch=0` / `?absComp=0` 关闭补偿；`?dispersionBoost=1.2` 增强火彩。
+
+详细改动、基准方法与 before/after 数据：
+
+- [`report/05-SPARKLE-OPTIMIZATION.md`](report/05-SPARKLE-OPTIMIZATION.md) —— 改动整理与结论
+- [`bench/README.md`](bench/README.md) · [`bench/RESULTS.md`](bench/RESULTS.md) —— 可复现基准与全部参数扫描 / 对比记录
+
 ## 工程结构
 
 ```

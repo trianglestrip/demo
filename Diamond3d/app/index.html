@@ -68,6 +68,7 @@
     import { ViewerApp, addBasePlugins, DiamondPlugin,
       TweakpaneUiPlugin, RendererUiPlugin, PickingPlugin,
       HierarchyUiPlugin, MaterialConfiguratorPlugin } from './viewer-readable.mjs';
+    import { installSparklePolish } from './sparkle-polish.mjs';
 
     const canvas = document.createElement('canvas');
     canvas.id = 'canvas';
@@ -95,6 +96,10 @@
     }
     viewer.scene.backgroundColor = null;
     await viewer.load('../assets/collibriring.glb');
+    // 钻石闪亮效果的运行时优化：f0 随 IOR / 色散方向 / boost 叠加修正 / 按宝石种类的 IOR+色散物理预设 /
+    // 把误命名为 diamond-blue 的 15 个粉色材质拆为 diamond-pink；捕获图保持 512 避免内部锯齿
+    // 可用 ?sparkle=0 关闭，或 ?species=0&splitPink=0&f0=0&dispersionSwap=0&boostFix=0&captureRes=256 逐项 A/B
+    installSparklePolish(viewer);
 
     // 默认展开 Configuration 根面板（让各插件面板与材质参数可见），
     // 之后各 folder 折叠状态由用户控制，选中 mesh 只展开材质参数
