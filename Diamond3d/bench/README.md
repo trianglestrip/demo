@@ -17,6 +17,8 @@ node bench/run-bench.mjs --stage=after --variants=baseline,sparkle_off ^
 node bench/run-bench.mjs --stage=try --variants=baseline,fix_all --cycles=3
 # 效果迭代多视图截图（4 个固定视角 × 5 轮配置，输出到 bench/out/effect/）
 node bench/run-views.mjs
+# AO 对比（同页切换 SA / GTAO / off，输出截图、裁剪、差异拼图与帧时到 bench/out/ao/）
+node bench/run-ao.mjs
 # 控制台汇总
 node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.json
 ```

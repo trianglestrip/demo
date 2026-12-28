@@ -71,6 +71,7 @@
     import { installSparklePolish } from './sparkle-polish.mjs';
     import { installSparklePerf } from './sparkle-perf.mjs';
     import { installSparkleEffects } from './sparkle-effects.mjs';
+    import { installSparkleAO } from './sparkle-ao.mjs';
 
     const canvas = document.createElement('canvas');
     canvas.id = 'canvas';
@@ -107,6 +108,8 @@
     installSparklePerf(viewer);
     // 效果增强：rayBounces 8 / 色散 ×1.25 / 逐材质 env 旋转差 / 钻石专属星芒 glint（?fx=0 全关）
     installSparkleEffects(viewer);
+    // AO 优化：GTAO 风格 horizon-based AO 替换原螺旋 SAO（?ao=gtao|sa|off）
+    installSparkleAO(viewer);
 
     // 默认展开 Configuration 根面板（让各插件面板与材质参数可见），
     // 之后各 folder 折叠状态由用户控制，选中 mesh 只展开材质参数

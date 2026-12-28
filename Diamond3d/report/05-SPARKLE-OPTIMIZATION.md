@@ -156,6 +156,8 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 | `Diamond3d/bench/out/perf/**` | 新增：性能基准结果（draw calls 2940→210、CPU 提交/帧时 29.8→2.6ms、视觉 A/B 截图） |
 | `Diamond3d/app/sparkle-effects.mjs` | 新增：效果增强（rayBounces 8 / 色散 ×1.25 / 逐材质 env 旋转差 / 钻石星芒 glint；`?fx=0` 可关） |
 | `Diamond3d/bench/run-views.mjs` · `EFFECT-ITERATIONS.md` · `out/effect/**` | 新增：多视图效果迭代截图（4 视角 × v0–v4 + 2×2 拼图）+ 指标/diff 记录 |
+| `Diamond3d/app/sparkle-ao.mjs` | 新增：GTAO 风格 horizon-based AO 运行时替换原螺旋 SAO（`?ao=gtao` 默认 / `?ao=sa` / `?ao=off`，`?aoStrength=3&aoSlices=2&aoSteps=6` 可调） |
+| `Diamond3d/bench/run-ao.mjs` · `out/ao/**` | 新增：AO 对比脚本与截图/裁剪/差异拼图/帧时（`EFFECT-ITERATIONS.md §7`） |
 | `Diamond3d/app/index.html` | 修改（+4 行）：引入 `installSparklePolish` 并在 `viewer.load()` 后调用 |
 | `Diamond3d/bench/run-bench.mjs` | 新增：基准脚本（视觉/性能/diff，含 URL 变体对照） |
 | `Diamond3d/bench/summarize.mjs` | 新增：结果汇总表格输出 |
@@ -194,3 +196,13 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 
 - 最终默认：`rayBounces=8, dispersionBoost=1.25, envRotationSpread=0.7, glintIntensity=0.3, glintThreshold=3.0, glintRadius=64`；URL 开关 `?fx=0`、`?rays=5`、`?disp=1`、`?envSpread=0`、`?glint=0`、`?glintIntensity=` 等可逐项回退。
 - 实测帧耗时：效果增强后仍受性能优化红利（draw calls 210/帧），`r.render+finish` 6–7ms 量级（MX550，测试机负载波动下 5–30ms 不等）。
+
+## 10. AO 升级 GTAO 与后期权衡（2026-12-28 追加，详见 `bench/EFFECT-ITERATIONS.md §7`）
+
+- 新增 `app/sparkle-ao.mjs`：运行时将 `SSAOPass` 的螺旋 SAO shader 替换为 **GTAO**（2 slices × 6 steps、horizon 余弦可见性、IG 噪声+帧抖动、沿用原 bilateral/输出打包/选择标记 bit3）；默认 `strength=3.0`、`radius=1.0`。
+- 同页对比（`bench/out/ao/`，截图+拼图+帧时）：
+  - GTAO vs AO off：meanAbs 6.72（原 SA 8.02）；GTAO vs 原 SA：meanAbs 2.94，暗部/爪镶缝隙深度观感一致；
+  - 帧时（同页交替）：off 34.1ms / SA 35.1ms / GTAO 35.6ms / GTAO steps8 30.4ms（噪声内）→ AO 总成本约 1–1.5ms/帧，GTAO 与 SA 同档；
+  - 开关：`?ao=gtao|sa|off`，`?aoStrength=2|3|4`、`?aoSlices=2&aoSteps=6`。
+- 权衡：GTAO 替换值得做（已默认）；半分辨率 AO、bent normal/多反弹、钻石接触 AO、Bloom 参数调整、WebGPU compute AO 暂不值得；SSR 步数/半分辨率与交互期 TAA 列为下一批候选单测。
+- 修复：钻石星芒掩码改用 GBuffer `flags.w bit5`（bit3 为 SSAO 投射标记）；`run-views.mjs` 的 v0–v4 截图/指标已按修复后 + GTAO 默认重新采集并更新 `EFFECT-ITERATIONS.md`（默认视图 fire 6.50→8.23%）。

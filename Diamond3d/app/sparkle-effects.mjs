@@ -43,9 +43,10 @@ uniform float uGlintThreshold;
 uniform float uGlintRadius;
 uniform float uGlintGain;
 float diamondGlintFlag(const in vec2 uv) {
+  // GBuffer flags.w bit 5 (value 32) = diamond glint mask (bit3 is SSAO cast flag!)
   float a = texture2D(tGBufferFlags, uv).a;
   int n = int(a * 255.0 + 0.5);
-  return float((n / 8) % 2);
+  return float((n / 32) % 2);
 }
 vec3 diamondGlintColor(const in vec2 uv) {
   vec2 texel = 1.0 / vec2(textureSize(tDiffuse, 0));
@@ -101,8 +102,9 @@ function installGlint(viewer, cfg) {
   const gbuffer = viewer.getPluginByType('GBuffer');
   if (gbuffer && typeof gbuffer.registerGBufferUpdater === 'function') {
     const updater = (mesh, flags) => {
+      // use GBuffer flags.w bit 5 (32): bit3 is SSAO cast flag (ssao-plugin), bit4 gem diamond flag, bit2 bloom, bit1 tonemap, bit0 LUT
       const isDia = !!(mesh && mesh.isMesh && mesh.material && mesh.material.isDiamondMaterial);
-      flags.w = (flags.w & ~8) | (isDia ? 8 : 0);
+      flags.w = (flags.w & ~32) | (isDia ? 32 : 0);
     };
     gbuffer.registerGBufferUpdater(updater);
   }

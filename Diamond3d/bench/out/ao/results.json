@@ -1,0 +1,138 @@
+{
+  "startedAt": "2026-12-28T08:59:23.180Z",
+  "modes": [
+    {
+      "id": "off",
+      "mode": "off",
+      "overrides": {}
+    },
+    {
+      "id": "sa",
+      "mode": "sa",
+      "overrides": {}
+    },
+    {
+      "id": "gtao",
+      "mode": "gtao",
+      "overrides": {}
+    },
+    {
+      "id": "gtao_s2",
+      "mode": "gtao",
+      "overrides": {
+        "strength": 2
+      }
+    },
+    {
+      "id": "gtao_s2.5",
+      "mode": "gtao",
+      "overrides": {
+        "strength": 2.5
+      }
+    },
+    {
+      "id": "gtao_s4",
+      "mode": "gtao",
+      "overrides": {
+        "strength": 4
+      }
+    }
+  ],
+  "diffs": {
+    "sa": {
+      "vsOff": {
+        "meanAbs": 8.02,
+        "pct4": 15.61,
+        "pct16": 11.35
+      },
+      "vsSa": {
+        "meanAbs": 0,
+        "pct4": 0,
+        "pct16": 0
+      }
+    },
+    "gtao": {
+      "vsOff": {
+        "meanAbs": 6.72,
+        "pct4": 15,
+        "pct16": 10.52
+      },
+      "vsSa": {
+        "meanAbs": 2.94,
+        "pct4": 14.25,
+        "pct16": 6.26
+      }
+    },
+    "gtao_s2": {
+      "vsOff": {
+        "meanAbs": 3.85,
+        "pct4": 13.2,
+        "pct16": 8.06
+      },
+      "vsSa": {
+        "meanAbs": 4.67,
+        "pct4": 15.13,
+        "pct16": 8.61
+      }
+    },
+    "gtao_s2.5": {
+      "vsOff": {
+        "meanAbs": 5.41,
+        "pct4": 14.41,
+        "pct16": 9.64
+      },
+      "vsSa": {
+        "meanAbs": 3.61,
+        "pct4": 14.55,
+        "pct16": 7.57
+      }
+    },
+    "gtao_s4": {
+      "vsOff": {
+        "meanAbs": 9.06,
+        "pct4": 15.94,
+        "pct16": 11.92
+      },
+      "vsSa": {
+        "meanAbs": 2.64,
+        "pct4": 12.23,
+        "pct16": 4.85
+      }
+    }
+  },
+  "perf": {
+    "off": {
+      "rounds": [
+        34.1,
+        33.9,
+        34.1
+      ],
+      "medianMs": 34.1
+    },
+    "sa": {
+      "rounds": [
+        35.1,
+        35.7,
+        35.1
+      ],
+      "medianMs": 35.1
+    },
+    "gtao": {
+      "rounds": [
+        35.3,
+        35.6,
+        35.9
+      ],
+      "medianMs": 35.6
+    },
+    "gtao_steps8": {
+      "rounds": [
+        30.2,
+        30.4,
+        31
+      ],
+      "medianMs": 30.4
+    }
+  },
+  "logs": []
+}

@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-28T08:14:47.597Z",
+  "startedAt": "2026-12-28T08:59:56.482Z",
   "outDir": "D:\\gitProject\\demo\\Diamond3d\\bench\\out\\effect",
   "views": [
     "default",
@@ -16,77 +16,77 @@
       "views": {
         "default": {
           "stats": {
-            "wholeMeanLum": 0.6861,
+            "wholeMeanLum": 0.6911,
             "diamondPx": 384896,
             "coverPct": 37.59,
-            "meanLum": 0.489,
-            "b90": 2.76,
-            "b95": 1.467,
+            "meanLum": 0.5018,
+            "b90": 2.891,
+            "b95": 1.476,
             "b98": 0.733,
-            "clipped": 0.884,
-            "chromaMean": 0.1925,
-            "satFirePct": 6.558,
-            "glints": 2437,
-            "coloredGlints": 104,
-            "glintEnergy": 586.1,
-            "hfEnergy": 43.949
+            "clipped": 0.883,
+            "chromaMean": 0.1875,
+            "satFirePct": 6.5,
+            "glints": 2525,
+            "coloredGlints": 101,
+            "glintEnergy": 588.6,
+            "hfEnergy": 43.521
           },
           "screenshot": "/Diamond3d/bench/out/effect/v0/default.png"
         },
         "view1": {
           "stats": {
-            "wholeMeanLum": 0.7944,
+            "wholeMeanLum": 0.7963,
             "diamondPx": 162307,
             "coverPct": 15.85,
-            "meanLum": 0.4697,
-            "b90": 2.372,
-            "b95": 1.451,
-            "b98": 0.492,
-            "clipped": 0.391,
-            "chromaMean": 0.1701,
-            "satFirePct": 7.068,
-            "glints": 1603,
-            "coloredGlints": 66,
-            "glintEnergy": 417.8,
-            "hfEnergy": 61.858
+            "meanLum": 0.4793,
+            "b90": 2.42,
+            "b95": 1.449,
+            "b98": 0.488,
+            "clipped": 0.393,
+            "chromaMean": 0.1667,
+            "satFirePct": 7.066,
+            "glints": 1656,
+            "coloredGlints": 65,
+            "glintEnergy": 420.1,
+            "hfEnergy": 61.173
           },
           "screenshot": "/Diamond3d/bench/out/effect/v0/view1.png"
         },
         "view2": {
           "stats": {
-            "wholeMeanLum": 0.7178,
+            "wholeMeanLum": 0.7221,
             "diamondPx": 366246,
             "coverPct": 35.77,
-            "meanLum": 0.4904,
-            "b90": 2.804,
-            "b95": 1.332,
-            "b98": 0.626,
+            "meanLum": 0.5014,
+            "b90": 2.943,
+            "b95": 1.336,
+            "b98": 0.623,
             "clipped": 0.68,
-            "chromaMean": 0.1632,
-            "satFirePct": 5.329,
-            "glints": 2498,
-            "coloredGlints": 81,
-            "glintEnergy": 603,
-            "hfEnergy": 49.459
+            "chromaMean": 0.1598,
+            "satFirePct": 5.32,
+            "glints": 2645,
+            "coloredGlints": 80,
+            "glintEnergy": 630.8,
+            "hfEnergy": 49.225
           },
           "screenshot": "/Diamond3d/bench/out/effect/v0/view2.png"
         },
         "view3": {
           "stats": {
-            "wholeMeanLum": 0.7392,
+            "wholeMeanLum": 0.7418,
             "diamondPx": 250268,
             "coverPct": 24.44,
-            "meanLum": 0.4269,
-            "b90": 1.643,
-            "b95": 0.635,
-            "b98": 0.213,
+            "meanLum": 0.4317,
+            "b90": 1.712,
+            "b95": 0.64,
+            "b98": 0.214,
             "clipped": 0.296,
-            "chromaMean": 0.2324,
-            "satFirePct": 7.433,
-            "glints": 1947,
-            "coloredGlints": 70,
-            "glintEnergy": 505.7,
-            "hfEnergy": 58.212
+            "chromaMean": 0.2309,
+            "satFirePct": 7.442,
+            "glints": 2068,
+            "coloredGlints": 69,
+            "glintEnergy": 526.9,
+            "hfEnergy": 58.203
           },
           "screenshot": "/Diamond3d/bench/out/effect/v0/view3.png"
         }
@@ -98,7 +98,7 @@
         "view3"
       ],
       "grid": "/Diamond3d/bench/out/effect/v0/grid.png",
-      "loadMs": 26184,
+      "loadMs": 35652,
       "logs": []
     },
     "v1": {
@@ -109,77 +109,77 @@
       "views": {
         "default": {
           "stats": {
-            "wholeMeanLum": 0.6861,
+            "wholeMeanLum": 0.6905,
             "diamondPx": 384896,
             "coverPct": 37.59,
-            "meanLum": 0.4887,
-            "b90": 2.778,
-            "b95": 1.466,
-            "b98": 0.729,
-            "clipped": 1.005,
-            "chromaMean": 0.1955,
-            "satFirePct": 7.523,
-            "glints": 2537,
-            "coloredGlints": 113,
-            "glintEnergy": 610.6,
-            "hfEnergy": 44.802
+            "meanLum": 0.5017,
+            "b90": 2.914,
+            "b95": 1.479,
+            "b98": 0.734,
+            "clipped": 1.006,
+            "chromaMean": 0.1904,
+            "satFirePct": 7.447,
+            "glints": 2597,
+            "coloredGlints": 115,
+            "glintEnergy": 608.8,
+            "hfEnergy": 44.178
           },
           "screenshot": "/Diamond3d/bench/out/effect/v1/default.png"
         },
         "view1": {
           "stats": {
-            "wholeMeanLum": 0.7941,
+            "wholeMeanLum": 0.7954,
             "diamondPx": 162307,
             "coverPct": 15.85,
-            "meanLum": 0.4679,
-            "b90": 2.332,
+            "meanLum": 0.4772,
+            "b90": 2.381,
             "b95": 1.426,
-            "b98": 0.483,
-            "clipped": 0.433,
-            "chromaMean": 0.1682,
-            "satFirePct": 7.423,
-            "glints": 1633,
-            "coloredGlints": 81,
-            "glintEnergy": 419.4,
-            "hfEnergy": 62.266
+            "b98": 0.481,
+            "clipped": 0.431,
+            "chromaMean": 0.1648,
+            "satFirePct": 7.422,
+            "glints": 1687,
+            "coloredGlints": 79,
+            "glintEnergy": 424.9,
+            "hfEnergy": 61.838
           },
           "screenshot": "/Diamond3d/bench/out/effect/v1/view1.png"
         },
         "view2": {
           "stats": {
-            "wholeMeanLum": 0.7174,
+            "wholeMeanLum": 0.7217,
             "diamondPx": 366246,
             "coverPct": 35.77,
-            "meanLum": 0.4893,
-            "b90": 2.789,
-            "b95": 1.34,
-            "b98": 0.623,
-            "clipped": 0.717,
-            "chromaMean": 0.1637,
-            "satFirePct": 6,
-            "glints": 2612,
+            "meanLum": 0.5002,
+            "b90": 2.934,
+            "b95": 1.343,
+            "b98": 0.618,
+            "clipped": 0.716,
+            "chromaMean": 0.1603,
+            "satFirePct": 5.975,
+            "glints": 2766,
             "coloredGlints": 103,
-            "glintEnergy": 627.5,
-            "hfEnergy": 49.603
+            "glintEnergy": 654.7,
+            "hfEnergy": 49.535
           },
           "screenshot": "/Diamond3d/bench/out/effect/v1/view2.png"
         },
         "view3": {
           "stats": {
-            "wholeMeanLum": 0.7385,
+            "wholeMeanLum": 0.741,
             "diamondPx": 250268,
             "coverPct": 24.44,
-            "meanLum": 0.4237,
-            "b90": 1.599,
-            "b95": 0.623,
-            "b98": 0.207,
+            "meanLum": 0.4284,
+            "b90": 1.662,
+            "b95": 0.625,
+            "b98": 0.205,
             "clipped": 0.305,
-            "chromaMean": 0.2274,
-            "satFirePct": 7.493,
-            "glints": 1890,
+            "chromaMean": 0.2258,
+            "satFirePct": 7.492,
+            "glints": 2014,
             "coloredGlints": 68,
-            "glintEnergy": 492.8,
-            "hfEnergy": 58.539
+            "glintEnergy": 517.4,
+            "hfEnergy": 58.573
           },
           "screenshot": "/Diamond3d/bench/out/effect/v1/view3.png"
         }
@@ -191,7 +191,7 @@
         "view3"
       ],
       "grid": "/Diamond3d/bench/out/effect/v1/grid.png",
-      "loadMs": 25116,
+      "loadMs": 29898,
       "logs": []
     },
     "v2": {
@@ -202,77 +202,77 @@
       "views": {
         "default": {
           "stats": {
-            "wholeMeanLum": 0.6849,
+            "wholeMeanLum": 0.6908,
             "diamondPx": 384896,
             "coverPct": 37.59,
-            "meanLum": 0.4889,
-            "b90": 2.776,
-            "b95": 1.468,
-            "b98": 0.716,
-            "clipped": 1.06,
-            "chromaMean": 0.1975,
-            "satFirePct": 7.792,
-            "glints": 2514,
-            "coloredGlints": 132,
-            "glintEnergy": 601.8,
-            "hfEnergy": 44.626
+            "meanLum": 0.5014,
+            "b90": 2.908,
+            "b95": 1.478,
+            "b98": 0.721,
+            "clipped": 1.061,
+            "chromaMean": 0.1928,
+            "satFirePct": 7.789,
+            "glints": 2590,
+            "coloredGlints": 135,
+            "glintEnergy": 605.9,
+            "hfEnergy": 44.281
           },
           "screenshot": "/Diamond3d/bench/out/effect/v2/default.png"
         },
         "view1": {
           "stats": {
-            "wholeMeanLum": 0.7933,
+            "wholeMeanLum": 0.796,
             "diamondPx": 162307,
             "coverPct": 15.85,
-            "meanLum": 0.4677,
-            "b90": 2.331,
-            "b95": 1.426,
-            "b98": 0.479,
+            "meanLum": 0.4771,
+            "b90": 2.386,
+            "b95": 1.425,
+            "b98": 0.475,
             "clipped": 0.435,
-            "chromaMean": 0.1689,
-            "satFirePct": 7.594,
-            "glints": 1622,
+            "chromaMean": 0.1655,
+            "satFirePct": 7.599,
+            "glints": 1691,
             "coloredGlints": 95,
-            "glintEnergy": 417.5,
-            "hfEnergy": 62.414
+            "glintEnergy": 425.1,
+            "hfEnergy": 61.727
           },
           "screenshot": "/Diamond3d/bench/out/effect/v2/view1.png"
         },
         "view2": {
           "stats": {
-            "wholeMeanLum": 0.7173,
+            "wholeMeanLum": 0.7216,
             "diamondPx": 366246,
             "coverPct": 35.77,
-            "meanLum": 0.4891,
-            "b90": 2.788,
-            "b95": 1.341,
-            "b98": 0.615,
-            "clipped": 0.675,
-            "chromaMean": 0.164,
-            "satFirePct": 6.179,
-            "glints": 2633,
-            "coloredGlints": 108,
-            "glintEnergy": 630.3,
-            "hfEnergy": 49.57
+            "meanLum": 0.5001,
+            "b90": 2.928,
+            "b95": 1.342,
+            "b98": 0.613,
+            "clipped": 0.674,
+            "chromaMean": 0.1604,
+            "satFirePct": 6.154,
+            "glints": 2754,
+            "coloredGlints": 109,
+            "glintEnergy": 650.5,
+            "hfEnergy": 49.504
           },
           "screenshot": "/Diamond3d/bench/out/effect/v2/view2.png"
         },
         "view3": {
           "stats": {
-            "wholeMeanLum": 0.7385,
+            "wholeMeanLum": 0.741,
             "diamondPx": 250268,
             "coverPct": 24.44,
-            "meanLum": 0.4239,
-            "b90": 1.594,
-            "b95": 0.612,
-            "b98": 0.204,
+            "meanLum": 0.4284,
+            "b90": 1.659,
+            "b95": 0.615,
+            "b98": 0.202,
             "clipped": 0.348,
-            "chromaMean": 0.2301,
-            "satFirePct": 7.65,
-            "glints": 1874,
+            "chromaMean": 0.2285,
+            "satFirePct": 7.654,
+            "glints": 1991,
             "coloredGlints": 77,
-            "glintEnergy": 490.2,
-            "hfEnergy": 58.568
+            "glintEnergy": 513,
+            "hfEnergy": 58.519
           },
           "screenshot": "/Diamond3d/bench/out/effect/v2/view3.png"
         }
@@ -284,7 +284,7 @@
         "view3"
       ],
       "grid": "/Diamond3d/bench/out/effect/v2/grid.png",
-      "loadMs": 22756,
+      "loadMs": 23182,
       "logs": []
     },
     "v3": {
@@ -295,77 +295,77 @@
       "views": {
         "default": {
           "stats": {
-            "wholeMeanLum": 0.6864,
+            "wholeMeanLum": 0.6915,
             "diamondPx": 384896,
             "coverPct": 37.59,
-            "meanLum": 0.4885,
-            "b90": 2.75,
-            "b95": 1.435,
-            "b98": 0.847,
-            "clipped": 1.114,
-            "chromaMean": 0.1937,
-            "satFirePct": 7.938,
-            "glints": 2603,
-            "coloredGlints": 144,
-            "glintEnergy": 641.6,
-            "hfEnergy": 43.502
+            "meanLum": 0.501,
+            "b90": 2.89,
+            "b95": 1.446,
+            "b98": 0.852,
+            "clipped": 1.115,
+            "chromaMean": 0.1891,
+            "satFirePct": 7.946,
+            "glints": 2668,
+            "coloredGlints": 145,
+            "glintEnergy": 639.6,
+            "hfEnergy": 43.14
           },
           "screenshot": "/Diamond3d/bench/out/effect/v3/default.png"
         },
         "view1": {
           "stats": {
-            "wholeMeanLum": 0.7938,
+            "wholeMeanLum": 0.7959,
             "diamondPx": 162307,
             "coverPct": 15.85,
-            "meanLum": 0.4658,
-            "b90": 1.816,
-            "b95": 0.959,
+            "meanLum": 0.4752,
+            "b90": 1.875,
+            "b95": 0.954,
             "b98": 0.321,
-            "clipped": 0.394,
-            "chromaMean": 0.175,
-            "satFirePct": 7.735,
-            "glints": 1695,
+            "clipped": 0.393,
+            "chromaMean": 0.1715,
+            "satFirePct": 7.733,
+            "glints": 1736,
             "coloredGlints": 79,
-            "glintEnergy": 444.6,
-            "hfEnergy": 62.22
+            "glintEnergy": 446.2,
+            "hfEnergy": 61.549
           },
           "screenshot": "/Diamond3d/bench/out/effect/v3/view1.png"
         },
         "view2": {
           "stats": {
-            "wholeMeanLum": 0.7175,
+            "wholeMeanLum": 0.7219,
             "diamondPx": 366246,
             "coverPct": 35.77,
-            "meanLum": 0.4893,
-            "b90": 2.908,
-            "b95": 1.236,
-            "b98": 0.536,
-            "clipped": 0.763,
-            "chromaMean": 0.1678,
-            "satFirePct": 6.002,
-            "glints": 2582,
-            "coloredGlints": 129,
-            "glintEnergy": 618.2,
-            "hfEnergy": 49.344
+            "meanLum": 0.5005,
+            "b90": 3.048,
+            "b95": 1.241,
+            "b98": 0.532,
+            "clipped": 0.762,
+            "chromaMean": 0.1646,
+            "satFirePct": 5.969,
+            "glints": 2728,
+            "coloredGlints": 126,
+            "glintEnergy": 643.5,
+            "hfEnergy": 49.223
           },
           "screenshot": "/Diamond3d/bench/out/effect/v3/view2.png"
         },
         "view3": {
           "stats": {
-            "wholeMeanLum": 0.7398,
+            "wholeMeanLum": 0.7423,
             "diamondPx": 250268,
             "coverPct": 24.44,
-            "meanLum": 0.4281,
-            "b90": 1.908,
-            "b95": 0.784,
+            "meanLum": 0.4328,
+            "b90": 1.972,
+            "b95": 0.785,
             "b98": 0.255,
-            "clipped": 0.514,
-            "chromaMean": 0.2284,
-            "satFirePct": 7.918,
-            "glints": 1917,
-            "coloredGlints": 83,
-            "glintEnergy": 507.4,
-            "hfEnergy": 58.094
+            "clipped": 0.515,
+            "chromaMean": 0.227,
+            "satFirePct": 7.938,
+            "glints": 2040,
+            "coloredGlints": 82,
+            "glintEnergy": 528.3,
+            "hfEnergy": 58.064
           },
           "screenshot": "/Diamond3d/bench/out/effect/v3/view3.png"
         }
@@ -377,7 +377,7 @@
         "view3"
       ],
       "grid": "/Diamond3d/bench/out/effect/v3/grid.png",
-      "loadMs": 22041,
+      "loadMs": 23032,
       "logs": []
     },
     "v4": {
@@ -388,77 +388,77 @@
       "views": {
         "default": {
           "stats": {
-            "wholeMeanLum": 0.6886,
+            "wholeMeanLum": 0.6919,
             "diamondPx": 384896,
             "coverPct": 37.59,
-            "meanLum": 0.4936,
-            "b90": 3.695,
-            "b95": 2.127,
-            "b98": 1.493,
-            "clipped": 2.425,
-            "chromaMean": 0.1942,
-            "satFirePct": 8.255,
-            "glints": 2802,
-            "coloredGlints": 163,
-            "glintEnergy": 670.8,
-            "hfEnergy": 44.029
+            "meanLum": 0.5065,
+            "b90": 3.861,
+            "b95": 2.159,
+            "b98": 1.505,
+            "clipped": 2.438,
+            "chromaMean": 0.1894,
+            "satFirePct": 8.226,
+            "glints": 2879,
+            "coloredGlints": 161,
+            "glintEnergy": 673.1,
+            "hfEnergy": 43.627
           },
           "screenshot": "/Diamond3d/bench/out/effect/v4/default.png"
         },
         "view1": {
           "stats": {
-            "wholeMeanLum": 0.794,
+            "wholeMeanLum": 0.7955,
             "diamondPx": 162307,
             "coverPct": 15.85,
-            "meanLum": 0.4683,
-            "b90": 2.151,
-            "b95": 1.083,
+            "meanLum": 0.4788,
+            "b90": 2.24,
+            "b95": 1.093,
             "b98": 0.594,
-            "clipped": 0.833,
-            "chromaMean": 0.1758,
-            "satFirePct": 7.919,
-            "glints": 1786,
-            "coloredGlints": 85,
-            "glintEnergy": 458.2,
-            "hfEnergy": 62.67
+            "clipped": 0.832,
+            "chromaMean": 0.1718,
+            "satFirePct": 7.916,
+            "glints": 1859,
+            "coloredGlints": 84,
+            "glintEnergy": 465.7,
+            "hfEnergy": 62.032
           },
           "screenshot": "/Diamond3d/bench/out/effect/v4/view1.png"
         },
         "view2": {
           "stats": {
-            "wholeMeanLum": 0.7189,
+            "wholeMeanLum": 0.7235,
             "diamondPx": 366246,
             "coverPct": 35.77,
-            "meanLum": 0.4932,
-            "b90": 3.765,
-            "b95": 1.738,
-            "b98": 1.005,
+            "meanLum": 0.5048,
+            "b90": 3.93,
+            "b95": 1.747,
+            "b98": 1.002,
             "clipped": 1.75,
-            "chromaMean": 0.1688,
-            "satFirePct": 6.268,
-            "glints": 2748,
-            "coloredGlints": 141,
-            "glintEnergy": 647.8,
-            "hfEnergy": 49.954
+            "chromaMean": 0.1654,
+            "satFirePct": 6.233,
+            "glints": 2909,
+            "coloredGlints": 140,
+            "glintEnergy": 675,
+            "hfEnergy": 49.807
           },
           "screenshot": "/Diamond3d/bench/out/effect/v4/view2.png"
         },
         "view3": {
           "stats": {
-            "wholeMeanLum": 0.7402,
+            "wholeMeanLum": 0.743,
             "diamondPx": 250268,
             "coverPct": 24.44,
-            "meanLum": 0.4298,
-            "b90": 2.131,
-            "b95": 0.931,
+            "meanLum": 0.4353,
+            "b90": 2.201,
+            "b95": 0.935,
             "b98": 0.471,
-            "clipped": 0.932,
-            "chromaMean": 0.2293,
-            "satFirePct": 8.147,
-            "glints": 2051,
-            "coloredGlints": 87,
-            "glintEnergy": 531.3,
-            "hfEnergy": 58.306
+            "clipped": 0.934,
+            "chromaMean": 0.2275,
+            "satFirePct": 8.174,
+            "glints": 2169,
+            "coloredGlints": 86,
+            "glintEnergy": 552.7,
+            "hfEnergy": 58.222
           },
           "screenshot": "/Diamond3d/bench/out/effect/v4/view3.png"
         }
@@ -470,7 +470,7 @@
         "view3"
       ],
       "grid": "/Diamond3d/bench/out/effect/v4/grid.png",
-      "loadMs": 26429,
+      "loadMs": 25790,
       "logs": []
     }
   },
@@ -484,231 +484,231 @@
     "v1": {
       "default": {
         "vsV0": {
-          "meanAbs": 2.006,
-          "pct4": 12.87,
-          "pct16": 3.88,
-          "pct40": 1.28
+          "meanAbs": 2.203,
+          "pct4": 14.97,
+          "pct16": 4.37,
+          "pct40": 1.3
         },
         "vsPrev": {
-          "meanAbs": 2.006,
-          "pct4": 12.87,
-          "pct16": 3.88,
-          "pct40": 1.28
+          "meanAbs": 2.203,
+          "pct4": 14.97,
+          "pct16": 4.37,
+          "pct40": 1.3
         }
       },
       "view1": {
         "vsV0": {
-          "meanAbs": 0.969,
-          "pct4": 6.28,
-          "pct16": 1.88,
-          "pct40": 0.54
+          "meanAbs": 1.079,
+          "pct4": 7.23,
+          "pct16": 2.11,
+          "pct40": 0.56
         },
         "vsPrev": {
-          "meanAbs": 0.969,
-          "pct4": 6.28,
-          "pct16": 1.88,
-          "pct40": 0.54
+          "meanAbs": 1.079,
+          "pct4": 7.23,
+          "pct16": 2.11,
+          "pct40": 0.56
         }
       },
       "view2": {
         "vsV0": {
-          "meanAbs": 1.567,
-          "pct4": 9.85,
-          "pct16": 3.37,
-          "pct40": 1.15
+          "meanAbs": 1.565,
+          "pct4": 10.06,
+          "pct16": 3.38,
+          "pct40": 1.14
         },
         "vsPrev": {
-          "meanAbs": 1.567,
-          "pct4": 9.85,
-          "pct16": 3.37,
-          "pct40": 1.15
+          "meanAbs": 1.565,
+          "pct4": 10.06,
+          "pct16": 3.38,
+          "pct40": 1.14
         }
       },
       "view3": {
         "vsV0": {
-          "meanAbs": 0.967,
-          "pct4": 6.03,
-          "pct16": 2.04,
-          "pct40": 0.7
+          "meanAbs": 1.006,
+          "pct4": 6.43,
+          "pct16": 2.11,
+          "pct40": 0.71
         },
         "vsPrev": {
-          "meanAbs": 0.967,
-          "pct4": 6.03,
-          "pct16": 2.04,
-          "pct40": 0.7
+          "meanAbs": 1.006,
+          "pct4": 6.43,
+          "pct16": 2.11,
+          "pct40": 0.71
         }
       }
     },
     "v2": {
       "default": {
         "vsV0": {
-          "meanAbs": 2.415,
-          "pct4": 17.57,
-          "pct16": 5.18,
-          "pct40": 1.54
+          "meanAbs": 2.236,
+          "pct4": 16.37,
+          "pct16": 4.74,
+          "pct40": 1.44
         },
         "vsPrev": {
-          "meanAbs": 1.167,
-          "pct4": 9.68,
-          "pct16": 1.89,
-          "pct40": 0.68
+          "meanAbs": 1.118,
+          "pct4": 10.48,
+          "pct16": 1.56,
+          "pct40": 0.2
         }
       },
       "view1": {
         "vsV0": {
-          "meanAbs": 1.152,
-          "pct4": 8.09,
-          "pct16": 2.3,
-          "pct40": 0.64
+          "meanAbs": 0.988,
+          "pct4": 6.79,
+          "pct16": 2.1,
+          "pct40": 0.61
         },
         "vsPrev": {
-          "meanAbs": 0.554,
-          "pct4": 4.26,
-          "pct16": 0.79,
-          "pct40": 0.27
+          "meanAbs": 0.659,
+          "pct4": 5.62,
+          "pct16": 0.84,
+          "pct40": 0.13
         }
       },
       "view2": {
         "vsV0": {
-          "meanAbs": 1.721,
-          "pct4": 11.93,
-          "pct16": 3.93,
+          "meanAbs": 1.674,
+          "pct4": 11.53,
+          "pct16": 3.87,
           "pct40": 1.29
         },
         "vsPrev": {
-          "meanAbs": 0.451,
-          "pct4": 4.27,
-          "pct16": 0.59,
-          "pct40": 0.11
+          "meanAbs": 0.602,
+          "pct4": 5.65,
+          "pct16": 0.78,
+          "pct40": 0.12
         }
       },
       "view3": {
         "vsV0": {
-          "meanAbs": 1.098,
-          "pct4": 7.92,
-          "pct16": 2.5,
-          "pct40": 0.78
+          "meanAbs": 1.106,
+          "pct4": 8,
+          "pct16": 2.55,
+          "pct40": 0.79
         },
         "vsPrev": {
-          "meanAbs": 0.321,
-          "pct4": 3.03,
-          "pct16": 0.5,
-          "pct40": 0.08
+          "meanAbs": 0.439,
+          "pct4": 4.05,
+          "pct16": 0.64,
+          "pct40": 0.09
         }
       }
     },
     "v3": {
       "default": {
         "vsV0": {
-          "meanAbs": 8.753,
-          "pct4": 31.26,
-          "pct16": 19.74,
-          "pct40": 10
+          "meanAbs": 8.554,
+          "pct4": 29.97,
+          "pct16": 19.31,
+          "pct40": 9.82
         },
         "vsPrev": {
-          "meanAbs": 8.758,
-          "pct4": 31.78,
-          "pct16": 19.97,
-          "pct40": 10.2
+          "meanAbs": 8.556,
+          "pct4": 30.13,
+          "pct16": 19.67,
+          "pct40": 9.89
         }
       },
       "view1": {
         "vsV0": {
-          "meanAbs": 3.594,
-          "pct4": 12.88,
-          "pct16": 7.48,
-          "pct40": 3.77
+          "meanAbs": 3.455,
+          "pct4": 11.95,
+          "pct16": 7.24,
+          "pct40": 3.68
         },
         "vsPrev": {
-          "meanAbs": 3.555,
-          "pct4": 12.98,
-          "pct16": 7.35,
-          "pct40": 3.77
+          "meanAbs": 3.522,
+          "pct4": 12.29,
+          "pct16": 7.4,
+          "pct40": 3.7
         }
       },
       "view2": {
         "vsV0": {
-          "meanAbs": 7.388,
-          "pct4": 24.68,
-          "pct16": 16.05,
-          "pct40": 8.49
+          "meanAbs": 7.197,
+          "pct4": 23.82,
+          "pct16": 15.62,
+          "pct40": 8.35
         },
         "vsPrev": {
-          "meanAbs": 7.034,
-          "pct4": 23.67,
-          "pct16": 15.3,
-          "pct40": 8.08
+          "meanAbs": 7.035,
+          "pct4": 23.9,
+          "pct16": 15.26,
+          "pct40": 8.01
         }
       },
       "view3": {
         "vsV0": {
-          "meanAbs": 5.691,
-          "pct4": 19.17,
-          "pct16": 12.68,
-          "pct40": 6.69
+          "meanAbs": 5.601,
+          "pct4": 18.71,
+          "pct16": 12.48,
+          "pct40": 6.64
         },
         "vsPrev": {
-          "meanAbs": 5.487,
-          "pct4": 18.49,
-          "pct16": 12.2,
-          "pct40": 6.46
+          "meanAbs": 5.558,
+          "pct4": 19.02,
+          "pct16": 12.36,
+          "pct40": 6.48
         }
       }
     },
     "v4": {
       "default": {
         "vsV0": {
-          "meanAbs": 9.173,
-          "pct4": 32.87,
-          "pct16": 20.46,
-          "pct40": 10.43
+          "meanAbs": 9.237,
+          "pct4": 33.31,
+          "pct16": 20.56,
+          "pct40": 10.72
         },
         "vsPrev": {
-          "meanAbs": 1.038,
-          "pct4": 8.19,
-          "pct16": 1.71,
-          "pct40": 0.02
+          "meanAbs": 1.449,
+          "pct4": 8.98,
+          "pct16": 2.46,
+          "pct40": 0.8
         }
       },
       "view1": {
         "vsV0": {
-          "meanAbs": 3.814,
-          "pct4": 14.33,
-          "pct16": 7.78,
-          "pct40": 3.9
+          "meanAbs": 3.783,
+          "pct4": 14.16,
+          "pct16": 7.77,
+          "pct40": 3.97
         },
         "vsPrev": {
-          "meanAbs": 0.452,
-          "pct4": 3.36,
-          "pct16": 0.56,
-          "pct40": 0.04
+          "meanAbs": 0.697,
+          "pct4": 4.66,
+          "pct16": 0.89,
+          "pct40": 0.35
         }
       },
       "view2": {
         "vsV0": {
-          "meanAbs": 7.6,
-          "pct4": 25.04,
-          "pct16": 16.45,
-          "pct40": 8.76
+          "meanAbs": 7.488,
+          "pct4": 24.84,
+          "pct16": 16.17,
+          "pct40": 8.64
         },
         "vsPrev": {
-          "meanAbs": 0.464,
-          "pct4": 3.42,
-          "pct16": 1.07,
+          "meanAbs": 0.645,
+          "pct4": 5.15,
+          "pct16": 1.16,
           "pct40": 0
         }
       },
       "view3": {
         "vsV0": {
-          "meanAbs": 5.755,
-          "pct4": 19.3,
-          "pct16": 12.8,
-          "pct40": 6.75
+          "meanAbs": 5.727,
+          "pct4": 19.29,
+          "pct16": 12.73,
+          "pct40": 6.72
         },
         "vsPrev": {
-          "meanAbs": 0.198,
-          "pct4": 1.4,
-          "pct16": 0.29,
+          "meanAbs": 0.337,
+          "pct4": 2.62,
+          "pct16": 0.35,
           "pct40": 0
         }
       }
