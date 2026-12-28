@@ -1,7 +1,7 @@
 # Diamond3d Bench — 钻石闪亮效果基准测试
 
 可复现的「改前 / 改后」基准，用于量化 `Diamond3d` 闪亮钻石相关的参数与改动。
-测试结果记录见 [`RESULTS.md`](RESULTS.md)；效果迭代多视图对比见 [`EFFECT-ITERATIONS.md`](EFFECT-ITERATIONS.md)。
+测试结果记录见 [`RESULTS.md`](RESULTS.md)；效果迭代多视图对比见 [`EFFECT-ITERATIONS.md`](EFFECT-ITERATIONS.md)；真实性模式评估见 [`REALISM-EVALUATION.md`](REALISM-EVALUATION.md)。
 
 ## 运行
 
@@ -19,6 +19,8 @@ node bench/run-bench.mjs --stage=try --variants=baseline,fix_all --cycles=3
 node bench/run-views.mjs
 # AO 对比（同页切换 SA / GTAO / off，输出截图、裁剪、差异拼图与帧时到 bench/out/ao/）
 node bench/run-ao.mjs
+# 真实性模式对比（showcase ?real=0 / realistic ?real=1 默认 / realBounces=5，4 视图 + 拼图 + 裁剪）
+node bench/run-realism.mjs
 # 控制台汇总
 node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.json
 ```

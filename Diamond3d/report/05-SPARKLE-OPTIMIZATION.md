@@ -158,6 +158,8 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 | `Diamond3d/bench/run-views.mjs` · `EFFECT-ITERATIONS.md` · `out/effect/**` | 新增：多视图效果迭代截图（4 视角 × v0–v4 + 2×2 拼图）+ 指标/diff 记录 |
 | `Diamond3d/app/sparkle-ao.mjs` | 新增：GTAO 风格 horizon-based AO 运行时替换原螺旋 SAO（`?ao=gtao` 默认 / `?ao=sa` / `?ao=off`，`?aoStrength=3&aoSlices=2&aoSteps=6` 可调） |
 | `Diamond3d/bench/run-ao.mjs` · `out/ao/**` | 新增：AO 对比脚本与截图/裁剪/差异拼图/帧时（`EFFECT-ITERATIONS.md §7`） |
+| `Diamond3d/app/sparkle-realism.mjs` | 新增：真实性模式（默认开启；`?real=0` 回 showcase）：物理色散恢复 / 分品种 3 波段吸收谱 / 全路径 R/G/B 色散 / 双折射 / 坦桑多色性 / 中性 boost·reflectivity / 关星芒 |
+| `Diamond3d/bench/run-realism.mjs` · `REALISM-EVALUATION.md` · `out/realism/**` | 新增：真实性模式评估脚本、多视图截图/拼图/裁剪、指标与评估记录 |
 | `Diamond3d/app/index.html` | 修改（+4 行）：引入 `installSparklePolish` 并在 `viewer.load()` 后调用 |
 | `Diamond3d/bench/run-bench.mjs` | 新增：基准脚本（视觉/性能/diff，含 URL 变体对照） |
 | `Diamond3d/bench/summarize.mjs` | 新增：结果汇总表格输出 |
@@ -206,3 +208,20 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
   - 开关：`?ao=gtao|sa|off`，`?aoStrength=2|3|4`、`?aoSlices=2&aoSteps=6`。
 - 权衡：GTAO 替换值得做（已默认）；半分辨率 AO、bent normal/多反弹、钻石接触 AO、Bloom 参数调整、WebGPU compute AO 暂不值得；SSR 步数/半分辨率与交互期 TAA 列为下一批候选单测。
 - 修复：钻石星芒掩码改用 GBuffer `flags.w bit5`（bit3 为 SSAO 投射标记）；`run-views.mjs` 的 v0–v4 截图/指标已按修复后 + GTAO 默认重新采集并更新 `EFFECT-ITERATIONS.md`（默认视图 fire 6.50→8.23%）。
+
+## 11. 真实性模式（2026-12-28 追加，详见 `bench/REALISM-EVALUATION.md`）
+
+- 新增 `app/sparkle-realism.mjs`，**默认开启**（`?real=0` 回到 showcase 效果）：
+  1. 物理色散恢复（取消 ×1.25，钻石 ±0.022 / 总 0.044）；
+  2. 分品种 3 波段体吸收谱（蓝钻 0.42/0.62/0.95/abs1.5；粉红钻 0.98/0.34/0.50/abs1.6；粉蓝宝 0.96/0.58/0.78/abs1.6；紫晶 0.78/0.42/0.95/abs1.8；橄榄石 0.70/0.90/0.30/abs1.5；坦桑石 0.42/0.36/0.92/abs1.6 + pleo）；
+  3. 全路径 R/G/B 独立弹射（各自 IOR/临界角/吸收）；
+  4. 双折射双路径平均（粉蓝宝 .008 / 紫晶 .009 / 橄榄石 .036 / 坦桑 .009，共 38 个材质）；
+  5. 坦桑石视角多色性（蓝紫↔紫粉，12 材质）；
+  6. `boostFactors=1`、`reflectivity=0.5`、关闭星芒 glint；Bloom/ACES 保留。
+- 多视图评估（`bench/out/realism/`，showcase vs realistic vs realBounces5）：
+  - 默认视图：`chromaMean 0.1895 → 0.2570 (+35.6%)`、`satFirePct 8.25% → 17.24% (+109%)`、`meanLum +1.3%`、`glints 2870 → 2419`（星芒移除）、`clipped 2.44% → 2.94%`；
+  - 四视图平均：chroma +32.3%、fire +171%、meanLum +5.8%；
+  - 帧时：showcase 4.2ms → realistic 5.5ms（+1.3ms/帧，全路径 3 通道+双折射）；
+  - `realBounces=5`：fire 17.24→15.51%、coloredGlints 153→116、收益递减不明显 → 保持 8。
+- 真实性结论：物理一致性（色散路径/品种吸收/双折射/多色性/去夸张）显著提升；仍缺场景耦合（戒托/邻石反射）、焦散、包裹体/净度、连续光谱（>3 通道）与偏振级双折射、切工精度与 512 法线图近似。
+- 开关：`?real=0` showcase；`?realSpec=0` / `?realPath=0` / `?realBiref=0` / `?realPleo=0` / `?realNeutral=0` / `?realGlint=1` / `?realBounces=5`。

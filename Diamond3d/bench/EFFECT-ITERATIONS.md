@@ -7,6 +7,7 @@
 - 截图：`bench/out/effect/<iteration>/{default,view1,view2,view3,grid}.png`（1280×800 全分辨率 + 2×2 拼图）
 - 掩码：`bench/out/effect/masks/{default,view1,view2,view3}.png`（隐藏非钻石后渲染的钻石像素掩码，各视图独立）
 - 运行时实现：`app/sparkle-effects.mjs`（`app/index.html` 在 polish / perf 之后调用 `installSparkleEffects(viewer)`）
+- **注意**：本页记录的是 showcase 效果迭代。自 2026-12-28 起真实性模式 `app/sparkle-realism.mjs` 默认开启（`?real=0` 回到本页 showcase 效果），复现下表 URL 时需带 `real=0`（`bench/run-views.mjs` 内已更新为 `?real=0&fx=...`）；真实性模式对比见 [`REALISM-EVALUATION.md`](REALISM-EVALUATION.md)。
 
 ## 1. 迭代与 URL 配置
 
