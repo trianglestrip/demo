@@ -15,14 +15,15 @@
  *   6. neutralise showcase art: boostFactors -> (1,1,1), reflectivity -> 0.5 (so reflectivity*2 = 1),
  *      diamond star glint disabled (non-physical for the naked eye); bloom/ACES kept
  *
- * URL switches: ?real=1 enable, ?real=0 disable; ?realSpec=0 / realPath=0 / realBiref=0 /
- *   realPleo=0 / realNeutral=0 / realGlint=1 / realBounces=8 can toggle individual parts.
+ * Enabled by default; ?real=0 restores the showcase look (dispersion x1.25, showcase tints,
+ * glint, artist boost/reflectivity). ?real=1 forces on; ?realSpec=0 / realPath=0 / realBiref=0 /
+ *   realPleo=0 / realNeutral=0 / realGlint=1 / realBounces=8 toggle individual parts.
  */
 import { Vector3 } from './viewer-readable.mjs';
 import { SPARKLE_SPECIES_PRESETS, resolveGemSpecies } from './sparkle-polish.mjs';
 
 export const SPARKLE_REALISM_DEFAULTS = {
-  enabled: false,
+  enabled: true, // realism mode on by default; ?real=0 restores the previous showcase look
   physicalDispersion: true,
   spectralAbsorption: true,
   fullPathDispersion: true,
@@ -135,40 +136,40 @@ export function calibrateRealisticGem(material) {
 
   if (species === 'sapphire') {
     // pink sapphire (Cr3+ bands absorb green/yellow, transmit red + blue): pink
-    return { species, tint: [0.94, 0.67, 0.82], absorb: 1.4, biref: 0.008, pleoColor: null, pleoAmount: 0, label: 'sapphire-pink' };
+    return { species, tint: [0.96, 0.58, 0.78], absorb: 1.6, biref: 0.008, pleoColor: null, pleoAmount: 0, label: 'sapphire-pink' };
   }
   if (species === 'amethyst') {
     // quartz (Fe4+ centre: green/yellow absorption, red+blue transmission): violet
-    return { species, tint: [0.80, 0.48, 0.95], absorb: 1.4, biref: 0.009, pleoColor: null, pleoAmount: 0, label: 'amethyst' };
+    return { species, tint: [0.78, 0.42, 0.95], absorb: 1.8, biref: 0.009, pleoColor: null, pleoAmount: 0, label: 'amethyst' };
   }
   if (species === 'peridot') {
     // olivine (Fe2+: blue & red absorption, yellow-green transmission): olive/yellow-green
-    return { species, tint: [0.66, 0.90, 0.34], absorb: 1.05, biref: 0.036, pleoColor: null, pleoAmount: 0, label: 'peridot' };
+    return { species, tint: [0.70, 0.90, 0.30], absorb: 1.5, biref: 0.036, pleoColor: null, pleoAmount: 0, label: 'peridot' };
   }
   if (species === 'tanzanite') {
     // zoisite: blue-violet body with trichroic purple/pink shift with view angle
-    return { species, tint: [0.32, 0.46, 0.92], absorb: 1.2, biref: 0.009, pleoColor: [0.74, 0.38, 0.86], pleoAmount: 0.55, label: 'tanzanite' };
+    return { species, tint: [0.42, 0.36, 0.92], absorb: 1.6, biref: 0.009, pleoColor: [0.80, 0.40, 0.86], pleoAmount: 0.55, label: 'tanzanite' };
   }
   // diamond species (diamond / diamond-blue / diamond-pink)
   if (sat < 0.14) {
-    return { species, tint: [0.94, 0.94, 0.95], absorb: 0.5, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
+    return { species, tint: [0.96, 0.96, 0.97], absorb: 0.6, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
   }
   if (c.b > c.r * 1.15 && c.b >= c.g * 1.03) {
     // fancy blue diamond (Type IIb boron: yellow/red absorption tail)
-    return { species, tint: [0.38, 0.68, 0.96], absorb: 1.2, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-blue' };
+    return { species, tint: [0.42, 0.62, 0.95], absorb: 1.5, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-blue' };
   }
   if (c.g > c.r * 1.25 && c.g > c.b * 1.25) {
     // fancy green/teal diamond
-    return { species, tint: [0.50, 0.93, 0.68], absorb: 1.0, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-green' };
+    return { species, tint: [0.52, 0.92, 0.62], absorb: 1.3, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-green' };
   }
   if (c.r > c.g * 1.2) {
     if (c.r > 0.6 && c.g < 0.34) {
       // vivid pink/red diamond (broad ~550nm absorption band)
-      return { species, tint: [0.97, 0.50, 0.64], absorb: 1.2, biref: 0, pleoColor: null, pleoAmount: 0, label: rawName.includes('pink') || true ? 'diamond-pink' : 'diamond-red' };
+      return { species, tint: [0.98, 0.34, 0.50], absorb: 1.6, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-pink' };
     }
-    return { species, tint: [0.96, 0.64, 0.82], absorb: 1.1, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-pink' };
+    return { species, tint: [0.97, 0.62, 0.82], absorb: 1.3, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-pink' };
   }
-  return { species, tint: [0.94, 0.94, 0.95], absorb: 0.5, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
+  return { species, tint: [0.96, 0.96, 0.97], absorb: 0.6, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
 }
 
 export function installSparkleRealism(viewer, options = {}) {
@@ -192,7 +193,7 @@ export function installSparkleRealism(viewer, options = {}) {
   } catch { /* ignore */ }
 
   if (!cfg.enabled) {
-    console.info('[sparkle-realism] disabled (enable with ?real=1)');
+    console.info('[sparkle-realism] disabled (?real=0 showcase mode)');
     return { enabled: false };
   }
 

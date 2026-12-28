@@ -24,11 +24,12 @@ const OUT_URL_BASE = '/' + path.relative(ROOT, OUT_DIR).replace(/\\/g, '/') + '/
 fs.mkdirSync(path.join(OUT_DIR, 'masks'), { recursive: true });
 
 const ITERATIONS = [
-  { id: 'v0', label: 'v0 基线', desc: '当前已上线状态（物理种类预设+美术补偿+性能优化；fx 全关）', query: '?fx=0' },
-  { id: 'v1', label: 'v1 +弹射 8 次', desc: 'rayBounces 5 → 8（更多内部弹射，火彩/闪点更强）', query: '?fx=0&rays=8' },
-  { id: 'v2', label: 'v2 +色散 ×1.25', desc: '在种类物理色散上再乘 1.25（± 色散分离更明显）', query: '?fx=0&rays=8&disp=1.25' },
-  { id: 'v3', label: 'v3 +逐材质环境旋转差', desc: '每材质 envMapRotationOffset ∈ [-0.35, 0.35] rad（66 个材质打散反射高光分布）', query: '?fx=0&rays=8&disp=1.25&envSpread=0.7' },
-  { id: 'v4', label: 'v4 +钻石星芒 glint（最终默认）', desc: 'CombinedPost 材质扩展 + GBuffer 钻石掩码 bit3：高光十字/斜向星芒（intensity 0.3 / threshold 3.0 / radius 64）', query: '' },
+  // 这些是 showcase 效果迭代记录（真实性模式默认开启后需显式 real=0）
+  { id: 'v0', label: 'v0 基线', desc: 'showcase 基线（物理种类预设+美术补偿+性能优化；fx 全关）', query: '?real=0&fx=0' },
+  { id: 'v1', label: 'v1 +弹射 8 次', desc: 'rayBounces 5 → 8（更多内部弹射，火彩/闪点更强）', query: '?real=0&fx=0&rays=8' },
+  { id: 'v2', label: 'v2 +色散 ×1.25', desc: '在种类物理色散上再乘 1.25（± 色散分离更明显）', query: '?real=0&fx=0&rays=8&disp=1.25' },
+  { id: 'v3', label: 'v3 +逐材质环境旋转差', desc: '每材质 envMapRotationOffset ∈ [-0.35, 0.35] rad（66 个材质打散反射高光分布）', query: '?real=0&fx=0&rays=8&disp=1.25&envSpread=0.7' },
+  { id: 'v4', label: 'v4 +钻石星芒 glint（showcase 默认）', desc: 'CombinedPost 材质扩展 + GBuffer 钻石掩码 bit5：高光十字/斜向星芒（intensity 0.3 / threshold 3.0 / radius 64）', query: '?real=0' },
 ];
 const VIEW_IDS = ['default', 'view1', 'view2', 'view3'];
 

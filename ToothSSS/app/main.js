@@ -217,16 +217,19 @@ async function loadTooth(url) {
   if (!res.ok) throw new Error(`加载牙列网格失败（HTTP ${res.status}）`);
   const buf = await res.arrayBuffer();
   const dv = new DataView(buf);
-  if (buf.byteLength < 16 || dv.getUint32(0, true) !== 0x544f4f54 || dv.getUint32(4, true) !== 2) {
-    throw new Error('teeth.bin 文件头 / 版本不匹配（需要 v2）');
+  const magic = dv.getUint32(0, true);
+  const version = dv.getUint32(4, true);
+  if (buf.byteLength < 16 || magic !== 0x544f4f54 || (version !== 2 && version !== 3)) {
+    throw new Error('teeth.bin 文件头 / 版本不匹配（需要 v2/v3）');
   }
   const vertexCount = dv.getUint32(8, true);
   const indexCount = dv.getUint32(12, true);
-  const STRIDE = 9;
+  const STRIDE = version === 3 ? 10 : 9;
   const f32 = new Float32Array(buf, 16, vertexCount * STRIDE);
 
   const positions = new Float32Array(vertexCount * 3);
   const normals = new Float32Array(vertexCount * 3);
+  const uvs = version === 3 ? new Float32Array(vertexCount * 2) : null;
   const thickness = new Float32Array(vertexCount);
   const ao = new Float32Array(vertexCount);
   const zone = new Float32Array(vertexCount);
@@ -237,9 +240,16 @@ async function loadTooth(url) {
     const x = f32[o], y = f32[o + 1], z = f32[o + 2];
     positions[i * 3] = x; positions[i * 3 + 1] = y; positions[i * 3 + 2] = z;
     normals[i * 3] = f32[o + 3]; normals[i * 3 + 1] = f32[o + 4]; normals[i * 3 + 2] = f32[o + 5];
-    thickness[i] = f32[o + 6];
-    ao[i] = f32[o + 7];
-    zone[i] = f32[o + 8];
+    if (version === 3) {
+      uvs[i * 2] = f32[o + 6]; uvs[i * 2 + 1] = f32[o + 7];
+      thickness[i] = f32[o + 8];
+      ao[i] = f32[o + 9];
+      zone[i] = 0.5; // textured model: treat as generic crown-like for SSS tinting
+    } else {
+      thickness[i] = f32[o + 6];
+      ao[i] = f32[o + 7];
+      zone[i] = f32[o + 8];
+    }
     if (x < mn[0]) mn[0] = x; if (x > mx[0]) mx[0] = x;
     if (y < mn[1]) mn[1] = y; if (y > mx[1]) mx[1] = y;
     if (z < mn[2]) mn[2] = z; if (z > mx[2]) mx[2] = z;
@@ -261,6 +271,7 @@ async function loadTooth(url) {
   const geom = new THREE.BufferGeometry();
   geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geom.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+  if (uvs) geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
   geom.setAttribute('aThickness', new THREE.BufferAttribute(thickness, 1));
   geom.setAttribute('aAo', new THREE.BufferAttribute(ao, 1));
   geom.setAttribute('aZone', new THREE.BufferAttribute(zone, 1));
@@ -274,6 +285,7 @@ async function loadTooth(url) {
     center,
     fitR,
     fitY,
+    version,
   };
 }
 
@@ -356,6 +368,7 @@ function initMaterials() {
     vertexShader: GEOM_VERT,
     fragmentShader: ATTR_FRAG,
     side: THREE.DoubleSide,
+    uniforms: { uUseUv: { value: 0.0 } },
   });
 
   matBlur = new THREE.ShaderMaterial({
@@ -383,6 +396,8 @@ function initMaterials() {
       tBlur: { value: null },
       tData: { value: null },
       tAttr: { value: null },
+      tAlbedo: { value: null },
+      uHasAlbedoMap: { value: 0.0 },
       uViewMode: { value: 0 },
       uTime: { value: 0 },
       uAspect: { value: 1 },
@@ -1023,6 +1038,21 @@ async function boot() {
     return;
   }
   toothInfo = tooth;
+
+  if (tooth.version === 3) {
+    matAttr.uniforms.uUseUv.value = 1.0;
+    try {
+      const tex = await new THREE.TextureLoader().loadAsync('../assets/model_tex_0.jpg');
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.flipY = false;
+      tex.wrapS = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      matComposite.uniforms.tAlbedo.value = tex;
+      matComposite.uniforms.uHasAlbedoMap.value = 1.0;
+    } catch (e) {
+      console.warn('albedo texture load failed', e);
+    }
+  }
 
   initScene(tooth);
   applySize();
