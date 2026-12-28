@@ -339,9 +339,9 @@ void main() {
       vec3 albedo = mix(uColCervical, uColBody, smoothstep(0.00, 0.40, crownT));
       albedo = mix(albedo, uColIncisal, smoothstep(0.56, 0.98, crownT) * uCool * isCrown);
       albedo = mix(albedo, uColRoot * mix(1.0, 0.82, rootDeep), rootMask);
-      // 牙龈固有色：粉红偏暖，带一点血色/SSS感
-      vec3 gumAlbedo = mix(vec3(0.72, 0.36, 0.36), vec3(0.82, 0.46, 0.44), smoothstep(2.0, 10.0, thick));
-      gumAlbedo *= mix(0.88, 1.0, ao);
+      // 牙龈固有色：粉红偏红，湿润口腔黏膜感
+      vec3 gumAlbedo = mix(vec3(0.62, 0.24, 0.28), vec3(0.78, 0.38, 0.40), smoothstep(2.0, 12.0, thick));
+      gumAlbedo *= mix(0.82, 1.0, ao);
       albedo = mix(albedo, gumAlbedo, gumMask);
 
       // 牙本质核心暖色：厚处（体部中央）透出一点暖黄
@@ -400,13 +400,14 @@ void main() {
           // 透射轮廓光：薄边在背光下的暖白描边
           trans += uTransTint * uBackColor * uBackIntensity * uTransStrength * rim * (0.20 + 0.80 * thin) * 0.075 * (1.0 - gumMask);
 
-          // 牙龈：柔和的红色次表面散射（背光透过薄龈缘）
-          float gumThin = smoothstep(10.0, 1.5, thick);
-          vec3 gumT = exp(-vec3(0.55, 0.95, 1.10) * thick);
-          float gumBack = saturate((-dot(N, uBackDir) + 0.30) / 1.30);
-          trans += vec3(0.95, 0.35, 0.30) * gumT * uBackColor * uBackIntensity * 0.55
-                 * (0.25 + 0.75 * gumBack) * mix(0.25, 1.0, gumThin) * phase * gumMask;
-          diffuse += vec3(0.10, 0.02, 0.02) * blurIrr * gumMask * 0.35;
+          // 牙龈：柔和的红色次表面散射（背光透过薄龈缘）+ 湿润黏膜散射
+          float gumThin = smoothstep(10.0, 1.2, thick);
+          vec3 gumT = exp(-vec3(0.65, 1.25, 1.45) * thick);
+          float gumBack = saturate((-dot(N, uBackDir) + 0.35) / 1.35);
+          trans += vec3(0.90, 0.28, 0.28) * gumT * uBackColor * uBackIntensity * 0.75
+                 * (0.25 + 0.75 * gumBack) * mix(0.30, 1.0, gumThin) * phase * gumMask;
+          diffuse += vec3(0.18, 0.03, 0.04) * blurIrr * gumMask * 0.55;
+          diffuse += vec3(0.10, 0.02, 0.02) * rawIrr * gumMask * 0.18;
         }
 
         /* ---------- 高光：环境反射 + 釉质宽高光 + 清漆亮斑 + 背光轮廓光 ---------- */
@@ -426,7 +427,7 @@ void main() {
         float be = uCoatExp * 0.42;
         spec += uBackColor * uBackIntensity * (pow(ndhb, be) * (be + 8.0) / 25.13) * ndlb * uSpecCoat * 0.45;
 
-        vec3 c = diffuse + trans + opal + spec * mix(1.0, 0.32, gumMask);
+        vec3 c = diffuse + trans + opal + spec * mix(1.0, 0.55, gumMask);
         toothCol = linearToSrgb(acesFilm(c * uExposure));
       }
     }
