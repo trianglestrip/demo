@@ -10,4 +10,12 @@
 
 [在线演示](https://trianglestrip.github.io/demo/Diamond3d/app/)
 
+## ToothSSS
+
+牙齿次表面散射实时演示 —— WebGL2 多通道 SSS 管线：程序化上下两排牙列（28 颗）、逐通道屏幕空间扩散、厚度透射、清漆高光与 4 种观察模式（成片 / 关闭 SSS / 散射缓冲 / 厚度图）。
+
+![ToothSSS](ToothSSS/screenshots/demo-screenshot.png)
+
+[在线演示](https://trianglestrip.github.io/demo/ToothSSS/app/) · [说明文档](ToothSSS/README.md)
+
 更多 Demo 敬请期待…

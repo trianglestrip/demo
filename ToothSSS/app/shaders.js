@@ -1,0 +1,447 @@
+/**
+ * shaders.js — Tooth SSS 渲染管线全部 GLSL
+ *
+ * 管线：
+ *   ① 几何 Pass ×3（同一网格，三个片元着色器）：
+ *        light → RT_Light : RGB = 辐照度（直射漫反射 + 半球环境光），A = 牙体遮罩
+ *        data  → RT_Data  : RGB = 世界法线（编码），A = 视空间线性深度
+ *        attr  → RT_Attr  : R = 烘焙厚度(mm)，G = 烘焙 AO，B = 牙冠/牙根分区 zone（>0 牙冠，<0 牙根），A = 1
+ *   ② 可分离 SSS 高斯模糊：RT_Light → RT_BlurH → RT_BlurV
+ *        逐通道不同 σ(R>G>B)，深度感知权重 + 牙体遮罩；二次间距采样，近密远疏
+ *   ③ 合成 Pass → 画布：
+ *        固有色分区（颈缘→体部→切端→牙根）× 扩散辐照度
+ *        + 背光透射（Beer-Lambert 逐通道吸收 + 前向相位）
+ *        + 切端乳光 + 环境反射 / 釉质光泽 / 清漆亮斑 / 背光轮廓光
+ *        + ACES 色调映射、程序化影棚背景与背光光晕、暗角、抖动
+ */
+
+/* -------------------------------------------------------------------------- */
+/*  几何 Pass（三次复用同一顶点着色器）                                         */
+/* -------------------------------------------------------------------------- */
+export const GEOM_VERT = /* glsl */ `
+attribute float aThickness;
+attribute float aAo;
+attribute float aZone;
+
+varying vec3 vWorldPos;
+varying vec3 vWorldNormal;
+varying vec3 vModelPos;
+varying float vThickness;
+varying float vAo;
+varying float vZone;
+
+void main() {
+  vec4 wp = modelMatrix * vec4(position, 1.0);
+  vWorldPos = wp.xyz;
+  vWorldNormal = normalize(mat3(modelMatrix) * normal);
+  vModelPos = position;
+  vThickness = aThickness;
+  vAo = aAo;
+  vZone = aZone;
+  gl_Position = projectionMatrix * viewMatrix * wp;
+}
+`;
+
+export const LIGHT_FRAG = /* glsl */ `
+varying vec3 vWorldNormal;
+varying float vAo;
+
+uniform vec3 uKeyDir;
+uniform vec3 uKeyColor;
+uniform vec3 uFillDir;
+uniform vec3 uFillColor;
+uniform vec3 uRimDir;
+uniform vec3 uRimColor;
+uniform vec3 uSkyColor;
+uniform vec3 uGroundColor;
+uniform float uWrap;
+
+float saturate(float x) { return clamp(x, 0.0, 1.0); }
+
+void main() {
+  vec3 N = normalize(vWorldNormal);
+
+  // 直接漫反射：wrapped Lambert，让明暗交界线天然柔和
+  float kd = saturate((dot(N, uKeyDir) + uWrap) / (1.0 + uWrap));
+  float fd = saturate((dot(N, uFillDir) + uWrap) / (1.0 + uWrap));
+  float rd = saturate((dot(N, uRimDir) + uWrap) / (1.0 + uWrap));
+
+  vec3 irradiance = uKeyColor * kd + uFillColor * fd + uRimColor * rd;
+
+  // 半球环境光（乘以烘焙 AO）
+  vec3 ambient = mix(uGroundColor, uSkyColor, N.y * 0.5 + 0.5) * vAo;
+  irradiance += ambient;
+
+  gl_FragColor = vec4(irradiance, 1.0);
+}
+`;
+
+export const DATA_FRAG = /* glsl */ `
+varying vec3 vWorldPos;
+varying vec3 vWorldNormal;
+
+void main() {
+  vec3 N = normalize(vWorldNormal);
+  float viewDepth = -(viewMatrix * vec4(vWorldPos, 1.0)).z;
+  gl_FragColor = vec4(N * 0.5 + 0.5, viewDepth);
+}
+`;
+
+export const ATTR_FRAG = /* glsl */ `
+varying float vThickness;
+varying float vAo;
+varying float vZone;
+
+void main() {
+  // B 通道允许为负（牙根 zone < 0），RT_Attr 为 HalfFloat
+  gl_FragColor = vec4(vThickness, vAo, vZone, 1.0);
+}
+`;
+
+/* -------------------------------------------------------------------------- */
+/*  全屏 Pass 通用顶点着色器                                                    */
+/* -------------------------------------------------------------------------- */
+export const FS_VERT = /* glsl */ `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = vec4(position.xy, 0.0, 1.0);
+}
+`;
+
+/* -------------------------------------------------------------------------- */
+/*  可分离 SSS 高斯模糊（水平 / 垂直）                                          */
+/* -------------------------------------------------------------------------- */
+export const BLUR_FRAG = /* glsl */ `
+#define TAPS 20
+
+varying vec2 vUv;
+
+uniform sampler2D tLight;
+uniform sampler2D tDepth;
+uniform vec2 uTexel;
+uniform vec2 uDir;            // (1,0) 水平 | (0,1) 垂直
+uniform vec3 uSigma;          // 逐通道标准差（像素）
+uniform float uDepthFalloff;  // 深度穿透衰减（每 mm）
+
+float saturate(float x) { return clamp(x, 0.0, 1.0); }
+
+void main() {
+  // 显式 LOD 采样，避免循环内隐式导数告警
+  vec4 center = textureLod(tLight, vUv, 0.0);
+  if (center.a < 0.5) {
+    gl_FragColor = vec4(0.0);
+    return;
+  }
+
+  float centerDepth = textureLod(tDepth, vUv, 0.0).a;
+  vec3 sigma = max(uSigma, vec3(0.4));
+  float maxSigma = max(sigma.r, max(sigma.g, sigma.b));
+
+  vec3 acc = center.rgb;
+  vec3 wsum = vec3(1.0);
+
+  // 距离按 i² 增长：中心附近采样更密（照顾小 σ 的蓝通道），远端覆盖 3σ
+  for (int i = 1; i <= TAPS; i++) {
+    float fi = float(i) / float(TAPS);
+    float dist = 3.0 * maxSigma * fi * fi;
+    vec2 offset = uDir * dist * uTexel;
+
+    vec2 uvA = vUv + offset;
+    vec2 uvB = vUv - offset;
+    vec4 sA = textureLod(tLight, uvA, 0.0);
+    vec4 sB = textureLod(tLight, uvB, 0.0);
+    float dA = textureLod(tDepth, uvA, 0.0).a;
+    float dB = textureLod(tDepth, uvB, 0.0).a;
+
+    // 深度感知：较远的背面样本只允许有限渗透，避免前景被背面污染
+    float depthWA = saturate(1.0 - max(0.0, dA - centerDepth) * uDepthFalloff);
+    float depthWB = saturate(1.0 - max(0.0, dB - centerDepth) * uDepthFalloff);
+
+    // 逐通道高斯权重
+    vec3 g = exp(-0.5 * (dist * dist) / (sigma * sigma));
+
+    acc += sA.rgb * (sA.a * depthWA) * g + sB.rgb * (sB.a * depthWB) * g;
+    wsum += (sA.a * depthWA + sB.a * depthWB) * g;
+  }
+
+  gl_FragColor = vec4(acc / max(wsum, vec3(1e-4)), 1.0);
+}
+`;
+
+/* -------------------------------------------------------------------------- */
+/*  合成 Pass                                                                  */
+/* -------------------------------------------------------------------------- */
+export const COMPOSITE_FRAG = /* glsl */ `
+varying vec2 vUv;
+
+uniform sampler2D tRaw;
+uniform sampler2D tBlur;
+uniform sampler2D tData;
+uniform sampler2D tAttr;
+
+uniform int uViewMode;        // 0 成片 | 1 关闭 SSS | 2 散射缓冲 | 3 厚度图
+uniform float uTime;
+uniform float uAspect;
+uniform float uTanHalfFov;
+uniform mat3 uCamRot;
+uniform float uExposure;
+
+// ---- 材质 ----
+uniform vec3 uColCervical;
+uniform vec3 uColBody;
+uniform vec3 uColIncisal;
+uniform vec3 uColRoot;
+uniform float uCool;
+uniform float uSssStrength;
+uniform float uTransStrength;
+uniform float uTransPhase;
+uniform vec3 uAbsorb;
+uniform vec3 uTransTint;
+uniform float uOpalStrength;
+
+uniform float uF0;
+uniform float uSpecBroad;
+uniform float uSpecCoat;
+uniform float uGlossExp;
+uniform float uCoatExp;
+uniform float uRough;
+uniform float uEnvStrength;
+
+// ---- 灯光 ----
+uniform vec3 uKeyDir;
+uniform vec3 uKeyColor;
+uniform vec3 uBackDir;
+uniform vec3 uBackColor;
+uniform float uBackIntensity;
+uniform vec3 uBackGlowColor;
+uniform float uBackGlow;
+uniform vec2 uBackUv;
+
+float saturate(float x) { return clamp(x, 0.0, 1.0); }
+
+float hash12(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+
+vec3 linearToSrgb(vec3 c) {
+  c = max(c, vec3(0.0));
+  return mix(1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, c * 12.92, step(c, vec3(0.0031308)));
+}
+
+vec3 acesFilm(vec3 x) {
+  const float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
+  return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+}
+
+/* 厚度热力图（输出 sRGB 显示色）：薄 → 明亮暖色，厚 → 深靛蓝 */
+vec3 thicknessRamp(float t) {
+  vec3 c0 = vec3(1.000, 0.965, 0.830);
+  vec3 c1 = vec3(1.000, 0.710, 0.370);
+  vec3 c2 = vec3(0.930, 0.440, 0.300);
+  vec3 c3 = vec3(0.590, 0.280, 0.570);
+  vec3 c4 = vec3(0.190, 0.210, 0.450);
+  vec3 c5 = vec3(0.050, 0.070, 0.170);
+  vec3 col = mix(c0, c1, smoothstep(0.00, 0.20, t));
+  col = mix(col, c2, smoothstep(0.20, 0.42, t));
+  col = mix(col, c3, smoothstep(0.42, 0.64, t));
+  col = mix(col, c4, smoothstep(0.64, 0.84, t));
+  col = mix(col, c5, smoothstep(0.84, 1.00, t));
+  return col;
+}
+
+/* 程序化影棚背景 + 背光灯光晕（线性空间，返回线性颜色） */
+vec3 background(vec2 uv) {
+  vec2 p = (uv - vec2(0.46, 0.50)) * vec2(uAspect, 1.0);
+  float r = length(p);
+
+  // 深墨青基底：光源方向稍亮，四周沉入暗部
+  vec3 base = mix(vec3(0.030, 0.074, 0.086), vec3(0.004, 0.011, 0.016), smoothstep(0.02, 0.70, r));
+  base += vec3(0.012, 0.030, 0.036) * smoothstep(0.95, -0.05, uv.y) * 0.35;
+
+  // 背光光源：暖色灯芯 + 紧凑双层光晕 + 极细环纹（避免冲淡暗部）
+  vec2 lp = (uv - uBackUv) * vec2(uAspect, 1.0);
+  float ld = length(lp);
+  float halo = exp(-ld * 11.0) * 0.30 + exp(-ld * 4.6) * 0.075;
+  float core = smoothstep(0.040, 0.008, ld);
+  float ring = exp(-pow((ld - 0.155) * 15.0, 2.0)) * 0.022;
+  base += uBackGlowColor * (halo + core * 0.90 + ring) * uBackGlow;
+  return base;
+}
+
+/* 程序化影棚环境（用于釉质/清漆反射） */
+vec3 studioEnv(vec3 d, float rough) {
+  vec3 col = mix(vec3(0.020, 0.034, 0.044), vec3(0.052, 0.090, 0.110), smoothstep(-0.7, 0.9, d.y));
+
+  // 主柔光箱：跟随主光方向
+  float k = saturate(dot(d, normalize(uKeyDir)));
+  col += uKeyColor * pow(k, mix(28.0, 3.0, rough)) * mix(1.35, 0.30, rough);
+
+  // 冷色条形灯（右后上方）
+  vec3 stripDir = normalize(vec3(0.66, 0.30, -0.42));
+  float s = saturate(dot(d, stripDir));
+  col += vec3(0.36, 0.62, 0.78) * pow(s, mix(34.0, 4.0, rough)) * mix(0.95, 0.22, rough);
+
+  // 底部暖色反光板
+  col += vec3(0.075, 0.052, 0.038) * smoothstep(0.05, -0.95, d.y);
+  return col;
+}
+
+void main() {
+  vec2 uv = vUv;
+  vec4 rawT = texture2D(tRaw, uv);
+  float mask = rawT.a;
+
+  vec3 bg = linearToSrgb(acesFilm(background(uv) * uExposure));
+  vec3 col = bg;
+
+  if (mask > 0.002) {
+    vec4 data = texture2D(tData, uv);
+    vec4 attr = texture2D(tAttr, uv);
+
+    float thick = attr.r;
+    float ao = attr.g;
+    float zone = attr.b;
+
+    vec3 toothCol;
+
+    if (uViewMode == 3) {
+      /* ---------- 厚度图 ---------- */
+      float t = clamp(thick / 8.0, 0.0, 1.0);
+      toothCol = thicknessRamp(t);
+      // 等厚线：每 1 mm 一条细线
+      float iso = abs(fract(thick + 0.5) - 0.5);
+      toothCol *= mix(0.74, 1.0, smoothstep(0.012, 0.050, iso));
+      // 轻微立体感（用 N·V 做一点明暗，避免完全平板）
+      vec3 Nt = normalize(data.rgb * 2.0 - 1.0);
+      float nr = saturate(dot(Nt, normalize(vec3(-0.35, 0.45, 0.82))));
+      toothCol *= 0.80 + 0.26 * nr;
+    } else {
+      vec3 N = normalize(data.rgb * 2.0 - 1.0);
+      float depth = data.a;
+      vec2 ndc = uv * 2.0 - 1.0;
+      vec3 viewPos = vec3(ndc.x * uTanHalfFov * uAspect, ndc.y * uTanHalfFov, -1.0) * depth;
+      vec3 worldPos = cameraPosition + uCamRot * viewPos;
+      vec3 V = normalize(cameraPosition - worldPos);
+      float ndv = saturate(dot(N, V));
+
+      /* ---------- 固有色分区 ----------
+       * zone：每颗牙独立编码（>0 牙冠高度 0→1，<0 牙根深度 0→-1）
+       * 牙龈：zone < -1.5（-2 上颌龈，-3 下颌龈）
+       * 颈缘暖象牙 → 体部象牙白 → 切端冷蓝白；牙根为偏亮的牙本质/牙骨质色（更透亮） */
+      float gumMask = 1.0 - smoothstep(-1.6, -1.4, zone);
+      float crownT = clamp(zone, 0.0, 1.0);
+      float rootMask = (1.0 - smoothstep(-0.05, 0.03, zone)) * (1.0 - gumMask);
+      float isCrown = (1.0 - rootMask) * (1.0 - gumMask);
+      float rootDeep = smoothstep(0.0, 1.0, -zone) * (1.0 - gumMask);
+      vec3 albedo = mix(uColCervical, uColBody, smoothstep(0.00, 0.40, crownT));
+      albedo = mix(albedo, uColIncisal, smoothstep(0.56, 0.98, crownT) * uCool * isCrown);
+      albedo = mix(albedo, uColRoot * mix(1.0, 0.82, rootDeep), rootMask);
+      // 牙龈固有色：粉红偏暖，带一点血色/SSS感
+      vec3 gumAlbedo = mix(vec3(0.72, 0.36, 0.36), vec3(0.82, 0.46, 0.44), smoothstep(2.0, 10.0, thick));
+      gumAlbedo *= mix(0.88, 1.0, ao);
+      albedo = mix(albedo, gumAlbedo, gumMask);
+
+      // 牙本质核心暖色：厚处（体部中央）透出一点暖黄
+      float dentin = smoothstep(2.6, 5.2, thick) * smoothstep(0.06, 0.34, crownT) * (1.0 - smoothstep(0.72, 0.98, crownT)) * isCrown;
+      albedo *= mix(vec3(1.0), vec3(1.03, 0.93, 0.80), dentin * 0.34);
+
+      vec3 rawIrr = rawT.rgb;
+      vec3 blurIrr = texture2D(tBlur, uv).rgb;
+
+      if (uViewMode == 2) {
+        /* ---------- 散射缓冲：SSS 扩散后的辐照度（暖色温映射：暗 → 亮） ---------- */
+        float lum = dot(blurIrr, vec3(0.28, 0.56, 0.16));
+        vec3 c = mix(vec3(0.035, 0.078, 0.108), vec3(0.62, 0.26, 0.15), smoothstep(0.015, 0.48, lum));
+        c = mix(c, vec3(1.00, 0.66, 0.34), smoothstep(0.38, 0.86, lum));
+        c = mix(c, vec3(1.00, 0.94, 0.82), smoothstep(0.80, 1.24, lum));
+        toothCol = c;
+      } else {
+        /* ---------- 成片 / 关闭 SSS 对照 ---------- */
+        bool sssOn = (uViewMode == 0);
+        // 散射权重：保留一部分原始直接光以维持体积感，其余替换为扩散后的辐照度
+        float sssW = sssOn ? clamp(uSssStrength, 0.0, 1.0) * 0.86 : 0.0;
+        vec3 diffIrr = sssOn ? mix(rawIrr, blurIrr, sssW) : rawIrr;
+        vec3 diffuse = albedo * diffIrr;
+
+        vec3 trans = vec3(0.0);
+        vec3 opal = vec3(0.0);
+        if (sssOn) {
+          /* ---------- 背光透射 ----------
+           * Beer-Lambert 逐通道吸收（蓝绿衰减快 → 薄处透出琥珀暖光）
+           * 更通透：吸收更有选择性，让切端 / 牙尖 / 薄壁真正“发光”，厚处保持象牙质感 */
+          float thin = smoothstep(6.2, 0.8, thick);
+          vec3 T = exp(-uAbsorb * thick);
+          float backFace = saturate((-dot(N, uBackDir) + 0.42) / 1.42);
+          float phase = pow(saturate(dot(V, -uBackDir)), uTransPhase);
+          float exitW = 0.40 + 0.60 * ndv;
+          float rootAtten = mix(1.0, 0.22, rootMask);
+          float thickAtten = mix(0.30, 1.0, thin);
+          float incisal = smoothstep(0.30, 0.92, crownT) * isCrown;
+          trans = uTransTint * T * uBackColor * uBackIntensity * uTransStrength
+                * (0.15 + 0.85 * backFace) * thickAtten * (0.65 + 0.35 * incisal)
+                * phase * exitW * rootAtten * (1.0 - gumMask);
+
+          // 体内散射：薄处被内部散射光“打亮”的乳白光（厚处很弱，保留体积与阴影）
+          vec3 milkCol = mix(albedo, uTransTint, 0.55);
+          float milkW = mix(0.01, 0.10, thin * thin) * (0.55 + 0.45 * incisal);
+          diffuse += milkCol * diffIrr * milkW * (1.0 - gumMask);
+
+          // 透射泛光：背光透过薄壁后溢出表面的暖白柔光
+          float halo = mix(0.0, 0.075, thin);
+          trans += milkCol * uBackColor * uBackIntensity * uTransStrength
+                 * halo * (0.30 + 0.70 * thin) * (1.0 - gumMask);
+
+          /* ---------- 切端乳光：薄 + 掠射角处的冷色边缘辉光 ---------- */
+          float rim = pow(1.0 - ndv, 2.0);
+          opal = vec3(0.50, 0.73, 1.00) * rim * (0.40 + 0.60 * thin) * mix(0.70, 1.70, thin) * (0.55 + 0.45 * incisal) * uOpalStrength * (1.0 - gumMask);
+          // 透射轮廓光：薄边在背光下的暖白描边
+          trans += uTransTint * uBackColor * uBackIntensity * uTransStrength * rim * (0.20 + 0.80 * thin) * 0.075 * (1.0 - gumMask);
+
+          // 牙龈：柔和的红色次表面散射（背光透过薄龈缘）
+          float gumThin = smoothstep(10.0, 1.5, thick);
+          vec3 gumT = exp(-vec3(0.55, 0.95, 1.10) * thick);
+          float gumBack = saturate((-dot(N, uBackDir) + 0.30) / 1.30);
+          trans += vec3(0.95, 0.35, 0.30) * gumT * uBackColor * uBackIntensity * 0.55
+                 * (0.25 + 0.75 * gumBack) * mix(0.25, 1.0, gumThin) * phase * gumMask;
+          diffuse += vec3(0.10, 0.02, 0.02) * blurIrr * gumMask * 0.35;
+        }
+
+        /* ---------- 高光：环境反射 + 釉质宽高光 + 清漆亮斑 + 背光轮廓光 ---------- */
+        vec3 R = reflect(-V, N);
+        vec3 env = studioEnv(R, uRough);
+        float fres = uF0 + (1.0 - uF0) * pow(1.0 - ndv, 5.0);
+        vec3 spec = env * uEnvStrength * mix(0.50, 1.0, fres) * mix(0.65, 1.0, ao);
+
+        float ndh = saturate(dot(N, normalize(V + uKeyDir)));
+        float wrapL = saturate((dot(N, uKeyDir) + 0.20) / 1.20);
+        spec += uKeyColor * (pow(ndh, uGlossExp) * (uGlossExp + 8.0) / 25.13) * wrapL * uSpecBroad;
+        spec += uKeyColor * (pow(ndh, uCoatExp) * (uCoatExp + 8.0) / 25.13) * wrapL * uSpecCoat;
+
+        vec3 Hb = normalize(V + uBackDir + vec3(0.0, 0.0, 1e-4));
+        float ndhb = saturate(dot(N, Hb));
+        float ndlb = saturate(dot(N, uBackDir));
+        float be = uCoatExp * 0.42;
+        spec += uBackColor * uBackIntensity * (pow(ndhb, be) * (be + 8.0) / 25.13) * ndlb * uSpecCoat * 0.45;
+
+        vec3 c = diffuse + trans + opal + spec * mix(1.0, 0.32, gumMask);
+        toothCol = linearToSrgb(acesFilm(c * uExposure));
+      }
+    }
+
+    // 利用 RT_Light 的 MSAA 解析 alpha 作为边缘覆盖度，做轮廓抗锯齿
+    col = mix(bg, toothCol, mask);
+  }
+
+  // 暗角（显示空间）
+  float vig = smoothstep(1.32, 0.42, length((uv - 0.5) * vec2(uAspect * 0.70, 1.0)));
+  col *= mix(0.74, 1.0, vig);
+
+  // 细微抖动消除暗部渐变色带
+  col += (hash12(gl_FragCoord.xy + fract(uTime) * 97.0) - 0.5) / 255.0;
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
