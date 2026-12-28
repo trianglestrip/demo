@@ -154,6 +154,8 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 | `Diamond3d/app/sparkle-polish.mjs` | 新增：运行时闪亮优化模块（shader 修正 + 种类预设 + 粉色拆分 + 美术补偿 + 可选捕获图重烘焙） |
 | `Diamond3d/app/sparkle-perf.mjs` | 新增：运行时性能优化（跨 parent 钻石实例化 350→66 draw；非钻石静态合批 833→2；`?perf=0` / `?instancing=0` / `?mergeStatic=0`） |
 | `Diamond3d/bench/out/perf/**` | 新增：性能基准结果（draw calls 2940→210、CPU 提交/帧时 29.8→2.6ms、视觉 A/B 截图） |
+| `Diamond3d/app/sparkle-effects.mjs` | 新增：效果增强（rayBounces 8 / 色散 ×1.25 / 逐材质 env 旋转差 / 钻石星芒 glint；`?fx=0` 可关） |
+| `Diamond3d/bench/run-views.mjs` · `EFFECT-ITERATIONS.md` · `out/effect/**` | 新增：多视图效果迭代截图（4 视角 × v0–v4 + 2×2 拼图）+ 指标/diff 记录 |
 | `Diamond3d/app/index.html` | 修改（+4 行）：引入 `installSparklePolish` 并在 `viewer.load()` 后调用 |
 | `Diamond3d/bench/run-bench.mjs` | 新增：基准脚本（视觉/性能/diff，含 URL 变体对照） |
 | `Diamond3d/bench/summarize.mjs` | 新增：结果汇总表格输出 |
@@ -177,3 +179,18 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 - 新增 `app/sparkle-perf.mjs`：**跨 parent 钻石实例化**（350 mesh 中 4 组 157/55/41/35 共 288 个合成 4 个 `InstancedMesh`，其余 62 个单件）＋**非钻石静态合批**（833 个共享铂金材质 mesh 按属性布局合成 2 个 mesh）。
 - 结果（`bench/out/perf/results.json`）：每帧 draw calls **2940 → 210（−92.9%）**，场景 mesh 1186 → 71；同页 A/B 交替测量单帧 **29.8ms → 2.6ms（ratio 0.087，−91.3%）**，CPU 提交耗时同为 29.8ms → 2.6ms（原场景在 WebGL/ANGLE 下是 draw-call/CPU 受限）；三角形数 +9.2%（合并环整体渲染）；视觉同页 A/B 差 meanAbs 0.61/255（重复噪声 0.35），肉眼无差别；拾取/材质面板验证通过。
 - 运行时开关：`?perf=0` 全关、`?instancing=0`、`?mergeStatic=0`；`window.__sparklePerf = { apply, revert, stats }`。
+
+## 9. 效果增强迭代（2026-12-28，详见 `bench/EFFECT-ITERATIONS.md`）
+
+新增 `app/sparkle-effects.mjs`（在 polish / perf 之后调用），按迭代逐步叠加并用 `bench/run-views.mjs` 每次截图 4 个固定视角（default + CameraView1/2/3）存到 `bench/out/effect/<v0..v4>/`，记录在 `bench/EFFECT-ITERATIONS.md`：
+
+| 迭代 | 改动 | 默认视图 fire% | glints | coloredGlints | glintEnergy | clipped% |
+|---|---|---|---|---|---|---|
+| v0 基线 | `?fx=0` | 6.558 | 2437 | 104 | 586.1 | 0.884 |
+| v1 | +`rayBounces 8` | 7.523 | 2537 | 113 | 610.6 | 1.005 |
+| v2 | +`dispersion ×1.25` | 7.792 | 2514 | 132 | 601.8 | 1.060 |
+| v3 | +逐材质 `envMapRotationOffset`（±0.35 rad） | 7.938 | 2603 | 144 | 641.6 | 1.114 |
+| **v4（默认）** | +钻石星芒 glint（CombinedPost 扩展 + GBuffer bit3 掩码） | **8.255 (+25.9%)** | **2802 (+15.0%)** | **163 (+56.7%)** | **670.8 (+14.5%)** | **2.425** |
+
+- 最终默认：`rayBounces=8, dispersionBoost=1.25, envRotationSpread=0.7, glintIntensity=0.3, glintThreshold=3.0, glintRadius=64`；URL 开关 `?fx=0`、`?rays=5`、`?disp=1`、`?envSpread=0`、`?glint=0`、`?glintIntensity=` 等可逐项回退。
+- 实测帧耗时：效果增强后仍受性能优化红利（draw calls 210/帧），`r.render+finish` 6–7ms 量级（MX550，测试机负载波动下 5–30ms 不等）。

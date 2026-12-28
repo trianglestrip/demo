@@ -70,6 +70,7 @@
       HierarchyUiPlugin, MaterialConfiguratorPlugin } from './viewer-readable.mjs';
     import { installSparklePolish } from './sparkle-polish.mjs';
     import { installSparklePerf } from './sparkle-perf.mjs';
+    import { installSparkleEffects } from './sparkle-effects.mjs';
 
     const canvas = document.createElement('canvas');
     canvas.id = 'canvas';
@@ -104,6 +105,8 @@
     // 性能优化：跨 parent 的钻石实例化 + 非钻石静态网格合批（draw calls ~1186 -> ~70，视觉不变）
     // 可用 ?perf=0 关闭，或 ?instancing=0 / ?mergeStatic=0 分别关闭
     installSparklePerf(viewer);
+    // 效果增强：rayBounces 8 / 色散 ×1.25 / 逐材质 env 旋转差 / 钻石专属星芒 glint（?fx=0 全关）
+    installSparkleEffects(viewer);
 
     // 默认展开 Configuration 根面板（让各插件面板与材质参数可见），
     // 之后各 folder 折叠状态由用户控制，选中 mesh 只展开材质参数

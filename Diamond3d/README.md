@@ -60,13 +60,15 @@ GBuffer → SSR / SSAO → RenderPass2 → Progressive(TAA) → Bloom → Combin
 - 按宝石种类的 IOR / 色散物理预设（钻石 / 粉蓝宝 / 紫晶 / 橄榄石 / 坦桑石），15 个误命名的粉色材质拆为 `diamond-pink`
 - 低 IOR 彩宝的反射亮度与体色吸收美术补偿；法线捕获图保持 512（降到 256 会出现内部块状锯齿）
 - 性能优化 `app/sparkle-perf.mjs`：跨 parent 钻石实例化（288 个碎钻 → 4 个 InstancedMesh）+ 非钻石静态合批（833 → 2 mesh），每帧 draw calls 2940 → 210、单帧 29.8ms → 2.6ms（MX550/ANGLE）
+- 效果增强 `app/sparkle-effects.mjs`：`rayBounces=8`、色散 ×1.25、逐材质环境旋转差（±0.35 rad）、钻石专属星芒 glint（CombinedPost 扩展 + GBuffer 钻石掩码）；默认视图 fire% 6.56 → 8.26 (+25.9%)、彩色闪点 104 → 163 (+56.7%)
 
-URL 开关：`?sparkle=0` 全关；`?species=0&splitPink=0` 仅保留 shader 修正；`?reflMatch=0` / `?absComp=0` 关闭补偿；`?dispersionBoost=1.2` 增强火彩；`?perf=0` 关闭性能优化（或 `?instancing=0` / `?mergeStatic=0`）。
+URL 开关：`?sparkle=0` 全关；`?species=0&splitPink=0` 仅保留 shader 修正；`?reflMatch=0` / `?absComp=0` 关闭补偿；`?dispersionBoost=1.2` 增强火彩；`?perf=0` 关闭性能优化（或 `?instancing=0` / `?mergeStatic=0`）；`?fx=0` 关闭效果增强（或 `?rays=5` / `?disp=1` / `?envSpread=0` / `?glint=0`）。
 
 详细改动、基准方法与 before/after 数据：
 
 - [`report/05-SPARKLE-OPTIMIZATION.md`](report/05-SPARKLE-OPTIMIZATION.md) —— 改动整理与结论
 - [`bench/README.md`](bench/README.md) · [`bench/RESULTS.md`](bench/RESULTS.md) —— 可复现基准与全部参数扫描 / 对比记录
+- [`bench/EFFECT-ITERATIONS.md`](bench/EFFECT-ITERATIONS.md) —— 效果迭代多视图截图与指标对比（v0–v4，含拼图）
 
 ## 工程结构
 
