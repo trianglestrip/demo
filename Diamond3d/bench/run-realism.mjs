@@ -18,9 +18,9 @@ const OUT_URL_BASE = '/' + path.relative(ROOT, OUT_DIR).replace(/\\/g, '/') + '/
 const MASK_URL_BASE = '/Diamond3d/bench/out/effect/masks/';
 const VIEW_IDS = ['default', 'view1', 'view2', 'view3'];
 const MODES = [
-  { id: 'showcase', label: 'showcase 默认（?real=0）', query: '?real=0', desc: '美术增强：色散×1.25、showcase 色彩、星芒、boost/reflectivity 原值' },
-  { id: 'real', label: 'realistic 真实性模式（?real=1）', query: '?real=1', desc: '物理色散 1.0 + 3 波段体吸收谱 + 全路径 R/G/B 色散 + 双折射 + 坦桑多色性 + 中性 boost/reflectivity + 关闭星芒' },
-  { id: 'real_b5', label: 'realistic · 弹射 5（对照）', query: '?real=1&realBounces=5', desc: '真实性模式但 rayBounces 8→5，观察全路径色散的成本/观感权衡' },
+  { id: 'showcase', label: 'showcase（?real=0）', query: '?real=0', desc: '美术增强：色散×1.25、showcase 色彩、星芒、boost/reflectivity 原值' },
+  { id: 'real', label: 'realistic 默认（?real=1，bounces 5）', query: '?real=1', desc: '物理色散 1.0 + 分品种 3 波段体吸收谱 + 全路径 R/G/B 色散（5 弹射，抑制彩虹噪点）+ 双折射 + 坦桑多色性 + 中性 boost/reflectivity + 关闭星芒' },
+  { id: 'real_b8', label: 'realistic · 弹射 8（?real=1&realBounces=8）', query: '?real=1&realBounces=8', desc: '全路径色散 8 弹射：火彩更强但彩虹片/成本更高' },
 ];
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const CROPS = {

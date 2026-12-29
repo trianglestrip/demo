@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-28T09:39:24.963Z",
+  "startedAt": "2026-12-29T06:18:44.784Z",
   "views": [
     "default",
     "view1",
@@ -9,45 +9,45 @@
   "modes": {
     "showcase": {
       "id": "showcase",
-      "label": "showcase 默认（?real=0）",
+      "label": "showcase（?real=0）",
       "desc": "美术增强：色散×1.25、showcase 色彩、星芒、boost/reflectivity 原值",
       "query": "?real=0",
       "views": {
         "default": {
           "stats": {
-            "wholeMeanLum": 0.6953,
+            "wholeMeanLum": 0.691,
             "diamondPx": 384896,
             "coverPct": 37.59,
-            "meanLum": 0.5064,
-            "b90": 3.856,
-            "b95": 2.157,
-            "b98": 1.502,
+            "meanLum": 0.5062,
+            "b90": 3.85,
+            "b95": 2.156,
+            "b98": 1.501,
             "clipped": 2.436,
-            "chromaMean": 0.1895,
-            "satFirePct": 8.25,
-            "glints": 2870,
-            "coloredGlints": 163,
-            "glintEnergy": 670.7,
-            "hfEnergy": 43.654
+            "chromaMean": 0.1898,
+            "satFirePct": 8.301,
+            "glints": 2876,
+            "coloredGlints": 168,
+            "glintEnergy": 672.3,
+            "hfEnergy": 43.721
           },
           "screenshot": "/Diamond3d/bench/out/realism/showcase/default.png"
         },
         "view1": {
           "stats": {
-            "wholeMeanLum": 0.7973,
+            "wholeMeanLum": 0.7953,
             "diamondPx": 162307,
             "coverPct": 15.85,
-            "meanLum": 0.4791,
-            "b90": 2.237,
-            "b95": 1.092,
+            "meanLum": 0.479,
+            "b90": 2.234,
+            "b95": 1.091,
             "b98": 0.593,
-            "clipped": 0.832,
+            "clipped": 0.833,
             "chromaMean": 0.1718,
-            "satFirePct": 7.914,
-            "glints": 1865,
+            "satFirePct": 7.913,
+            "glints": 1863,
             "coloredGlints": 84,
-            "glintEnergy": 466.8,
-            "hfEnergy": 62.076
+            "glintEnergy": 465.8,
+            "hfEnergy": 61.88
           },
           "screenshot": "/Diamond3d/bench/out/realism/showcase/view1.png"
         },
@@ -56,36 +56,36 @@
             "wholeMeanLum": 0.7234,
             "diamondPx": 366246,
             "coverPct": 35.77,
-            "meanLum": 0.5047,
-            "b90": 3.923,
-            "b95": 1.747,
-            "b98": 1.002,
-            "clipped": 1.749,
+            "meanLum": 0.5048,
+            "b90": 3.924,
+            "b95": 1.746,
+            "b98": 1.003,
+            "clipped": 1.75,
             "chromaMean": 0.1654,
-            "satFirePct": 6.247,
-            "glints": 2902,
-            "coloredGlints": 139,
-            "glintEnergy": 672.4,
-            "hfEnergy": 49.878
+            "satFirePct": 6.24,
+            "glints": 2897,
+            "coloredGlints": 143,
+            "glintEnergy": 671.6,
+            "hfEnergy": 49.875
           },
           "screenshot": "/Diamond3d/bench/out/realism/showcase/view2.png"
         },
         "view3": {
           "stats": {
-            "wholeMeanLum": 0.743,
+            "wholeMeanLum": 0.7431,
             "diamondPx": 250268,
             "coverPct": 24.44,
-            "meanLum": 0.4352,
-            "b90": 2.201,
-            "b95": 0.935,
-            "b98": 0.469,
-            "clipped": 0.934,
+            "meanLum": 0.4353,
+            "b90": 2.206,
+            "b95": 0.938,
+            "b98": 0.472,
+            "clipped": 0.935,
             "chromaMean": 0.2275,
-            "satFirePct": 8.164,
-            "glints": 2174,
+            "satFirePct": 8.168,
+            "glints": 2175,
             "coloredGlints": 86,
-            "glintEnergy": 555.3,
-            "hfEnergy": 58.205
+            "glintEnergy": 554.9,
+            "hfEnergy": 58.314
           },
           "screenshot": "/Diamond3d/bench/out/realism/showcase/view3.png"
         }
@@ -95,244 +95,244 @@
     },
     "real": {
       "id": "real",
-      "label": "realistic 真实性模式（?real=1）",
-      "desc": "物理色散 1.0 + 3 波段体吸收谱 + 全路径 R/G/B 色散 + 双折射 + 坦桑多色性 + 中性 boost/reflectivity + 关闭星芒",
+      "label": "realistic 默认（?real=1，bounces 5）",
+      "desc": "物理色散 1.0 + 分品种 3 波段体吸收谱 + 全路径 R/G/B 色散（5 弹射，抑制彩虹噪点）+ 双折射 + 坦桑多色性 + 中性 boost/reflectivity + 关闭星芒",
       "query": "?real=1",
       "views": {
         "default": {
           "stats": {
-            "wholeMeanLum": 0.6965,
+            "wholeMeanLum": 0.6899,
             "diamondPx": 384896,
             "coverPct": 37.59,
-            "meanLum": 0.5131,
-            "b90": 3.412,
-            "b95": 1.957,
-            "b98": 1.249,
-            "clipped": 2.938,
-            "chromaMean": 0.257,
-            "satFirePct": 17.241,
-            "glints": 2419,
-            "coloredGlints": 153,
-            "glintEnergy": 570.2,
-            "hfEnergy": 41.439
+            "meanLum": 0.4956,
+            "b90": 3.146,
+            "b95": 1.711,
+            "b98": 1.129,
+            "clipped": 2.628,
+            "chromaMean": 0.2724,
+            "satFirePct": 15.004,
+            "glints": 2251,
+            "coloredGlints": 120,
+            "glintEnergy": 534.4,
+            "hfEnergy": 39.984
           },
           "screenshot": "/Diamond3d/bench/out/realism/real/default.png"
         },
         "view1": {
           "stats": {
-            "wholeMeanLum": 0.8021,
+            "wholeMeanLum": 0.8,
             "diamondPx": 162307,
             "coverPct": 15.85,
-            "meanLum": 0.5131,
-            "b90": 2.397,
-            "b95": 1.192,
-            "b98": 0.619,
-            "clipped": 1.081,
-            "chromaMean": 0.2309,
-            "satFirePct": 22.926,
-            "glints": 1859,
-            "coloredGlints": 120,
-            "glintEnergy": 466.1,
-            "hfEnergy": 60.159
+            "meanLum": 0.4997,
+            "b90": 2.359,
+            "b95": 1.113,
+            "b98": 0.575,
+            "clipped": 0.981,
+            "chromaMean": 0.2408,
+            "satFirePct": 20.381,
+            "glints": 1809,
+            "coloredGlints": 91,
+            "glintEnergy": 454.2,
+            "hfEnergy": 58.764
           },
           "screenshot": "/Diamond3d/bench/out/realism/real/view1.png"
         },
         "view2": {
           "stats": {
-            "wholeMeanLum": 0.7256,
+            "wholeMeanLum": 0.7198,
             "diamondPx": 366246,
             "coverPct": 35.77,
-            "meanLum": 0.5108,
-            "b90": 3.453,
-            "b95": 1.497,
-            "b98": 0.85,
-            "clipped": 1.844,
-            "chromaMean": 0.2253,
-            "satFirePct": 15.842,
-            "glints": 2678,
-            "coloredGlints": 153,
-            "glintEnergy": 652.2,
-            "hfEnergy": 48.034
+            "meanLum": 0.4949,
+            "b90": 3.189,
+            "b95": 1.328,
+            "b98": 0.74,
+            "clipped": 1.572,
+            "chromaMean": 0.2337,
+            "satFirePct": 13.248,
+            "glints": 2457,
+            "coloredGlints": 102,
+            "glintEnergy": 598.9,
+            "hfEnergy": 46.763
           },
           "screenshot": "/Diamond3d/bench/out/realism/real/view2.png"
         },
         "view3": {
           "stats": {
-            "wholeMeanLum": 0.7592,
+            "wholeMeanLum": 0.7546,
             "diamondPx": 250268,
             "coverPct": 24.44,
-            "meanLum": 0.4985,
-            "b90": 2.879,
-            "b95": 1.365,
-            "b98": 0.782,
-            "clipped": 1.569,
-            "chromaMean": 0.2878,
-            "satFirePct": 26.945,
-            "glints": 2533,
-            "coloredGlints": 135,
-            "glintEnergy": 652.9,
-            "hfEnergy": 58.213
+            "meanLum": 0.4805,
+            "b90": 2.611,
+            "b95": 1.145,
+            "b98": 0.643,
+            "clipped": 1.492,
+            "chromaMean": 0.3042,
+            "satFirePct": 23.49,
+            "glints": 2350,
+            "coloredGlints": 107,
+            "glintEnergy": 614.1,
+            "hfEnergy": 56.314
           },
           "screenshot": "/Diamond3d/bench/out/realism/real/view3.png"
         }
       },
       "grid": "/Diamond3d/bench/out/realism/real/grid.png",
       "logs": [
-        "info: [sparkle-realism] {\"enabled\":true,\"cfg\":{\"enabled\":true,\"physicalDispersion\":true,\"spectralAbsorption\":true,\"fullPathDispersion\":true,\"birefringence\":true,\"pleochroism\":true,\"neutralArt\":true,\"glint\":false,\"bounces\":null},\"shaderReplaced\":f"
+        "info: [sparkle-realism] {\"enabled\":true,\"cfg\":{\"enabled\":true,\"physicalDispersion\":true,\"spectralAbsorption\":true,\"fullPathDispersion\":true,\"birefringence\":true,\"pleochroism\":true,\"neutralArt\":true,\"glint\":false,\"bounces\":5},\"shaderReplaced\":fals"
       ]
     },
-    "real_b5": {
-      "id": "real_b5",
-      "label": "realistic · 弹射 5（对照）",
-      "desc": "真实性模式但 rayBounces 8→5，观察全路径色散的成本/观感权衡",
-      "query": "?real=1&realBounces=5",
+    "real_b8": {
+      "id": "real_b8",
+      "label": "realistic · 弹射 8（?real=1&realBounces=8）",
+      "desc": "全路径色散 8 弹射：火彩更强但彩虹片/成本更高",
+      "query": "?real=1&realBounces=8",
       "views": {
         "default": {
           "stats": {
-            "wholeMeanLum": 0.697,
+            "wholeMeanLum": 0.6898,
             "diamondPx": 384896,
             "coverPct": 37.59,
-            "meanLum": 0.5159,
-            "b90": 3.527,
-            "b95": 2.003,
-            "b98": 1.296,
-            "clipped": 2.69,
-            "chromaMean": 0.2441,
-            "satFirePct": 15.508,
-            "glints": 2415,
-            "coloredGlints": 116,
-            "glintEnergy": 564.2,
-            "hfEnergy": 40.351
+            "meanLum": 0.4937,
+            "b90": 3.059,
+            "b95": 1.658,
+            "b98": 1.09,
+            "clipped": 2.845,
+            "chromaMean": 0.2819,
+            "satFirePct": 16.243,
+            "glints": 2269,
+            "coloredGlints": 171,
+            "glintEnergy": 539.7,
+            "hfEnergy": 40.924
           },
-          "screenshot": "/Diamond3d/bench/out/realism/real_b5/default.png"
+          "screenshot": "/Diamond3d/bench/out/realism/real_b8/default.png"
         },
         "view1": {
           "stats": {
-            "wholeMeanLum": 0.8029,
+            "wholeMeanLum": 0.7996,
             "diamondPx": 162307,
             "coverPct": 15.85,
-            "meanLum": 0.5191,
-            "b90": 2.568,
-            "b95": 1.298,
-            "b98": 0.678,
-            "clipped": 1.003,
-            "chromaMean": 0.219,
-            "satFirePct": 21.691,
-            "glints": 1935,
-            "coloredGlints": 97,
-            "glintEnergy": 482.9,
-            "hfEnergy": 59.398
+            "meanLum": 0.495,
+            "b90": 2.198,
+            "b95": 1.038,
+            "b98": 0.535,
+            "clipped": 1.067,
+            "chromaMean": 0.2488,
+            "satFirePct": 21.104,
+            "glints": 1731,
+            "coloredGlints": 119,
+            "glintEnergy": 435.5,
+            "hfEnergy": 59.2
           },
-          "screenshot": "/Diamond3d/bench/out/realism/real_b5/view1.png"
+          "screenshot": "/Diamond3d/bench/out/realism/real_b8/view1.png"
         },
         "view2": {
           "stats": {
-            "wholeMeanLum": 0.726,
+            "wholeMeanLum": 0.7198,
             "diamondPx": 366246,
             "coverPct": 35.77,
-            "meanLum": 0.5118,
-            "b90": 3.421,
-            "b95": 1.498,
-            "b98": 0.849,
-            "clipped": 1.607,
-            "chromaMean": 0.2123,
-            "satFirePct": 14.095,
-            "glints": 2617,
-            "coloredGlints": 85,
-            "glintEnergy": 632,
-            "hfEnergy": 47.202
+            "meanLum": 0.4946,
+            "b90": 3.228,
+            "b95": 1.33,
+            "b98": 0.738,
+            "clipped": 1.788,
+            "chromaMean": 0.243,
+            "satFirePct": 14.537,
+            "glints": 2496,
+            "coloredGlints": 160,
+            "glintEnergy": 612.7,
+            "hfEnergy": 47.298
           },
-          "screenshot": "/Diamond3d/bench/out/realism/real_b5/view2.png"
+          "screenshot": "/Diamond3d/bench/out/realism/real_b8/view2.png"
         },
         "view3": {
           "stats": {
-            "wholeMeanLum": 0.7609,
+            "wholeMeanLum": 0.7532,
             "diamondPx": 250268,
             "coverPct": 24.44,
-            "meanLum": 0.5055,
-            "b90": 2.948,
-            "b95": 1.412,
-            "b98": 0.808,
-            "clipped": 1.585,
-            "chromaMean": 0.2775,
-            "satFirePct": 25.771,
-            "glints": 2594,
-            "coloredGlints": 120,
-            "glintEnergy": 670.5,
-            "hfEnergy": 57.275
+            "meanLum": 0.475,
+            "b90": 2.573,
+            "b95": 1.118,
+            "b98": 0.637,
+            "clipped": 1.468,
+            "chromaMean": 0.3095,
+            "satFirePct": 23.894,
+            "glints": 2304,
+            "coloredGlints": 150,
+            "glintEnergy": 598.7,
+            "hfEnergy": 56.935
           },
-          "screenshot": "/Diamond3d/bench/out/realism/real_b5/view3.png"
+          "screenshot": "/Diamond3d/bench/out/realism/real_b8/view3.png"
         }
       },
-      "grid": "/Diamond3d/bench/out/realism/real_b5/grid.png",
+      "grid": "/Diamond3d/bench/out/realism/real_b8/grid.png",
       "logs": [
-        "info: [sparkle-realism] {\"enabled\":true,\"cfg\":{\"enabled\":true,\"physicalDispersion\":true,\"spectralAbsorption\":true,\"fullPathDispersion\":true,\"birefringence\":true,\"pleochroism\":true,\"neutralArt\":true,\"glint\":false,\"bounces\":5},\"shaderReplaced\":fals"
+        "info: [sparkle-realism] {\"enabled\":true,\"cfg\":{\"enabled\":true,\"physicalDispersion\":true,\"spectralAbsorption\":true,\"fullPathDispersion\":true,\"birefringence\":true,\"pleochroism\":true,\"neutralArt\":true,\"glint\":false,\"bounces\":8},\"shaderReplaced\":fals"
       ]
     }
   },
   "diffs": {
     "real": {
       "default": {
-        "meanAbs": 10.675,
-        "pct4": 31.84,
-        "pct16": 24.08,
-        "pct40": 15.18
-      },
-      "view1": {
-        "meanAbs": 4.159,
-        "pct4": 13.02,
-        "pct16": 9.03,
-        "pct40": 5.8
-      },
-      "view2": {
-        "meanAbs": 8.319,
-        "pct4": 25.4,
-        "pct16": 18.84,
-        "pct40": 11.9
-      },
-      "view3": {
-        "meanAbs": 6.983,
-        "pct4": 20.76,
-        "pct16": 15.85,
-        "pct40": 10.34
-      },
-      "avg": {
-        "meanAbs": 7.534,
-        "pct4": 22.755,
-        "pct16": 16.95,
-        "pct40": 10.805
-      }
-    },
-    "real_b5": {
-      "default": {
-        "meanAbs": 10.899,
-        "pct4": 32.42,
-        "pct16": 24.28,
+        "meanAbs": 10.426,
+        "pct4": 32.61,
+        "pct16": 24.24,
         "pct40": 15.3
       },
       "view1": {
-        "meanAbs": 4.397,
-        "pct4": 13.69,
-        "pct16": 9.41,
-        "pct40": 5.94
+        "meanAbs": 4.084,
+        "pct4": 13.81,
+        "pct16": 9.33,
+        "pct40": 5.7
       },
       "view2": {
-        "meanAbs": 8.391,
-        "pct4": 25.58,
-        "pct16": 18.85,
-        "pct40": 11.56
+        "meanAbs": 7.868,
+        "pct4": 25.43,
+        "pct16": 18.61,
+        "pct40": 11.18
       },
       "view3": {
-        "meanAbs": 7.316,
-        "pct4": 21.35,
-        "pct16": 16.18,
-        "pct40": 10.44
+        "meanAbs": 6.362,
+        "pct4": 20.92,
+        "pct16": 15.79,
+        "pct40": 9.63
       },
       "avg": {
-        "meanAbs": 7.751,
-        "pct4": 23.26,
-        "pct16": 17.18,
-        "pct40": 10.81
+        "meanAbs": 7.185,
+        "pct4": 23.192,
+        "pct16": 16.992,
+        "pct40": 10.453
+      }
+    },
+    "real_b8": {
+      "default": {
+        "meanAbs": 10.661,
+        "pct4": 32.52,
+        "pct16": 24.42,
+        "pct40": 15.84
+      },
+      "view1": {
+        "meanAbs": 4.102,
+        "pct4": 13.43,
+        "pct16": 9.37,
+        "pct40": 5.86
+      },
+      "view2": {
+        "meanAbs": 7.877,
+        "pct4": 25.26,
+        "pct16": 18.73,
+        "pct40": 11.46
+      },
+      "view3": {
+        "meanAbs": 6.166,
+        "pct4": 20.6,
+        "pct16": 15.61,
+        "pct40": 9.53
+      },
+      "avg": {
+        "meanAbs": 7.202,
+        "pct4": 22.953,
+        "pct16": 17.032,
+        "pct40": 10.672
       }
     }
   }

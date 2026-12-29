@@ -31,7 +31,7 @@ export const SPARKLE_REALISM_DEFAULTS = {
   pleochroism: true,
   neutralArt: true,
   glint: false,
-  bounces: null, // null = keep current (8); number overrides rayBounces in realism mode
+  bounces: 5, // 5 bounces keeps fire physical without rainbow wash; ?realBounces=8 for max fire
 };
 
 const REALISM_REFRACTION = `
@@ -134,42 +134,44 @@ export function calibrateRealisticGem(material) {
   const sat = mx > 1e-4 ? (mx - mn) / mx : 0;
   const species = info.species;
 
+  // per-material concentration variation: keep original light/deep colour diversity
+  const conc = 0.85 + 0.35 * sat;
   if (species === 'sapphire') {
     // pink sapphire (Cr3+ bands absorb green/yellow, transmit red + blue): pink
-    return { species, tint: [0.96, 0.58, 0.78], absorb: 1.6, biref: 0.008, pleoColor: null, pleoAmount: 0, label: 'sapphire-pink' };
+    return { species, tint: [0.96, 0.52, 0.76], absorb: 1.7, biref: 0.008, pleoColor: null, pleoAmount: 0, label: 'sapphire-pink' };
   }
   if (species === 'amethyst') {
     // quartz (Fe4+ centre: green/yellow absorption, red+blue transmission): violet
-    return { species, tint: [0.78, 0.42, 0.95], absorb: 1.8, biref: 0.009, pleoColor: null, pleoAmount: 0, label: 'amethyst' };
+    return { species, tint: [0.76, 0.40, 0.94], absorb: 1.9, biref: 0.009, pleoColor: null, pleoAmount: 0, label: 'amethyst' };
   }
   if (species === 'peridot') {
     // olivine (Fe2+: blue & red absorption, yellow-green transmission): olive/yellow-green
-    return { species, tint: [0.70, 0.90, 0.30], absorb: 1.5, biref: 0.036, pleoColor: null, pleoAmount: 0, label: 'peridot' };
+    return { species, tint: [0.56, 0.82, 0.20], absorb: 2.2, biref: 0.036, pleoColor: null, pleoAmount: 0, label: 'peridot' };
   }
   if (species === 'tanzanite') {
     // zoisite: blue-violet body with trichroic purple/pink shift with view angle
-    return { species, tint: [0.42, 0.36, 0.92], absorb: 1.6, biref: 0.009, pleoColor: [0.80, 0.40, 0.86], pleoAmount: 0.55, label: 'tanzanite' };
+    return { species, tint: [0.40, 0.34, 0.92], absorb: 1.7, biref: 0.009, pleoColor: [0.82, 0.36, 0.85], pleoAmount: 0.55, label: 'tanzanite' };
   }
   // diamond species (diamond / diamond-blue / diamond-pink)
   if (sat < 0.14) {
-    return { species, tint: [0.96, 0.96, 0.97], absorb: 0.6, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
+    return { species, tint: [0.95, 0.95, 0.96], absorb: 0.8, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
   }
   if (c.b > c.r * 1.15 && c.b >= c.g * 1.03) {
     // fancy blue diamond (Type IIb boron: yellow/red absorption tail)
-    return { species, tint: [0.42, 0.62, 0.95], absorb: 1.5, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-blue' };
+    return { species, tint: [0.40, 0.60, 0.95], absorb: +(1.6 * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-blue' };
   }
   if (c.g > c.r * 1.25 && c.g > c.b * 1.25) {
     // fancy green/teal diamond
-    return { species, tint: [0.52, 0.92, 0.62], absorb: 1.3, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-green' };
+    return { species, tint: [0.50, 0.90, 0.58], absorb: +(1.4 * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-green' };
   }
   if (c.r > c.g * 1.2) {
     if (c.r > 0.6 && c.g < 0.34) {
       // vivid pink/red diamond (broad ~550nm absorption band)
-      return { species, tint: [0.98, 0.34, 0.50], absorb: 1.6, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-pink' };
+      return { species, tint: [0.98, 0.20, 0.32], absorb: +(2.0 * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-pink' };
     }
-    return { species, tint: [0.97, 0.62, 0.82], absorb: 1.3, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-pink' };
+    return { species, tint: [0.97, 0.56, 0.78], absorb: +(1.4 * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-pink' };
   }
-  return { species, tint: [0.96, 0.96, 0.97], absorb: 0.6, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
+  return { species, tint: [0.95, 0.95, 0.96], absorb: 0.8, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
 }
 
 export function installSparkleRealism(viewer, options = {}) {

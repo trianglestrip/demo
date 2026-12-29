@@ -213,15 +213,15 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 
 - 新增 `app/sparkle-realism.mjs`，**默认开启**（`?real=0` 回到 showcase 效果）：
   1. 物理色散恢复（取消 ×1.25，钻石 ±0.022 / 总 0.044）；
-  2. 分品种 3 波段体吸收谱（蓝钻 0.42/0.62/0.95/abs1.5；粉红钻 0.98/0.34/0.50/abs1.6；粉蓝宝 0.96/0.58/0.78/abs1.6；紫晶 0.78/0.42/0.95/abs1.8；橄榄石 0.70/0.90/0.30/abs1.5；坦桑石 0.42/0.36/0.92/abs1.6 + pleo）；
-  3. 全路径 R/G/B 独立弹射（各自 IOR/临界角/吸收）；
+  2. 分品种 3 波段体吸收谱（P0 调优后：蓝钻 0.40/0.60/0.95/abs1.6；亮粉红钻 0.98/0.20/0.32/abs2.0；浅粉 0.97/0.56/0.78/abs1.4；粉蓝宝 0.96/0.52/0.76/abs1.7；紫晶 0.76/0.40/0.94/abs1.9；橄榄石 0.56/0.82/0.20/abs2.2；坦桑石 0.40/0.34/0.92/abs1.7 + pleo；钻石类吸收系数乘浓度因子 `0.85+0.35×原色饱和度`）；
+  3. 全路径 R/G/B 独立弹射（各自 IOR/临界角/吸收），真实性模式默认 5 弹射（`?realBounces=8` 可开最大火彩）；
   4. 双折射双路径平均（粉蓝宝 .008 / 紫晶 .009 / 橄榄石 .036 / 坦桑 .009，共 38 个材质）；
   5. 坦桑石视角多色性（蓝紫↔紫粉，12 材质）；
   6. `boostFactors=1`、`reflectivity=0.5`、关闭星芒 glint；Bloom/ACES 保留。
-- 多视图评估（`bench/out/realism/`，showcase vs realistic vs realBounces5）：
-  - 默认视图：`chromaMean 0.1895 → 0.2570 (+35.6%)`、`satFirePct 8.25% → 17.24% (+109%)`、`meanLum +1.3%`、`glints 2870 → 2419`（星芒移除）、`clipped 2.44% → 2.94%`；
-  - 四视图平均：chroma +32.3%、fire +171%、meanLum +5.8%；
-  - 帧时：showcase 4.2ms → realistic 5.5ms（+1.3ms/帧，全路径 3 通道+双折射）；
-  - `realBounces=5`：fire 17.24→15.51%、coloredGlints 153→116、收益递减不明显 → 保持 8。
+- 多视图评估（`bench/out/realism/`，P0 调优后：showcase vs realistic 默认 b5 vs real_b8）：
+  - 默认视图：`chromaMean 0.1898 → 0.2724 (+43.5%)`、`satFirePct 8.30% → 15.00% (+80.7%)`、`meanLum −2.1%`、`glints 2876 → 2251`（星芒移除）、`clipped 2.44% → 2.63%`；
+  - 四视图平均：chroma +39.2%、fire +135.5%、meanLum +2.5%；
+  - 帧时：showcase 3.1ms → realistic 默认 3.6ms（约 +0.5ms/帧，噪声内）；`realBounces=8` 约 +1.3ms、fire 16.24%；
+  - P0 调优：默认 8→5 弹射抑制彩虹噪点；主石/粉钻/橄榄石吸收加深；钻石类按原色饱和度加浓度因子保留浅/深层次。
 - 真实性结论：物理一致性（色散路径/品种吸收/双折射/多色性/去夸张）显著提升；仍缺场景耦合（戒托/邻石反射）、焦散、包裹体/净度、连续光谱（>3 通道）与偏振级双折射、切工精度与 512 法线图近似。
 - 开关：`?real=0` showcase；`?realSpec=0` / `?realPath=0` / `?realBiref=0` / `?realPleo=0` / `?realNeutral=0` / `?realGlint=1` / `?realBounces=5`。
