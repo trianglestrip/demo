@@ -111,7 +111,7 @@
     installSparkleEffects(viewer);
     // AO 优化：GTAO 风格 horizon-based AO 替换原螺旋 SAO（?ao=gtao|sa|off）
     installSparkleAO(viewer);
-    // 真实性模式（默认开启，?real=0 回到 showcase）：物理色散恢复 / 分品种体吸收谱 / 全路径波长色散 / 双折射 / 多色性 / 关闭星芒
+    // 真实性模式（默认开启，?real=0 回到 showcase）：物理色散恢复 / 保留原体色与 boost 并分品种加深吸收 / 出口三通道色散 / 坦桑多色性 / 物理 reflectivity / 关闭星芒（?realPath=1 全路径+双折射）
     installSparkleRealism(viewer);
 
     // 默认展开 Configuration 根面板（让各插件面板与材质参数可见），

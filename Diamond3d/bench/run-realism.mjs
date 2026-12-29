@@ -18,9 +18,9 @@ const OUT_URL_BASE = '/' + path.relative(ROOT, OUT_DIR).replace(/\\/g, '/') + '/
 const MASK_URL_BASE = '/Diamond3d/bench/out/effect/masks/';
 const VIEW_IDS = ['default', 'view1', 'view2', 'view3'];
 const MODES = [
-  { id: 'showcase', label: 'showcase（?real=0）', query: '?real=0', desc: '美术增强：色散×1.25、showcase 色彩、星芒、boost/reflectivity 原值' },
-  { id: 'real', label: 'realistic 默认（?real=1，bounces 5）', query: '?real=1', desc: '物理色散 1.0 + 分品种 3 波段体吸收谱 + 全路径 R/G/B 色散（5 弹射，抑制彩虹噪点）+ 双折射 + 坦桑多色性 + 中性 boost/reflectivity + 关闭星芒' },
-  { id: 'real_b8', label: 'realistic · 弹射 8（?real=1&realBounces=8）', query: '?real=1&realBounces=8', desc: '全路径色散 8 弹射：火彩更强但彩虹片/成本更高' },
+  { id: 'showcase', label: 'showcase（?real=0）', query: '?real=0', desc: '美术增强：色散×1.25、showcase 色彩、星芒、boost/reflectivity 原值、8 弹射' },
+  { id: 'real', label: 'realistic 默认（?real=1）', query: '?real=1', desc: '物理色散 1.0 + 保留美术体色与 boost 并加深吸收（粉蓝宝/粉钻提饱和、主石深红、蓝/绿钻更浓）+ 出口三通道色散（无全路径彩虹泛白）+ 坦桑多色性 + 物理反射率 + 关闭星芒 + 8 弹射' },
+  { id: 'real_full', label: 'realistic · 全路径（?real=1&realPath=1）', query: '?real=1&realPath=1', desc: '全路径 R/G/B 独立弹射 + 双折射：火彩最强但更易彩虹泛白/噪点（opt-in）' },
 ];
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const CROPS = {

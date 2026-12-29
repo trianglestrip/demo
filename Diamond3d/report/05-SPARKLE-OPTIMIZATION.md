@@ -158,7 +158,7 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 | `Diamond3d/bench/run-views.mjs` · `EFFECT-ITERATIONS.md` · `out/effect/**` | 新增：多视图效果迭代截图（4 视角 × v0–v4 + 2×2 拼图）+ 指标/diff 记录 |
 | `Diamond3d/app/sparkle-ao.mjs` | 新增：GTAO 风格 horizon-based AO 运行时替换原螺旋 SAO（`?ao=gtao` 默认 / `?ao=sa` / `?ao=off`，`?aoStrength=3&aoSlices=2&aoSteps=6` 可调） |
 | `Diamond3d/bench/run-ao.mjs` · `out/ao/**` | 新增：AO 对比脚本与截图/裁剪/差异拼图/帧时（`EFFECT-ITERATIONS.md §7`） |
-| `Diamond3d/app/sparkle-realism.mjs` | 新增：真实性模式（默认开启；`?real=0` 回 showcase）：物理色散恢复 / 分品种 3 波段吸收谱 / 全路径 R/G/B 色散 / 双折射 / 坦桑多色性 / 中性 boost·reflectivity / 关星芒 |
+| `Diamond3d/app/sparkle-realism.mjs` | 新增：真实性模式（默认开启；`?real=0` 回 showcase）：物理色散恢复 / 保留原体色与 boost 并分品种加深吸收 / 出口三通道色散（`?realPath=1` 全路径 + 双折射）/ 坦桑多色性 / 物理 reflectivity / 关星芒 |
 | `Diamond3d/bench/run-realism.mjs` · `REALISM-EVALUATION.md` · `out/realism/**` | 新增：真实性模式评估脚本、多视图截图/拼图/裁剪、指标与评估记录 |
 | `Diamond3d/app/index.html` | 修改（+4 行）：引入 `installSparklePolish` 并在 `viewer.load()` 后调用 |
 | `Diamond3d/bench/run-bench.mjs` | 新增：基准脚本（视觉/性能/diff，含 URL 变体对照） |
@@ -209,19 +209,17 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 - 权衡：GTAO 替换值得做（已默认）；半分辨率 AO、bent normal/多反弹、钻石接触 AO、Bloom 参数调整、WebGPU compute AO 暂不值得；SSR 步数/半分辨率与交互期 TAA 列为下一批候选单测。
 - 修复：钻石星芒掩码改用 GBuffer `flags.w bit5`（bit3 为 SSAO 投射标记）；`run-views.mjs` 的 v0–v4 截图/指标已按修复后 + GTAO 默认重新采集并更新 `EFFECT-ITERATIONS.md`（默认视图 fire 6.50→8.23%）。
 
-## 11. 真实性模式（2026-12-28 追加，详见 `bench/REALISM-EVALUATION.md`）
+## 11. 真实性模式（2026-12-28 追加；2026-12-29 泛白修复 / 体色标定 v2，详见 `bench/REALISM-EVALUATION.md`）
 
 - 新增 `app/sparkle-realism.mjs`，**默认开启**（`?real=0` 回到 showcase 效果）：
   1. 物理色散恢复（取消 ×1.25，钻石 ±0.022 / 总 0.044）；
-  2. 分品种 3 波段体吸收谱（P0 调优后：蓝钻 0.40/0.60/0.95/abs1.6；亮粉红钻 0.98/0.20/0.32/abs2.0；浅粉 0.97/0.56/0.78/abs1.4；粉蓝宝 0.96/0.52/0.76/abs1.7；紫晶 0.76/0.40/0.94/abs1.9；橄榄石 0.56/0.82/0.20/abs2.2；坦桑石 0.40/0.34/0.92/abs1.7 + pleo；钻石类吸收系数乘浓度因子 `0.85+0.35×原色饱和度`）；
-  3. 全路径 R/G/B 独立弹射（各自 IOR/临界角/吸收），真实性模式默认 5 弹射（`?realBounces=8` 可开最大火彩）；
-  4. 双折射双路径平均（粉蓝宝 .008 / 紫晶 .009 / 橄榄石 .036 / 坦桑 .009，共 38 个材质）；
-  5. 坦桑石视角多色性（蓝紫↔紫粉，12 材质）；
-  6. `boostFactors=1`、`reflectivity=0.5`、关闭星芒 glint；Bloom/ACES 保留。
-- 多视图评估（`bench/out/realism/`，P0 调优后：showcase vs realistic 默认 b5 vs real_b8）：
-  - 默认视图：`chromaMean 0.1898 → 0.2724 (+43.5%)`、`satFirePct 8.30% → 15.00% (+80.7%)`、`meanLum −2.1%`、`glints 2876 → 2251`（星芒移除）、`clipped 2.44% → 2.63%`；
-  - 四视图平均：chroma +39.2%、fire +135.5%、meanLum +2.5%；
-  - 帧时：showcase 3.1ms → realistic 默认 3.6ms（约 +0.5ms/帧，噪声内）；`realBounces=8` 约 +1.3ms、fire 16.24%；
-  - P0 调优：默认 8→5 弹射抑制彩虹噪点；主石/粉钻/橄榄石吸收加深；钻石类按原色饱和度加浓度因子保留浅/深层次。
-- 真实性结论：物理一致性（色散路径/品种吸收/双折射/多色性/去夸张）显著提升；仍缺场景耦合（戒托/邻石反射）、焦散、包裹体/净度、连续光谱（>3 通道）与偏振级双折射、切工精度与 512 法线图近似。
-- 开关：`?real=0` showcase；`?realSpec=0` / `?realPath=0` / `?realBiref=0` / `?realPleo=0` / `?realNeutral=0` / `?realGlint=1` / `?realBounces=5`。
+  2. 体色标定 v2：保留每材质原体色与 artist `boostFactors`（负值钳到 0），按品种加深吸收——蓝钻 1.55×conc、粉/红钻 1.75/1.9×conc、绿钻 1.65×conc（`conc = 0.85 + 0.35 × 原色饱和度`），紫晶/橄榄/坦桑保留原色深度，粉蓝宝原色近白改为校准饱和粉 `(0.96,0.54,0.78)/abs 1.8`；
+  3. 默认出口三通道色散（stock 共享内部路径，各通道独立出射 IOR/临界角/Fresnel，8 弹射）——修复全路径 R/G/B 独立弹射造成的彩虹/白色泛白；`?realPath=1` 切全路径 R/G/B 独立弹射 + 双折射双路径平均（38 彩宝）作为最大火彩 opt-in；
+  4. 坦桑石视角多色性（蓝紫↔紫粉，12 材质；默认模式用 absorption 行 patch 注入）；
+  5. `reflectivity=0.5`（物理 F0）、关闭星芒 glint；Bloom/ACES 保留。
+- 多视图评估（`bench/out/realism/`，体色标定 v2：showcase vs realistic 默认 vs real_full）：
+  - 默认视图：`chromaMean 0.1898 → 0.2086 (+9.9%)`、`satFirePct 8.29% → 12.19% (+47.0%)`、泛白像素占比 `19.6% → 14.4% (−26.6%)`、`meanLum −5.2%`（更深体色）、`clipped 2.44% → 2.11%`、`glints 2878 → 2392`（星芒移除）；
+  - 四视图平均：fire +31.9%、chroma +0.5%、clipped −0.14pp；
+  - 上一版 P0 的 chroma 0.2724 / fire 15.00% 更高但来自固定 tint 提亮 + boost 归 1 + 全路径彩虹高光，主石偏珊瑚浅红、泛白明显，已由 v2 替代。
+- 真实性结论：物理一致性（色散路径/品种吸收/多色性/去夸张）与体色深度兼顾；仍缺场景耦合（戒托/邻石反射）、焦散、包裹体/净度、连续光谱（>3 通道）与偏振级双折射、切工精度与 512 法线图近似。
+- 开关：`?real=0` showcase；`?realPath=1` 全路径 + 双折射；`?realSpec=0` / `?realBiref=0` / `?realPleo=0` / `?realBoost=0` / `?realRefl=0` / `?realNeutral=0` / `?realGlint=1` / `?realBounces=5`。

@@ -1,23 +1,28 @@
 /**
- * Diamond3d — realism preset (opt-in via ?real=1, default off keeps the showcase look).
+ * Diamond3d — realism preset (default ON; ?real=0 restores the showcase look).
  *
  * Realism upgrades over the showcase pipeline:
  *   1. physical dispersion: reset species dispersion to the reference values (no x1.25 boost)
- *   2. 3-band calibrated body absorption tints (transmittance per channel) + absorption factors
- *      per gem variety/colour (blue/pink/red/white diamond, sapphire, amethyst, peridot, tanzanite)
- *   3. full-path wavelength dispersion: R/G/B traces run independent internal ray paths
- *      (own IOR = n ± rIndexDelta, own TIR critical angle, own absorption) instead of only
- *      splitting at the exit facet
- *   4. birefringence approximation: anisotropic species trace two IOR branches (n ± Δn/2)
- *      per channel and average (sapphire 0.008, amethyst 0.009, peridot 0.036, tanzanite 0.009)
- *   5. tanzanite pleochroism approximation: view-dependent blend to a second absorption tint
- *      (blue-violet ↔ purple-pink)
- *   6. neutralise showcase art: boostFactors -> (1,1,1), reflectivity -> 0.5 (so reflectivity*2 = 1),
- *      diamond star glint disabled (non-physical for the naked eye); bloom/ACES kept
+ *   2. calibrated body absorption: keep the artist-tuned per-material body colour / depth
+ *      variation (deep crimson, varied pinks, royal blue, emerald, deep amethyst/tanzanite)
+ *      and deepen absorption where the showcase was pale (pink sapphire -> vivid Cr3+ pink,
+ *      pink diamonds -> deeper pink, blue/green diamonds -> richer body); artist per-channel
+ *      boostFactors are kept (negatives clamped to 0) so colours keep their depth instead of
+ *      washing out to white; external reflectivity is set to the physical 0.5 (F0*2 = 1)
+ *   3. optional full-path wavelength dispersion (?realPath=1 / 'full'): R/G/B traces run
+ *      independent internal ray paths (own IOR = n ± rIndexDelta, own TIR, own absorption)
+ *      instead of only splitting at the exit facet — maximum fire, but can add rainbow wash
+ *   4. birefringence approximation (full-path mode): anisotropic species trace two IOR
+ *      branches (n ± Δn/2) per channel and average (sapphire 0.008, amethyst 0.009,
+ *      peridot 0.036, tanzanite 0.009)
+ *   5. tanzanite pleochroism: view-dependent blend to a second absorption tint
+ *      (blue-violet ↔ purple-pink), patched into the stock absorption line in default mode
+ *   6. diamond star glint disabled (non-physical for the naked eye); bloom/ACES kept
  *
  * Enabled by default; ?real=0 restores the showcase look (dispersion x1.25, showcase tints,
- * glint, artist boost/reflectivity). ?real=1 forces on; ?realSpec=0 / realPath=0 / realBiref=0 /
- *   realPleo=0 / realNeutral=0 / realGlint=1 / realBounces=8 toggle individual parts.
+ * glint, artist reflectivity). ?real=1 forces on; ?realSpec=0 / realPath=1 / realBiref=0 /
+ * realPleo=0 / realBoost=0 / realRefl=0 / realNeutral=0 / realGlint=1 / realBounces=8
+ * toggle individual parts.
  */
 import { Vector3 } from './viewer-readable.mjs';
 import { SPARKLE_SPECIES_PRESETS, resolveGemSpecies } from './sparkle-polish.mjs';
@@ -26,12 +31,15 @@ export const SPARKLE_REALISM_DEFAULTS = {
   enabled: true, // realism mode on by default; ?real=0 restores the previous showcase look
   physicalDispersion: true,
   spectralAbsorption: true,
-  fullPathDispersion: true,
-  birefringence: true,
+  // 'off' (default) = stock shared-path shader with exit-facet 3-channel dispersion:
+  //   keeps deep body colours (no rainbow wash); 'full' = 3 independent internal paths (max fire)
+  pathMode: 'off',
+  birefringence: true, // dual-branch IOR average; active in full-path mode (needs shader trace)
   pleochroism: true,
-  neutralArt: true,
+  artistBoost: true, // keep artist per-channel boostFactors (clamped >= 0) to avoid washed-out stones
+  neutralReflectivity: true, // physical reflectivity 0.5 (no F0 brightness compensation)
   glint: false,
-  bounces: 5, // 5 bounces keeps fire physical without rainbow wash; ?realBounces=8 for max fire
+  bounces: 8, // 8 bounces = showcase depth; ?realBounces=5 for cheaper / softer fire
 };
 
 const REALISM_REFRACTION = `
@@ -118,6 +126,11 @@ vec3 getRefractionColor(vec3 origin, vec3 direction, vec3 normal) {
 }
 `;
 
+// Stock shader absorption line; patched in default mode so tanzanite pleochroism also works
+// without replacing the whole refraction trace.
+const STOCK_ABSORB_LINE = 'attenuationFactor*=exp(-r*(1.-color));';
+const PLEO_ABSORB_LINE = 'attenuationFactor*=exp(-r*(1.-mix(color,uRealPleoColor,clamp(0.5+0.5*dot(normalize(vWorldNormal),normalize(cameraPosition-vWorldPosition)),0.0,1.0)*uRealPleoAmount)));';
+
 function replaceRefractionShader(src) {
   const start = src.indexOf('vec3 getRefractionColor(');
   const end = src.indexOf('float getRoughnessModifier(');
@@ -128,50 +141,49 @@ function replaceRefractionShader(src) {
 /** Calibrated 3-band transmission tint (linear sRGB) + absorption factor + anisotropy per material. */
 export function calibrateRealisticGem(material) {
   const info = resolveGemSpecies(material);
-  const rawName = String(material.name || '').toLowerCase();
   const c = material.color || { r: 1, g: 1, b: 1 };
   const mx = Math.max(c.r, c.g, c.b), mn = Math.min(c.r, c.g, c.b);
   const sat = mx > 1e-4 ? (mx - mn) / mx : 0;
   const species = info.species;
+  const baseAbs = Number(material.absorptionFactor) || 1;
+  const rgb = [c.r, c.g, c.b];
 
   // per-material concentration variation: keep original light/deep colour diversity
   const conc = 0.85 + 0.35 * sat;
   if (species === 'sapphire') {
-    // pink sapphire (Cr3+ bands absorb green/yellow, transmit red + blue): pink
-    return { species, tint: [0.96, 0.52, 0.76], absorb: 1.7, biref: 0.008, pleoColor: null, pleoAmount: 0, label: 'sapphire-pink' };
+    // pink sapphire (Cr3+ bands absorb green/yellow, transmit red + blue): pale body -> vivid pink
+    return { species, tint: [0.96, 0.54, 0.78], absorb: 1.8, biref: 0.008, pleoColor: null, pleoAmount: 0, label: 'sapphire-pink' };
   }
   if (species === 'amethyst') {
-    // quartz (Fe4+ centre: green/yellow absorption, red+blue transmission): violet
-    return { species, tint: [0.76, 0.40, 0.94], absorb: 1.9, biref: 0.009, pleoColor: null, pleoAmount: 0, label: 'amethyst' };
+    // quartz (Fe4+ centre): keep the artist's per-material violet body colour and depth
+    return { species, tint: rgb, absorb: +(baseAbs * 1.05).toFixed(3), biref: 0.009, pleoColor: null, pleoAmount: 0, label: 'amethyst' };
   }
   if (species === 'peridot') {
-    // olivine (Fe2+: blue & red absorption, yellow-green transmission): olive/yellow-green
-    return { species, tint: [0.56, 0.82, 0.20], absorb: 2.2, biref: 0.036, pleoColor: null, pleoAmount: 0, label: 'peridot' };
+    // olivine (Fe2+): keep the artist's olive/yellow-green body colour and depth
+    return { species, tint: rgb, absorb: +baseAbs.toFixed(3), biref: 0.036, pleoColor: null, pleoAmount: 0, label: 'peridot' };
   }
   if (species === 'tanzanite') {
-    // zoisite: blue-violet body with trichroic purple/pink shift with view angle
-    return { species, tint: [0.40, 0.34, 0.92], absorb: 1.7, biref: 0.009, pleoColor: [0.82, 0.36, 0.85], pleoAmount: 0.55, label: 'tanzanite' };
+    // zoisite: deep blue-violet body, view-dependent trichroic purple/pink shift
+    return { species, tint: rgb, absorb: +(baseAbs * 1.05).toFixed(3), biref: 0.009, pleoColor: [0.32, 0.16, 0.72], pleoAmount: 0.45, label: 'tanzanite' };
   }
   // diamond species (diamond / diamond-blue / diamond-pink)
   if (sat < 0.14) {
-    return { species, tint: [0.95, 0.95, 0.96], absorb: 0.8, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
+    return { species, tint: [0.96, 0.96, 0.97], absorb: 0.8, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
   }
   if (c.b > c.r * 1.15 && c.b >= c.g * 1.03) {
-    // fancy blue diamond (Type IIb boron: yellow/red absorption tail)
-    return { species, tint: [0.40, 0.60, 0.95], absorb: +(1.6 * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-blue' };
+    // fancy blue diamond (Type IIb boron): keep per-material blue body, deepen absorption
+    return { species, tint: rgb, absorb: +(1.55 * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-blue' };
   }
   if (c.g > c.r * 1.25 && c.g > c.b * 1.25) {
-    // fancy green/teal diamond
-    return { species, tint: [0.50, 0.90, 0.58], absorb: +(1.4 * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-green' };
+    // fancy green diamond: keep per-material green body, deepen absorption
+    return { species, tint: rgb, absorb: +(1.65 * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-green' };
   }
   if (c.r > c.g * 1.2) {
-    if (c.r > 0.6 && c.g < 0.34) {
-      // vivid pink/red diamond (broad ~550nm absorption band)
-      return { species, tint: [0.98, 0.20, 0.32], absorb: +(2.0 * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-pink' };
-    }
-    return { species, tint: [0.97, 0.56, 0.78], absorb: +(1.4 * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-pink' };
+    // pink / red diamond: keep per-material body tint (light pink .. deep crimson), deepen absorption
+    const deep = c.r > 0.6 && c.g < 0.34;
+    return { species, tint: rgb, absorb: +((deep ? 1.75 : 1.9) * conc).toFixed(3), biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-pink' };
   }
-  return { species, tint: [0.95, 0.95, 0.96], absorb: 0.8, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
+  return { species, tint: [0.96, 0.96, 0.97], absorb: 0.8, biref: 0, pleoColor: null, pleoAmount: 0, label: 'diamond-colorless' };
 }
 
 export function installSparkleRealism(viewer, options = {}) {
@@ -179,20 +191,30 @@ export function installSparkleRealism(viewer, options = {}) {
   try {
     const q = new URLSearchParams(location.search);
     if (q.has('real')) cfg.enabled = q.get('real') !== '0';
-    for (const k of ['realSpec', 'realPath', 'realBiref', 'realPleo', 'realNeutral', 'realGlint']) {
+    for (const k of ['realSpec', 'realBiref', 'realPleo', 'realGlint', 'realBoost', 'realRefl']) {
       if (q.has(k)) {
         const val = q.get(k) !== '0';
         if (k === 'realSpec') cfg.spectralAbsorption = val;
-        if (k === 'realPath') cfg.fullPathDispersion = val;
         if (k === 'realBiref') cfg.birefringence = val;
         if (k === 'realPleo') cfg.pleochroism = val;
-        if (k === 'realNeutral') cfg.neutralArt = val;
+        if (k === 'realBoost') cfg.artistBoost = val;
+        if (k === 'realRefl') cfg.neutralReflectivity = val;
         if (k === 'realGlint') cfg.glint = val;
       }
+    }
+    if (q.has('realNeutral')) cfg.neutralReflectivity = q.get('realNeutral') !== '0';
+    if (q.has('realPath')) {
+      const v = String(q.get('realPath')).toLowerCase();
+      cfg.pathMode = (v === '1' || v === 'full') ? 'full' : 'off';
     }
     if (q.has('realBounces')) cfg.bounces = Number(q.get('realBounces')) || null;
     if (q.get('real') === '0') cfg.enabled = false;
   } catch { /* ignore */ }
+  // backwards-compatible options
+  if (options.fullPathDispersion === false) cfg.pathMode = 'off';
+  else if (options.fullPathDispersion === true && options.pathMode === undefined) cfg.pathMode = 'full';
+  if (options.neutralArt === false) cfg.neutralReflectivity = false;
+  if (options.neutralArt === true && options.artistBoost === undefined) cfg.artistBoost = true;
 
   if (!cfg.enabled) {
     console.info('[sparkle-realism] disabled (?real=0 showcase mode)');
@@ -200,19 +222,20 @@ export function installSparkleRealism(viewer, options = {}) {
   }
 
   const materials = viewer.getManager().materials.getMaterialsOfType('dmat') || [];
-  const result = { enabled: true, cfg, materials: materials.length, shaderReplaced: false, labels: {}, biref: 0, pleo: 0, calibration: [] };
+  const result = { enabled: true, cfg, materials: materials.length, shaderReplaced: false, pleoPatched: false, labels: {}, biref: 0, pleo: 0, calibration: [] };
 
-  // 1) shader replacement (full-path 3-channel dispersion + birefringence + pleochroism)
+  // 1) shader extensions
   let ext = null;
-  if (cfg.fullPathDispersion) {
-    const key = 'sparkle-realism-v1';
+  if (cfg.pathMode === 'full') {
+    // full-path trace: 3 independent R/G/B internal paths + birefringence + pleochroism
+    const key = 'sparkle-realism-v1-full';
     ext = {
       uuid: key,
       customCacheKey: key,
       isCompatible: (m) => m.isDiamondMaterial,
       extraUniforms: {
         uRealBiref: { value: 0 },
-        uRealPleoColor: { value: new Vector3(0.74, 0.38, 0.86) },
+        uRealPleoColor: { value: new Vector3(0.32, 0.16, 0.72) },
         uRealPleoAmount: { value: 0 },
       },
       shaderExtender(shader) {
@@ -231,6 +254,34 @@ export function installSparkleRealism(viewer, options = {}) {
         ext.extraUniforms.uRealPleoAmount.value = ud.__sparkleRealPleoAmount || 0;
       },
     };
+  } else if (cfg.pleochroism) {
+    // stock trace + tiny absorption patch: tanzanite pleochroism works without full-path wash
+    const key = 'sparkle-realism-pleo-v1';
+    ext = {
+      uuid: key,
+      customCacheKey: key,
+      isCompatible: (m) => m.isDiamondMaterial,
+      extraUniforms: {
+        uRealPleoColor: { value: new Vector3(0.32, 0.16, 0.72) },
+        uRealPleoAmount: { value: 0 },
+      },
+      shaderExtender(shader) {
+        if (shader.fragmentShader.includes(STOCK_ABSORB_LINE)) {
+          shader.fragmentShader = shader.fragmentShader
+            .replace('vec3 getRefractionColor(vec3 origin,vec3 direction,vec3 normal){',
+              'uniform vec3 uRealPleoColor;uniform float uRealPleoAmount;\nvec3 getRefractionColor(vec3 origin,vec3 direction,vec3 normal){')
+            .replace(STOCK_ABSORB_LINE, PLEO_ABSORB_LINE);
+          window.__sparkleRealismPleoOk = true;
+        }
+      },
+      onObjectRender(object, material) {
+        const m = (material && material.materialObject) || material;
+        const ud = (m && m.userData) || {};
+        const pc = ud.__sparkleRealPleoColor;
+        if (pc) ext.extraUniforms.uRealPleoColor.value.set(pc[0], pc[1], pc[2]);
+        ext.extraUniforms.uRealPleoAmount.value = ud.__sparkleRealPleoAmount || 0;
+      },
+    };
   }
 
   // 2) per-material physical calibration
@@ -244,10 +295,11 @@ export function installSparkleRealism(viewer, options = {}) {
       if (m.color && typeof m.color.setRGB === 'function') m.color.setRGB(cal.tint[0], cal.tint[1], cal.tint[2]);
       m.absorptionFactor = cal.absorb;
     }
-    if (cfg.neutralArt) {
-      if (m.boostFactors && typeof m.boostFactors.set === 'function') m.boostFactors.set(1, 1, 1);
-      m.reflectivity = 0.5;
+    if (!cfg.artistBoost && m.boostFactors && typeof m.boostFactors.set === 'function') m.boostFactors.set(1, 1, 1);
+    else if (cfg.artistBoost && m.boostFactors && typeof m.boostFactors.set === 'function') {
+      m.boostFactors.set(Math.max(0, m.boostFactors.x), Math.max(0, m.boostFactors.y), Math.max(0, m.boostFactors.z));
     }
+    if (cfg.neutralReflectivity) m.reflectivity = 0.5;
     if (cfg.bounces) m.rayBounces = cfg.bounces;
     m.userData.__sparkleRealBiref = cfg.birefringence ? cal.biref : 0;
     if (cfg.pleochroism && cal.pleoColor) {
@@ -258,7 +310,7 @@ export function installSparkleRealism(viewer, options = {}) {
       m.userData.__sparkleRealPleoColor = null;
       m.userData.__sparkleRealPleoAmount = 0;
     }
-    if (cfg.birefringence && cal.biref > 0) result.biref++;
+    if (cfg.birefringence && cfg.pathMode === 'full' && cal.biref > 0) result.biref++;
     result.labels[cal.label] = (result.labels[cal.label] || 0) + 1;
     result.calibration.push({ name: m.name, species: info.species, label: cal.label, tint: cal.tint, absorb: cal.absorb, biref: cal.biref, dispersion: m.dispersion, ior: m.refractiveIndex });
     if (ext) {
@@ -268,6 +320,7 @@ export function installSparkleRealism(viewer, options = {}) {
     }
   }
   result.shaderReplaced = !!window.__sparkleRealismShaderOk;
+  result.pleoPatched = !!window.__sparkleRealismPleoOk;
 
   // 3) star glint off in realistic mode (non-physical for the naked eye)
   if (!cfg.glint) {
@@ -279,6 +332,6 @@ export function installSparkleRealism(viewer, options = {}) {
   }
 
   viewer.setDirty && viewer.setDirty();
-  console.info('[sparkle-realism]', JSON.stringify({ enabled: true, cfg, shaderReplaced: result.shaderReplaced, biref: result.biref, pleo: result.pleo, labels: result.labels }));
+  console.info('[sparkle-realism]', JSON.stringify({ enabled: true, cfg, shaderReplaced: result.shaderReplaced, pleoPatched: result.pleoPatched, biref: result.biref, pleo: result.pleo, labels: result.labels }));
   return result;
 }

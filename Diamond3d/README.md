@@ -62,9 +62,9 @@ GBuffer → SSR / SSAO → RenderPass2 → Progressive(TAA) → Bloom → Combin
 - 性能优化 `app/sparkle-perf.mjs`：跨 parent 钻石实例化（288 个碎钻 → 4 个 InstancedMesh）+ 非钻石静态合批（833 → 2 mesh），每帧 draw calls 2940 → 210、单帧 29.8ms → 2.6ms（MX550/ANGLE）
 - 效果增强 `app/sparkle-effects.mjs`：`rayBounces=8`、色散 ×1.25、逐材质环境旋转差（±0.35 rad）、钻石专属星芒 glint（CombinedPost 扩展 + GBuffer 钻石掩码 bit5）；默认视图 fire% 6.50 → 8.23 (+26.6%)、彩色闪点 101 → 161 (+59.4%)
 - AO 升级 `app/sparkle-ao.mjs`：GTAO 风格 horizon-based AO 替换原螺旋 SAO（2 slices × 6 steps、strength 3.0、沿用原 bilateral）；观感与原 SA 一致、无整像素阶梯；AO 总成本约 1–1.5ms/帧
-- 真实性模式 `app/sparkle-realism.mjs`（**默认开启**，`?real=0` 回 showcase）：物理色散恢复（总 0.044）、分品种 3 波段体吸收谱（含原色饱和度浓度因子）、全路径 R/G/B 色散（默认 5 弹射，各自 IOR/临界角）、双折射双路径平均（38 个彩宝）、坦桑石视角多色性、中性 boost/reflectivity、关闭星芒；相对 showcase：彩度 +43.5%、彩色火彩 +80.7%、帧时约 +0.5ms
+- 真实性模式 `app/sparkle-realism.mjs`（**默认开启**，`?real=0` 回 showcase）：物理色散恢复（总 0.044）、保留原体色与 artist boost 并按品种加深吸收（主石深红、粉蓝宝/粉钻饱和粉、蓝/绿钻更浓）、出口三通道色散（默认无全路径彩虹泛白，8 弹射）、坦桑石视角多色性、物理 reflectivity、关闭星芒；相对 showcase：彩色火彩 +47.0%、彩度 +9.9%、泛白像素 −26.6%、过曝 −0.32pp（默认视图）；`?realPath=1` 可切全路径 R/G/B 色散 + 双折射（38 个彩宝，最大火彩）
 
-URL 开关：`?real=0` 回到 showcase（旧默认）；`?realSpec=0` / `?realPath=0` / `?realBiref=0` / `?realPleo=0` / `?realNeutral=0` / `?realGlint=1` / `?realBounces=8`（默认 5，最大火彩）微调真实性；`?sparkle=0` 全关；`?species=0&splitPink=0` 仅保留 shader 修正；`?reflMatch=0` / `?absComp=0` 关闭补偿；`?dispersionBoost=1.2` 增强火彩；`?perf=0` 关闭性能优化（或 `?instancing=0` / `?mergeStatic=0`）；`?fx=0` 关闭效果增强（或 `?rays=5` / `?disp=1` / `?envSpread=0` / `?glint=0`）；`?ao=sa|off` 回退 AO（或 `?aoStrength=2` 等）。
+URL 开关：`?real=0` 回到 showcase（旧默认）；`?realPath=1` 全路径色散 + 双折射；`?realSpec=0` / `?realBiref=0` / `?realPleo=0` / `?realBoost=0`（boost 归 1）/ `?realRefl=0` / `?realNeutral=0`（保留 showcase reflectivity）/ `?realGlint=1` / `?realBounces=5` 微调真实性；`?sparkle=0` 全关；`?species=0&splitPink=0` 仅保留 shader 修正；`?reflMatch=0` / `?absComp=0` 关闭补偿；`?dispersionBoost=1.2` 增强火彩；`?perf=0` 关闭性能优化（或 `?instancing=0` / `?mergeStatic=0`）；`?fx=0` 关闭效果增强（或 `?rays=5` / `?disp=1` / `?envSpread=0` / `?glint=0`）；`?ao=sa|off` 回退 AO（或 `?aoStrength=2` 等）。
 
 详细改动、基准方法与 before/after 数据：
 

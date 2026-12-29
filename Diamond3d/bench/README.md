@@ -19,7 +19,7 @@ node bench/run-bench.mjs --stage=try --variants=baseline,fix_all --cycles=3
 node bench/run-views.mjs
 # AO 对比（同页切换 SA / GTAO / off，输出截图、裁剪、差异拼图与帧时到 bench/out/ao/）
 node bench/run-ao.mjs
-# 真实性模式对比（showcase ?real=0 / realistic ?real=1 默认 / realBounces=5，4 视图 + 拼图 + 裁剪）
+# 真实性模式对比（showcase ?real=0 / realistic ?real=1 默认 / realPath=1 全路径，4 视图 + 拼图 + 裁剪）
 node bench/run-realism.mjs
 # 控制台汇总
 node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.json
