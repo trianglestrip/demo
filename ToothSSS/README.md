@@ -30,7 +30,7 @@ node ToothSSS/scripts/serve.mjs        # 在 ToothSSS/ 目录内则为 node scri
 - **釉质与清漆高光**：环境反射 / 宽釉质高光 / 清漆亮斑 / 背光轮廓光
 - **4 种观察模式**：成片 / 关闭 SSS 对照 / 散射缓冲（暖色温映射）/ 厚度图（热力图 + 1 mm 等厚线 + 图例）
 - **3 个牙体预设**：自然牙釉质 / 暖黄牙本质 / 冷白美白；另有 11 个实时滑杆 + 2 个开关
-- **真实牙齿/牙龈模型**：加载 `assets/human-gums-and-teeth.glb`（用户提供的真实模型），离线转换为 `teeth.bin`（v3）并烘焙厚度/AO，在 WebGL2 SSS 管线中实时渲染
+- **真实牙齿/牙龈模型 + SSS**：加载 `assets/human-gums-and-teeth.glb` 转换的 `teeth.bin`（v3，含贴图与烘焙厚度/AO）；漫反射辐射度（albedo × 光照）参与屏幕空间 SSS 扩散，牙齿与牙龈共用按厚度加权的次表面散射 / 背光透射
 - **交互**：拖拽旋转、滚轮/双指缩放；快捷键 `1–4` / `空格` / `P` / `R` / `H`；参数面板可折叠；≤880px 移动端底部抽屉布局
 - **URL 深链**：所有参数可写入查询串，便于分享与截图
 - **零外部网络**：three.js r160 及 OrbitControls 本地打包在 `vendor/`
@@ -50,7 +50,8 @@ node ToothSSS/scripts/serve.mjs        # 在 ToothSSS/ 目录内则为 node scri
 几何 Pass ×3（同一网格，HalfFloat，MSAA×4）
   ├─ light  → RGB 辐照度（wrapped Lambert + 半球环境光 × 烘焙 AO），A 遮罩
   ├─ data   → RGB 世界法线，A 视空间深度
-  └─ attr   → R 厚度(mm)，G AO，B 分区 zone（>0 牙冠 0→1，<0 牙根 0→-1）
+  ├─ light  → 真实模型：albedo × 辐照度（含烘焙 AO），SSS 直接扩散颜色
+  └─ attr   → 真实模型：线性 albedo(RGB) + 厚度(A)
         ↓
 可分离 SSS 高斯模糊（水平 → 垂直，各 20 taps，i² 间距采样）
   逐通道 σ：R = radius，G/B 随「色散扩散」收窄（chroma=0.66 时约 0.74R / 0.60R）
@@ -72,7 +73,7 @@ node ToothSSS/scripts/serve.mjs        # 在 ToothSSS/ 目录内则为 node scri
 
 ## 牙体生成与烘焙
 
-`scripts/build-tooth.mjs`（Node，无第三方依赖，约 15 秒，结果确定）：
+`scripts/build-from-glb.mjs`（Node，无第三方依赖，约 10 秒）把真实模型 `assets/human-gums-and-teeth.glb` 离线转换为 `assets/teeth.bin`（v3）：
 
 ```
 每颗牙 SDF（切牙/尖牙：PCHIP 轮廓 + 单根；前磨牙/磨牙：圆角牙冠 + 牙尖/沟 + 1–3 根扫掠根）
@@ -87,9 +88,9 @@ node ToothSSS/scripts/serve.mjs        # 在 ToothSSS/ 目录内则为 node scri
   → 与牙列合并输出 assets/teeth.bin（TOOT v2，约 7.8 MB）
 ```
 
-`teeth.bin` 布局（小端）：16 字节头（magic `TOOT`、version=2、vertexCount、indexCount）+ 每顶点 9×float32（pos3 / nrm3 / thickness / ao / zone）+ uint32 索引。
+`teeth.bin` 布局（小端）：16 字节头（magic `TOOT`、version=3、vertexCount、indexCount）+ 每顶点 10×float32（pos3 / nrm3 / uv2 / thickness / ao）+ uint32 索引。固有色使用离线修补过的贴图 `assets/model_tex_0_clean.jpg`（放大牙齿 UV 岛，消除 UV 接缝处的红色渗色）。
 
-修改牙形、排布或厚度定义后重新生成：`node ToothSSS/scripts/build-tooth.mjs`，刷新页面生效。
+修改模型或烘焙参数后重新生成：`node ToothSSS/scripts/build-from-glb.mjs`，刷新页面生效。
 
 ## 交互与快捷键
 
@@ -110,17 +111,17 @@ node ToothSSS/scripts/serve.mjs        # 在 ToothSSS/ 目录内则为 node scri
 |------|------|------|
 | `view` | `final` | `final` / `raw` / `scatter` / `thickness` 或 `0`–`3` |
 | `preset` | `natural` | `natural` / `warm` / `cool` |
-| `sss` | `0.94` | 散射强度 0–1 |
-| `radius` | `1.12` | 扩散半径（mm，0.2–2.6） |
-| `chroma` | `0.66` | 色散扩散 0–1（R/G/B 扩散半径差） |
-| `trans` | `1.65` | 背光透射强度 0–2.2 |
+| `sss` | `1.0` | 散射强度 0–1 |
+| `radius` | `1.75` | 扩散半径（mm，0.2–2.6） |
+| `chroma` | `0.75` | 色散扩散 0–1（R/G/B 扩散半径差） |
+| `trans` | `2.0` | 背光透射强度 0–2.2 |
 | `cool` | 预设值 | 切端冷调 0–1 |
-| `gloss` | `0.78` | 釉质光泽 0–1.4 |
-| `rough` | `0.21` | 表面粗糙度 0.04–0.9 |
+| `gloss` | `0.92` | 釉质光泽 0–1.4 |
+| `rough` | `0.18` | 表面粗糙度 0.04–0.9 |
 | `keyAz` | `0` | 主光方位角（-75–75°） |
-| `back` | `1.35` | 背光强度 0–2.4 |
+| `back` | `1.9` | 背光强度 0–2.4 |
 | `backAz` / `backEl` | `26` / `9` | 背光方位角 / 俯仰角（°） |
-| `exposure` | `0.92` | 曝光 0.5–1.8 |
+| `exposure` | `1.08` | 曝光 0.5–1.8 |
 | `spin` / `sway` | `1` / `1` | 自动旋转 / 背光自动摆动（`0` 关闭） |
 | `yaw` / `pitch` / `dist` / `rot` | `16` / `11` / 自动 / `-24` | 相机方位 / 俯仰 / 距离、牙列初始旋转（°；`dist` 省略时按视口自动取景） |
 | `paused` | `0` | 冻结时间（便于稳定截图） |

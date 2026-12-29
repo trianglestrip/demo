@@ -206,20 +206,21 @@ function main(){
     let t1x=ny*az-nz*ay, t1y=nz*ax-nx*az, t1z=nx*ay-ny*ax;
     let tl=Math.hypot(t1x,t1y,t1z)||1; t1x/=tl; t1y/=tl; t1z/=tl;
     let t2x=ny*t1z-nz*t1y, t2y=nz*t1x-nx*t1z, t2z=nx*t1y-ny*t1x;
-    const dirs = [
-      [nx,ny,nz],
-      [nx*0.8+t1x*0.6, ny*0.8+t1y*0.6, nz*0.8+t1z*0.6],
-      [nx*0.8-t1x*0.6, ny*0.8-t1y*0.6, nz*0.8-t1z*0.6],
-      [nx*0.8+t2x*0.6, ny*0.8+t2y*0.6, nz*0.8+t2z*0.6],
-      [nx*0.8-t2x*0.6, ny*0.8-t2y*0.6, nz*0.8-t2z*0.6],
-    ];
-    let occ=0;
-    for(const d of dirs){
-      const l=Math.hypot(d[0],d[1],d[2])||1; const dx=d[0]/l,dy=d[1]/l,dz=d[2]/l;
-      const h = raycast(grid, x+nx*0.05,y+ny*0.05,z+nz*0.05, dx,dy,dz, 8.0);
-      if(h>0) occ += 1 - clamp(h/8.0,0,1);
+    // AO：余弦加权半球采样（16 向，捕捉牙缝 / 龈沟遮蔽）
+    let occ = 0;
+    const NAO = 16;
+    for (let s = 0; s < NAO; s++) {
+      const u = (s + 0.5) / NAO;
+      const st = Math.sqrt(u), ct = Math.sqrt(Math.max(0, 1 - u));
+      const theta = s * 2.399963229728653;
+      const lx = st * Math.cos(theta), ly = st * Math.sin(theta), lz = ct;
+      const dx = t1x * lx + t2x * ly + nx * lz;
+      const dy = t1y * lx + t2y * ly + ny * lz;
+      const dz = t1z * lx + t2z * ly + nz * lz;
+      const h = raycast(grid, x + nx * 0.06, y + ny * 0.06, z + nz * 0.06, dx, dy, dz, 6.0);
+      if (h > 0) occ += 1 - clamp(h / 6.0, 0, 1);
     }
-    const aoV = clamp(1 - 0.55*(occ/dirs.length), 0.25, 1.0);
+    const aoV = clamp(1 - 1.25 * (occ / NAO), 0.28, 1.0);
     ao[i]=aoV; aoSum+=aoV;
     if((i+1)%2000===0) console.log(`[bake] ${i+1}/${n}`);
   }

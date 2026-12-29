@@ -66,10 +66,10 @@ const PARAM_DEFAULTS = {
   view: 'final',
   preset: 'natural',
   // 次表面散射
-  sss: 0.94,
-  radius: 1.12,
-  chroma: 0.66,
-  trans: 1.65,
+  sss: 1.0,
+  radius: 1.75,
+  chroma: 0.75,
+  trans: 2.0,
   // 材质（预设字段也会写入这里）
   colCervical: PRESETS.natural.colCervical,
   colBody: PRESETS.natural.colBody,
@@ -79,14 +79,14 @@ const PARAM_DEFAULTS = {
   transTint: PRESETS.natural.transTint,
   absorb: PRESETS.natural.absorb.slice(),
   opal: PRESETS.natural.opal,
-  gloss: 0.78,
-  rough: 0.21,
+  gloss: 0.92,
+  rough: 0.18,
   // 灯光 / 相机
   keyAz: 0,
-  back: 1.35,
+  back: 1.9,
   backAz: 26,
   backEl: 9,
-  exposure: 0.92,
+  exposure: 1.08,
   autoRotate: true,
   backAuto: true,
 };
@@ -355,6 +355,8 @@ function initMaterials() {
       uSkyColor: { value: new THREE.Color() },
       uGroundColor: { value: new THREE.Color() },
       uWrap: { value: 0.26 },
+      uUseUv: { value: 0.0 },
+      tAlbedo: { value: null },
     },
   });
 
@@ -368,7 +370,7 @@ function initMaterials() {
     vertexShader: GEOM_VERT,
     fragmentShader: ATTR_FRAG,
     side: THREE.DoubleSide,
-    uniforms: { uUseUv: { value: 0.0 } },
+    uniforms: { uUseUv: { value: 0.0 }, tAlbedo: { value: null } },
   });
 
   matBlur = new THREE.ShaderMaterial({
@@ -398,6 +400,7 @@ function initMaterials() {
       tAttr: { value: null },
       tAlbedo: { value: null },
       uHasAlbedoMap: { value: 0.0 },
+      uDebugAlbedo: { value: 0.0 },
       uViewMode: { value: 0 },
       uTime: { value: 0 },
       uAspect: { value: 1 },
@@ -610,6 +613,7 @@ function updateUniforms() {
   u.uAspect.value = renderer.domElement.width / renderer.domElement.height;
   u.uTanHalfFov.value = Math.tan((camera.fov * DEG) / 2);
   u.uExposure.value = params.exposure;
+  u.uDebugAlbedo.value = runtime.debug === 'albedo' ? 1 : 0;
   u.uCamRot.value.setFromMatrix4(camera.matrixWorld);
 
   u.uColCervical.value.set(params.colCervical);
@@ -1042,12 +1046,16 @@ async function boot() {
   if (tooth.version === 3) {
     matAttr.uniforms.uUseUv.value = 1.0;
     try {
-      const tex = await new THREE.TextureLoader().loadAsync('../assets/model_tex_0.jpg');
+      const tex = await new THREE.TextureLoader().loadAsync('../assets/model_tex_0_clean.jpg');
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.flipY = false;
       tex.wrapS = THREE.ClampToEdgeWrapping;
       tex.wrapT = THREE.ClampToEdgeWrapping;
-      matComposite.uniforms.tAlbedo.value = tex;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      matAttr.uniforms.tAlbedo.value = tex;
+      matAttr.uniforms.uUseUv.value = 1.0;
+      matLight.uniforms.tAlbedo.value = tex;
+      matLight.uniforms.uUseUv.value = 1.0;
       matComposite.uniforms.uHasAlbedoMap.value = 1.0;
     } catch (e) {
       console.warn('albedo texture load failed', e);
