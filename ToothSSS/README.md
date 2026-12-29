@@ -73,22 +73,17 @@ node ToothSSS/scripts/serve.mjs        # 在 ToothSSS/ 目录内则为 node scri
 
 ## 牙体生成与烘焙
 
-`scripts/build-from-glb.mjs`（Node，无第三方依赖，约 10 秒）把真实模型 `assets/human-gums-and-teeth.glb` 离线转换为 `assets/teeth.bin`（v3）：
+`scripts/build-from-glb.mjs`（Node，无第三方依赖，约 2 秒）把真实模型 `assets/human-gums-and-teeth.glb` 离线转换为 `assets/teeth.bin`（v3）：
 
 ```
-每颗牙 SDF（切牙/尖牙：PCHIP 轮廓 + 单根；前磨牙/磨牙：圆角牙冠 + 牙尖/沟 + 1–3 根扫掠根）
-  → Surface Nets 等值面提取（0.31–0.44 mm 自适应网格）
-  → 阻尼投影回等值面 + 四面体差分法线
-  → 厚度：min(内法线弦长, 唇舌向截面宽度)，固定步长 + 二分细化，再做 2 次邻接 Laplacian 平滑
-  → AO：沿法线 5 个距离采样 SDF
-  → 分区 zone：每颗牙独立（牙冠 0→1，牙根 0→-1）
-  → 按牙弓曲线排布（上颌 14 + 下颌 14，左右对称）并合并
-牙龈 SDF（沿牙弓的圆角壳体 − 牙槽窝）
-  → Surface Nets（0.65 mm）→ 法线/AO/厚度 → zone=-2/-3（上/下龈）
-  → 与牙列合并输出 assets/teeth.bin（TOOT v2，约 7.8 MB）
+GLB 三角网格（保留原模型几何细节 + 贴图 UV）
+  → 体素化有符号距离场 SDF（窄带精确点-三角形距离 + 符号传播 + 快速扫描，0.32 mm 网格）
+  → 用 SDF 烘焙厚度：min(内法线弦长, 唇舌向 ±z 弦长)，再 2 次邻接 Laplacian 平滑
+  → 用 SDF 烘焙 AO（沿法线 6 个距离采样 SDF）
+  → assets/teeth.bin（TOOT v3，约 0.75 MB）
 ```
 
-`teeth.bin` 布局（小端）：16 字节头（magic `TOOT`、version=3、vertexCount、indexCount）+ 每顶点 10×float32（pos3 / nrm3 / uv2 / thickness / ao）+ uint32 索引。固有色使用离线修补过的贴图 `assets/model_tex_0_clean.jpg`（放大牙齿 UV 岛，消除 UV 接缝处的红色渗色）。
+前端在 ATTR / LIGHT 通道逐像素采样离线清理过的贴图 `assets/model_tex_0_clean.jpg`（原始 sRGB 值由着色器统一转线性），厚度 / AO 来自离线 SDF 烘焙。
 
 修改模型或烘焙参数后重新生成：`node ToothSSS/scripts/build-from-glb.mjs`，刷新页面生效。
 
@@ -111,17 +106,17 @@ node ToothSSS/scripts/serve.mjs        # 在 ToothSSS/ 目录内则为 node scri
 |------|------|------|
 | `view` | `final` | `final` / `raw` / `scatter` / `thickness` 或 `0`–`3` |
 | `preset` | `natural` | `natural` / `warm` / `cool` |
-| `sss` | `1.0` | 散射强度 0–1 |
-| `radius` | `1.75` | 扩散半径（mm，0.2–2.6） |
+| `sss` | `0.9` | 散射强度 0–1 |
+| `radius` | `1.25` | 扩散半径（mm，0.2–2.6） |
 | `chroma` | `0.75` | 色散扩散 0–1（R/G/B 扩散半径差） |
-| `trans` | `2.0` | 背光透射强度 0–2.2 |
+| `trans` | `1.8` | 背光透射强度 0–2.2 |
 | `cool` | 预设值 | 切端冷调 0–1 |
-| `gloss` | `0.92` | 釉质光泽 0–1.4 |
-| `rough` | `0.18` | 表面粗糙度 0.04–0.9 |
+| `gloss` | `1.0` | 釉质光泽 0–1.4 |
+| `rough` | `0.16` | 表面粗糙度 0.04–0.9 |
 | `keyAz` | `0` | 主光方位角（-75–75°） |
-| `back` | `1.9` | 背光强度 0–2.4 |
+| `back` | `1.8` | 背光强度 0–2.4 |
 | `backAz` / `backEl` | `26` / `9` | 背光方位角 / 俯仰角（°） |
-| `exposure` | `1.08` | 曝光 0.5–1.8 |
+| `exposure` | `0.9` | 曝光 0.5–1.8 |
 | `spin` / `sway` | `1` / `1` | 自动旋转 / 背光自动摆动（`0` 关闭） |
 | `yaw` / `pitch` / `dist` / `rot` | `16` / `11` / 自动 / `-24` | 相机方位 / 俯仰 / 距离、牙列初始旋转（°；`dist` 省略时按视口自动取景） |
 | `paused` | `0` | 冻结时间（便于稳定截图） |

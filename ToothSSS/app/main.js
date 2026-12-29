@@ -66,10 +66,10 @@ const PARAM_DEFAULTS = {
   view: 'final',
   preset: 'natural',
   // 次表面散射
-  sss: 1.0,
-  radius: 1.75,
+  sss: 0.9,
+  radius: 1.25,
   chroma: 0.75,
-  trans: 2.0,
+  trans: 1.8,
   // 材质（预设字段也会写入这里）
   colCervical: PRESETS.natural.colCervical,
   colBody: PRESETS.natural.colBody,
@@ -79,14 +79,14 @@ const PARAM_DEFAULTS = {
   transTint: PRESETS.natural.transTint,
   absorb: PRESETS.natural.absorb.slice(),
   opal: PRESETS.natural.opal,
-  gloss: 0.92,
-  rough: 0.18,
+  gloss: 1.0,
+  rough: 0.16,
   // 灯光 / 相机
   keyAz: 0,
-  back: 1.9,
+  back: 1.8,
   backAz: 26,
   backEl: 9,
-  exposure: 1.08,
+  exposure: 0.9,
   autoRotate: true,
   backAuto: true,
 };
@@ -1044,13 +1044,17 @@ async function boot() {
   toothInfo = tooth;
 
   if (tooth.version === 3) {
-    matAttr.uniforms.uUseUv.value = 1.0;
+    // 固有色贴图：以原始 sRGB 值加载（NoColorSpace），由着色器统一 pow(2.2) 转线性；
+    // 在 ATTR / LIGHT 通道逐像素采样（不经过 RT 插值 UV），厚度 / AO 来自离线 SDF 烘焙。
     try {
       const tex = await new THREE.TextureLoader().loadAsync('../assets/model_tex_0_clean.jpg');
-      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.colorSpace = THREE.NoColorSpace;
       tex.flipY = false;
       tex.wrapS = THREE.ClampToEdgeWrapping;
       tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       matAttr.uniforms.tAlbedo.value = tex;
       matAttr.uniforms.uUseUv.value = 1.0;
