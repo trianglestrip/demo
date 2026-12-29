@@ -6,7 +6,12 @@
  *   ?ao=gtao   horizon-based ground-truth AO (default)
  *   ?ao=sa     original spiral SAO shader
  *   ?ao=off    disable SSAO pass entirely
- *   ?aoSlices=2&aoSteps=6&aoStrength=0.75&aoBias=0.004&aoRadius=0.8&aoIntensity=0.25
+ *   ?aoSlices=2&aoSteps=6&aoStrength=2.5&aoFloor=0.08&aoBias=0.004&aoRadius=1&aoIntensity=0.25
+ *
+ * Default strength 2.5 + floor 0.08: the old strength 3.0 mapping `1 - 3*(1-vis)`
+ * clamped to pure black whenever visibility < 0.667, crushing ring crevices / wing holes
+ * to 0 (4.9% of AO-affected pixels < 0.06 lum). 2.5 + 8% floor keeps contact depth while
+ * cutting near-black pixels to ~1.5% (inter-reflection proxy; no pure black).
  *
  * Notes:
  *  - Uses existing GBuffer depth/normal (tNormalDepth), selection flag bit3 (SSAO cast)
@@ -19,10 +24,11 @@ export const SPARKLE_AO_DEFAULTS = {
   mode: 'gtao', // 'gtao' | 'sa' | 'off'
   slices: 2,
   steps: 6,
-  strength: 3.0,
+  strength: 2.5,
   bias: 0.004,
   radius: 1.0,
   intensity: 0.25,
+  floor: 0.08, // AO lower bound: soft lift so deep crevices never crush to pure black
 };
 
 const GTAO_FRAGMENT = `
@@ -39,6 +45,7 @@ uniform float uGtaoSlices;
 uniform float uGtaoSteps;
 uniform float uGtaoStrength;
 uniform float uGtaoBias;
+uniform float uGtaoFloor;
 
 float unpack16_c(const in vec2 value) { return value.x + value.y / 255.0; }
 float decodeDepthC(const in vec2 uv) {
@@ -158,7 +165,8 @@ void main() {
   if (saoData.w > 0.5) {
     aoValue = max(aoValue, cavityAOC());
   }
-  aoValue = clamp(aoValue, 0.0, 1.0);
+  // soft floor: lift deepest occlusion so crevices never crush to pure black (inter-reflection proxy)
+  aoValue = uGtaoFloor + (1.0 - uGtaoFloor) * clamp(aoValue, 0.0, 1.0);
   gl_FragColor.gba = packFloatToRGB_c(centerD);
   gl_FragColor.r = aoValue;
 }
@@ -207,10 +215,12 @@ function applyMode(viewer, mode, cfg) {
   u.uGtaoSteps = u.uGtaoSteps || { value: cfg.steps };
   u.uGtaoStrength = u.uGtaoStrength || { value: cfg.strength };
   u.uGtaoBias = u.uGtaoBias || { value: cfg.bias };
+  u.uGtaoFloor = u.uGtaoFloor || { value: cfg.floor };
   u.uGtaoSlices.value = cfg.slices;
   u.uGtaoSteps.value = cfg.steps;
   u.uGtaoStrength.value = cfg.strength;
   u.uGtaoBias.value = cfg.bias;
+  u.uGtaoFloor.value = cfg.floor;
   if (!u.tGBufferFlags) u.tGBufferFlags = { value: null };
   pass.parameters.occlusionWorldRadius = cfg.radius;
   pass.parameters.intensity = cfg.intensity;
@@ -234,11 +244,11 @@ export function installSparkleAO(viewer, options = {}) {
       const m = String(q.get('ao')).toLowerCase();
       if (['gtao', 'sa', 'off'].includes(m)) cfg.mode = m;
     }
-    for (const k of ['aoSlices', 'aoSteps', 'aoStrength', 'aoBias', 'aoRadius', 'aoIntensity']) {
+    for (const k of ['aoSlices', 'aoSteps', 'aoStrength', 'aoBias', 'aoRadius', 'aoIntensity', 'aoFloor']) {
       if (q.has(k)) {
         const v = Number(q.get(k));
         if (Number.isFinite(v)) {
-          const map = { aoSlices: 'slices', aoSteps: 'steps', aoStrength: 'strength', aoBias: 'bias', aoRadius: 'radius', aoIntensity: 'intensity' };
+          const map = { aoSlices: 'slices', aoSteps: 'steps', aoStrength: 'strength', aoBias: 'bias', aoRadius: 'radius', aoIntensity: 'intensity', aoFloor: 'floor' };
           cfg[map[k]] = v;
         }
       }

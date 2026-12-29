@@ -132,7 +132,7 @@ node scripts/serve.mjs                # http://localhost:5590/Diamond3d/app/ 手
   - glint：通过 `GBufferPlugin` 注册 updater 把钻石材质写入 `flags.w` bit3（`(w/8)%2`）；通过 `CombinedPostPlugin` 的 pass material 注册 `MaterialExtender` 扩展（`parsFragmentSnippet` + `shaderExtender` 在 `#glMarker` 处叠加 `diamondGlintColor(vUv)`），每个像素沿 4 正向 + 4 斜向采样钻石掩码内的高亮 HDR 像素（阈值 3.0）做加权累加并软饱和输出。
   - 显存/捕获图（512/60MiB）与物理预设/美术补偿未改动。
 
-## 7. AO 升级（GTAO）与后期优化权衡（2026-12-28 追加）
+## 7. AO 升级（GTAO）与后期优化权衡（2026-12-28 追加；2026-12-29 暗部过黑修复）
 
 ### 7.1 改了什么
 
@@ -140,41 +140,55 @@ node scripts/serve.mjs                # http://localhost:5590/Diamond3d/app/ 手
 
 - 原 `SSAOPass` 是屏幕空间螺旋 SAO：11 次球采样 + `floor()` 像素量化偏移 + 逐帧随机角度 + 全分辨率 bilateral；本轮**运行时替换其 fragment shader** 为 GTAO（horizon-based）：
   - 2 slices × 6 steps = 12 次深度采样/像素（原 11 次）；每像素 interleaved-gradient 噪声 + 黄金比例帧抖动（由现有 32 帧 Progressive 累积消噪）；
-  - 每侧取最大水平仰角 `h = max(dot(V/|V|, N))`，按余弦加权可见性 `vis = sqrt(1 - h²)`，两侧平均、slices 平均；强度映射 `ao = clamp(1 - strength*(1-vis))`，默认 `strength=3.0`（映射回原 SAO 的暗部深度）；
+  - 每侧取最大水平仰角 `h = max(dot(V/|V|, N))`，按余弦加权可见性 `vis = sqrt(1 - h²)`，两侧平均、slices 平均；
+  - 强度映射 `ao = clamp(1 - strength*(1-vis))`，**2026-12-29 起默认 `strength=2.5` + 下限 `floor=0.08`**：`ao = floor + (1-floor)*ao`。旧默认 `strength=3.0` 在 `vis < 0.667` 时直接 clamp 到纯黑，戒指缝隙/左上镂空孔整片压成 0（AO 影响区内 4.9% 像素亮度 < 0.06、22.2% < 0.20）；新默认降到 1.5% / 11.9%，保留接触阴影且不再有纯黑死区（floor 作为金属互反射的近似）；
   - 保留原 GBuffer 深度/法线、选择标记 bit3（`ssaoDisabled` 物体不产生遮挡）、`saoData/saoBiasEpsilon` 参数与**现有 bilateral 降噪 pass**，输出格式（R=AO，GBA=packed depth）不变；
-  - `?ao=gtao`（默认）/ `?ao=sa`（原版）/ `?ao=off`；`?aoStrength=3&aoSlices=2&aoSteps=6&aoBias=0.004&aoRadius=1&aoIntensity=0.25` 可调；
+  - `?ao=gtao`（默认）/ `?ao=sa`（原版）/ `?ao=off`；`?aoStrength=2.5&aoFloor=0.08&aoSlices=2&aoSteps=6&aoBias=0.004&aoRadius=1&aoIntensity=0.25` 可调（`?aoStrength=3&aoFloor=0` 回旧默认）；
   - 同时修复：钻石 glint 掩码从 `flags.w bit3` 改为 **bit5**（bit3 是 SSAO 投射标记，原实现会误关非钻石物体的 AO 投射）。
-- 采集脚本 `bench/run-ao.mjs`：同一页面运行时切换 `off / sa / gtao(s2/s2.5/s3/s4)`，保存全图/裁剪/差异拼图到 `bench/out/ao/` 并做同页交替帧时测量。
+- 采集脚本 `bench/run-ao.mjs`：同一页面运行时切换 `off / sa / gtao(新默认 s2.5+f0.08) / gtao_s3_old / gtao_s2.5_f0 / gtao_s2 / gtao_s4`，保存全图/裁剪/差异拼图到 `bench/out/ao/` 并做同页交替帧时测量。
 
 ### 7.2 截图与指标（`bench/out/ao/results.json`）
 
 ![AO grid](out/ao/grid.png)
 
-[SA 原版](out/ao/sa.png) · [GTAO 默认(s3.0)](out/ao/gtao.png) · [AO off](out/ao/off.png) · 局部裁剪：[sa-wing](out/ao/sa-wing.png) · [gtao-wing](out/ao/gtao-wing.png) · [off-wing](out/ao/off-wing.png) · [sa-right](out/ao/sa-right.png) · [gtao-right](out/ao/gtao-right.png) · [off-right](out/ao/off-right.png)
+[SA 原版](out/ao/sa.png) · [GTAO 新默认(s2.5+f0.08)](out/ao/gtao.png) · [GTAO 旧默认(s3.0)](out/ao/gtao_s3_old.png) · [AO off](out/ao/off.png) · 局部裁剪：[sa-wing](out/ao/sa-wing.png) · [gtao-wing](out/ao/gtao-wing.png) · [gtao_s3_old-wing](out/ao/gtao_s3_old-wing.png) · [off-wing](out/ao/off-wing.png) · [sa-right](out/ao/sa-right.png) · [gtao-right](out/ao/gtao-right.png) · [off-right](out/ao/off-right.png)
 
 | 模式 | vs AO off：meanAbs / >4px% / >16px% | vs 原 SA：meanAbs / >16px% | 说明 |
 |---|---|---|---|
-| SA 原版 | 8.02 / 15.61% / 11.35% | — | 暗部/浅缝较深，`floor()` 整像素步进 |
-| **GTAO s3.0（默认）** | **6.72 / 15.00% / 10.52%** | 2.94 / 6.26% | 接触阴影/爪镶缝隙深度与 SA 观感基本一致，略更干净、无整像素阶梯 |
-| GTAO s2.0 | 3.85 / 13.20% / 8.06% | 4.67 / 8.61% | 偏轻，接近原始 SSAO 滑杆强度 |
-| GTAO s2.5 | 5.41 / 14.41% / 9.64% | 3.61 / 7.57% | 中等 |
-| GTAO s4.0 | 9.06 / 15.94% / 11.92% | 2.64 / 4.85% | 略重于 SA |
+| SA 原版 | 8.11 / 15.63% / 11.40% | — | 暗部/浅缝较深，`floor()` 整像素步进 |
+| **GTAO 新默认（s2.5 + floor 0.08）** | **4.64 / 13.91% / 9.07%** | 4.21 / 8.32% | 比旧默认轻一档，接触阴影仍清晰，深缝不再压成纯黑 |
+| GTAO 旧默认（s3.0, floor 0） | 6.80 / 15.02% / 10.54% | 2.93 / 6.24% | 与 SA 深度接近，但 `vis<0.667` 直接 clamp 0 → 暗部过黑 |
+| GTAO s2.5（floor 0） | 5.44 / 14.42% / 9.66% | 3.65 / 7.66% | 只降强度仍会 clamp 0 |
+| GTAO s2.0（floor 0.08） | 3.37 / 12.70% / 7.43% | 5.18 / 9.13% | 偏轻，接近原始 SSAO 滑杆强度 |
+| GTAO s4.0（floor 0.08） | 7.80 / 15.80% / 11.60% | 2.74 / 5.35% | 偏重 |
 | 视野观察 | — | — | 差异集中在左上镂空雕花孔、爪镶底部、右下戒臂内槽；钻石像素本身不吃 AO（与 SA 一致） |
+
+AO 影响区（GTAO 旧默认 vs AO off 差值 > 6 的 13.93% 画面）内亮度分布（补充采样）：
+
+| 模式 | 平均亮度 | 亮度 < 0.06（近纯黑） | < 0.12 | < 0.20 | < 0.30 |
+|---|---|---|---|---|---|
+| AO off | 0.596 | 0.43% | 1.18% | 2.88% | 7.66% |
+| SA 原版 | 0.380 | 10.26% | 18.20% | 28.54% | 41.04% |
+| GTAO 旧默认（s3.0） | 0.412 | 4.89% | 11.82% | 22.17% | 34.52% |
+| GTAO s2.5（floor 0） | 0.450 | 2.59% | 6.70% | 15.49% | 27.78% |
+| **GTAO 新默认（s2.5 + floor 0.08）** | **0.472** | **1.53%** | **4.64%** | **11.92%** | **23.38%** |
+| GTAO s2.5 + floor 0.12 | 0.482 | 1.27% | 3.88% | 10.75% | 21.44% |
 
 同页交替 3 轮 ×32 帧中位帧时（`r.render(true)+gl.finish`，MX550/测试机有桌面 GPU 竞争噪声）：
 
 | 模式 | 轮次 (ms) | 中位数 | Δ vs off |
 |---|---|---|---|
-| AO off | 34.1 / 33.9 / 34.1 | 34.1 ms | — |
-| SA 原版 | 35.1 / 35.7 / 35.1 | 35.1 ms | +1.0 ms |
-| **GTAO 默认（2×6）** | 35.3 / 35.6 / 35.9 | 35.6 ms | +1.5 ms |
-| GTAO steps=8 | 30.2 / 30.4 / 31.0 | 30.4 ms | 噪声内（与 GTAO 6 步无可靠差别） |
+| AO off | 34.2 / 34.0 / 34.1 | 34.1 ms | — |
+| SA 原版 | 35.7 / 35.7 / 35.7 | 35.7 ms | +1.6 ms |
+| **GTAO 默认（2×6，s2.5+f0.08）** | 36.3 / 35.6 / 35.9 | 35.9 ms | +1.8 ms |
+| GTAO steps=8 | 31.0 / 30.9 / 30.6 | 30.9 ms | 噪声内（与 GTAO 6 步无可靠差别） |
 
 ### 7.3 权衡结论：哪些值得做、哪些不做
 
 | 候选项 | 结论 | 理由 / 数据 |
 |---|---|---|
-| **GTAO 替换 SAO** | ✅ **值得，已设为默认**（`?ao=sa` 可回退） | 观感与 SA 一致（vs 原 SA 仅 2.94 meanAbs，主因强度映射不同），去掉 `floor()` 像素量化偏移/噪声更规整；成本与 SA 同档（+0.5 ms 级别，AO 总成本约 1–1.5 ms/帧 @1280×800，相比 30ms+ 主渲染很小） |
+| **GTAO 替换 SAO** | ✅ **值得，已设为默认**（`?ao=sa` 可回退） | 比原 SA 更轻、更干净（新默认 vs 原 SA meanAbs 4.21，近纯黑像素 10.26% → 1.53%），去掉 `floor()` 像素量化偏移/噪声更规整；成本与 SA 同档（AO 总成本约 1–1.5 ms/帧 @1280×800，相比 30ms+ 主渲染很小） |
+| **暗部过黑修复（s3.0 → s2.5 + floor 0.08）** | ✅ **已落地为默认** | 旧映射 `1-3*(1-vis)` 在 `vis<0.667` 即纯黑；新映射把 AO 影响区近纯黑像素 4.89% → 1.53%、<0.20 亮度 22.17% → 11.92%，仍保留接触阴影（vs off meanAbs 4.64）；可用 `?aoStrength=3&aoFloor=0` 回旧观感 |
 | AO 半分辨率 + 双边上采样 | ❌ 暂不值得 | 当前 AO 总成本仅 ~1–1.5ms，半分辨率最多省 <0.75ms，却要新增深度感知上采样 shader 并承担边缘漏光/闪烁风险；性能优化后瓶颈不在这里 |
 | GTAO bent normal / 多反弹 AO | ❌ 不值得 | 现有材质只把 AO 当标量乘到 `tSSAOMap`（无方向性光照积分），bent normal 无消费方；明亮棚拍环境下多反弹亮度修正观感差异很小 |
 | Cavity / curvature 小尺度 AO | ⏸ 可选关闭（现状保持关） | 曲率通道已有但金属边缘已由 SSBevel/SSAO 覆盖，默认开启容易加倍压暗倒角；可在 UI 手动开对比 |

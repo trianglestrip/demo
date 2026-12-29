@@ -61,7 +61,7 @@ await page.evaluate(async () => {
 });
 
 // 1) captures: off / sa / gtao (defaults strength 3)
-const MODES = [['off', 'off', {}], ['sa', 'sa', {}], ['gtao', 'gtao', {}], ['gtao_s2', 'gtao', { strength: 2.0 }], ['gtao_s2.5', 'gtao', { strength: 2.5 }], ['gtao_s4', 'gtao', { strength: 4.0 }]];
+const MODES = [['off', 'off', {}], ['sa', 'sa', {}], ['gtao', 'gtao', {}], ['gtao_s3_old', 'gtao', { strength: 3.0, floor: 0.0 }], ['gtao_s2.5_f0', 'gtao', { strength: 2.5, floor: 0.0 }], ['gtao_s2', 'gtao', { strength: 2.0 }], ['gtao_s4', 'gtao', { strength: 4.0 }]];
 for (const [label, m, o] of MODES) {
   await page.evaluate(([m, o]) => { window.__set(m, o); window.__conv(); }, [m, o]);
   await page.screenshot({ path: path.join(OUT_DIR, `${label}.png`) });
@@ -104,7 +104,7 @@ const gridUrl = await helper.evaluate(async (b64) => {
   const hc = document.createElement('canvas'); hc.width = 1280; hc.height = 800; const hctx = hc.getContext('2d'); const hd = hctx.createImageData(1280, 800);
   for (let i = 0; i < 1280 * 800 * 4; i += 4) { const d = Math.max(Math.abs(gt.d[i] - off.d[i]), Math.abs(gt.d[i + 1] - off.d[i + 1]), Math.abs(gt.d[i + 2] - off.d[i + 2])); const v = Math.min(255, d * 8); hd.data[i] = v; hd.data[i + 1] = 255 - v; hd.data[i + 2] = 80; hd.data[i + 3] = 255; }
   hctx.putImageData(hd, 0, 0); ctx.drawImage(hc, cw, ch, cw, ch);
-  const labels = [['SAO original (sa)', 0, 0], ['GTAO new default (s3.0)', cw, 0], ['AO off', 0, ch], ['|GTAO - off| x8', cw, ch]];
+  const labels = [['SAO original (sa)', 0, 0], ['GTAO default (s2.5 + floor 0.08)', cw, 0], ['AO off', 0, ch], ['|GTAO - off| x8', cw, ch]];
   ctx.font = 'bold 16px system-ui, sans-serif';
   for (const [t, x, y] of labels) { ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(x, y, 260, 26); ctx.fillStyle = '#8cf'; ctx.fillText(t, x + 8, y + 19); }
   const blob = await new Promise(r => cnv.toBlob(r, 'image/png')); const buf = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (const b of buf) s += String.fromCharCode(b); return btoa(s);

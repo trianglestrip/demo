@@ -156,7 +156,7 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 | `Diamond3d/bench/out/perf/**` | 新增：性能基准结果（draw calls 2940→210、CPU 提交/帧时 29.8→2.6ms、视觉 A/B 截图） |
 | `Diamond3d/app/sparkle-effects.mjs` | 新增：效果增强（rayBounces 8 / 色散 ×1.25 / 逐材质 env 旋转差 / 钻石星芒 glint；`?fx=0` 可关） |
 | `Diamond3d/bench/run-views.mjs` · `EFFECT-ITERATIONS.md` · `out/effect/**` | 新增：多视图效果迭代截图（4 视角 × v0–v4 + 2×2 拼图）+ 指标/diff 记录 |
-| `Diamond3d/app/sparkle-ao.mjs` | 新增：GTAO 风格 horizon-based AO 运行时替换原螺旋 SAO（`?ao=gtao` 默认 / `?ao=sa` / `?ao=off`，`?aoStrength=3&aoSlices=2&aoSteps=6` 可调） |
+| `Diamond3d/app/sparkle-ao.mjs` | 新增：GTAO 风格 horizon-based AO 运行时替换原螺旋 SAO（`?ao=gtao` 默认 / `?ao=sa` / `?ao=off`，`?aoStrength=2.5&aoFloor=0.08&aoSlices=2&aoSteps=6` 可调） |
 | `Diamond3d/bench/run-ao.mjs` · `out/ao/**` | 新增：AO 对比脚本与截图/裁剪/差异拼图/帧时（`EFFECT-ITERATIONS.md §7`） |
 | `Diamond3d/app/sparkle-realism.mjs` | 新增：真实性模式（默认开启；`?real=0` 回 showcase）：物理色散恢复 / 保留原体色与 boost 并分品种加深吸收 / 出口三通道色散（`?realPath=1` 全路径 + 双折射）/ 坦桑多色性 / 物理 reflectivity / 关星芒 |
 | `Diamond3d/bench/run-realism.mjs` · `REALISM-EVALUATION.md` · `out/realism/**` | 新增：真实性模式评估脚本、多视图截图/拼图/裁剪、指标与评估记录 |
@@ -201,11 +201,12 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 
 ## 10. AO 升级 GTAO 与后期权衡（2026-12-28 追加，详见 `bench/EFFECT-ITERATIONS.md §7`）
 
-- 新增 `app/sparkle-ao.mjs`：运行时将 `SSAOPass` 的螺旋 SAO shader 替换为 **GTAO**（2 slices × 6 steps、horizon 余弦可见性、IG 噪声+帧抖动、沿用原 bilateral/输出打包/选择标记 bit3）；默认 `strength=3.0`、`radius=1.0`。
+- 新增 `app/sparkle-ao.mjs`：运行时将 `SSAOPass` 的螺旋 SAO shader 替换为 **GTAO**（2 slices × 6 steps、horizon 余弦可见性、IG 噪声+帧抖动、沿用原 bilateral/输出打包/选择标记 bit3）；默认 `strength=2.5`、`floor=0.08`（2026-12-29 暗部过黑修复）、`radius=1.0`。
+- 暗部过黑修复：旧默认 `strength=3.0` 的 `clamp(1-3*(1-vis))` 在 `vis<0.667` 直接压到纯黑；改为 `2.5` + AO 下限 `0.08`（`ao = floor + (1-floor)*ao`）。AO 影响区内近纯黑（<0.06 亮度）像素 4.89% → **1.53%**、<0.20 亮度 22.17% → **11.92%**（SA 原版 10.26% / 28.54%），仍保留接触阴影（vs off meanAbs 4.64）。
 - 同页对比（`bench/out/ao/`，截图+拼图+帧时）：
-  - GTAO vs AO off：meanAbs 6.72（原 SA 8.02）；GTAO vs 原 SA：meanAbs 2.94，暗部/爪镶缝隙深度观感一致；
-  - 帧时（同页交替）：off 34.1ms / SA 35.1ms / GTAO 35.6ms / GTAO steps8 30.4ms（噪声内）→ AO 总成本约 1–1.5ms/帧，GTAO 与 SA 同档；
-  - 开关：`?ao=gtao|sa|off`，`?aoStrength=2|3|4`、`?aoSlices=2&aoSteps=6`。
+  - 新默认 GTAO vs AO off：meanAbs 4.64（旧默认 6.80、原 SA 8.11）；vs 原 SA：meanAbs 4.21；
+  - 帧时（同页交替）：off 34.1ms / SA 35.7ms / GTAO 35.9ms / GTAO steps8 30.9ms（噪声内）→ AO 总成本约 1–1.5ms/帧，GTAO 与 SA 同档；
+  - 开关：`?ao=gtao|sa|off`，`?aoStrength=2.5&aoFloor=0.08`（`?aoStrength=3&aoFloor=0` 回旧默认）、`?aoSlices=2&aoSteps=6`。
 - 权衡：GTAO 替换值得做（已默认）；半分辨率 AO、bent normal/多反弹、钻石接触 AO、Bloom 参数调整、WebGPU compute AO 暂不值得；SSR 步数/半分辨率与交互期 TAA 列为下一批候选单测。
 - 修复：钻石星芒掩码改用 GBuffer `flags.w bit5`（bit3 为 SSAO 投射标记）；`run-views.mjs` 的 v0–v4 截图/指标已按修复后 + GTAO 默认重新采集并更新 `EFFECT-ITERATIONS.md`（默认视图 fire 6.50→8.23%）。
 
