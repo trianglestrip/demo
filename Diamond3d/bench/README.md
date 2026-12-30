@@ -19,8 +19,10 @@ node bench/run-bench.mjs --stage=try --variants=baseline,fix_all --cycles=3
 node bench/run-views.mjs
 # AO 对比（同页切换 SA / GTAO / off，输出截图、裁剪、差异拼图与帧时到 bench/out/ao/）
 node bench/run-ao.mjs
-# 真实性模式对比（showcase ?real=0 / realistic ?real=1 默认 / realPath=1 全路径，4 视图 + 拼图 + 裁剪）
+# 真实性模式对比（showcase / 上一版过色散+cubemap / Abbe+cubemap / 新默认 Abbe+主石凸包 / 全路径+凸包，4 视图 + 拼图 + 裁剪）
 node bench/run-realism.mjs
+# 主石凸包追踪 ON/OFF 同页 A/B（中心裁剪、diff、帧时；输出到 bench/out/hull/）
+node bench/run-hull.mjs
 # 控制台汇总
 node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.json
 ```

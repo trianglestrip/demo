@@ -7,12 +7,17 @@
  *        - f0 follows material.refractiveIndex instead of hard-coded 2.4
  *        - dispersion R/B channels swapped to physical direction (blue bends more)
  *        - boostFactors no longer compounded inside the bounce attenuation loop
- *   2. species-based physical presets (IOR + dispersion) by material name / body colour:
- *        - diamond (incl. diamond-blue, diamond-pink): n=2.417, dispersion=0.022 (±, B-G 0.044)
- *        - sapphire-pink (corundum):                   n=1.77,  dispersion=0.009 (±, total 0.018)
- *        - amethist (quartz):                          n=1.55,  dispersion=0.0065 (±, total 0.013)
- *        - peridot (olivine):                          n=1.67,  dispersion=0.010 (±, total 0.020)
- *        - tansanit (zoisite):                         n=1.695, dispersion=0.0095 (±, total 0.019)
+ *   2. species-based physical presets (IOR + Abbe/Cauchy dispersion) by material name / body colour:
+ *        - diamond (incl. diamond-blue, diamond-pink): n=2.417, Vd=55.3, half-spread 0.0128 (F-C/2)
+ *        - sapphire-pink (corundum):                   n=1.77,  Vd=72.2, half-spread 0.0053
+ *        - amethist (quartz):                          n=1.55,  Vd=69.7, half-spread 0.0039
+ *        - peridot (olivine):                          n=1.67,  Vd=58.0, half-spread 0.0058
+ *        - tansanit (zoisite):                         n=1.695, Vd=63.0, half-spread 0.0055
+ *      Dispersion follows KHR_materials_dispersion / OpenPBR (Abbe number Vd, Cauchy n(λ)):
+ *      shader maps R/G/B to Fraunhofer C/d/F (656.27 / 587.56 / 486.13 nm), so the ± rIndexDelta
+ *      around n_d is (n_F - n_C)/2 = (n_d - 1)/(2*Vd). The previous presets used half of the
+ *      B-G (687/431 nm) full-visible spread (diamond ±0.022), which over-dispersed by ~1.7x for
+ *      C/d/F RGB channels.
  *      The 15 pink materials wrongly named `diamond-blue` (r > b) are split out at runtime
  *      as `diamond-pink`; both remain diamond species (only body absorption `color` differs).
  *      Art compensation (reflectivity scaled by old/new F0, absorptionFactor x species factor)
@@ -34,12 +39,32 @@
  */
 import { DiamondMaterial } from './viewer-readable.mjs';
 
+/**
+ * Spectral channel wavelengths (nm): Fraunhofer C (red), d (green), F (blue) —
+ * the same 656.27 / 587.56 / 486.13 nm convention as KHR_materials_dispersion.
+ * The diamond shader maps R -> n - rIndexDelta, G -> n, B -> n + rIndexDelta, so
+ * rIndexDelta = (n_F - n_C)/2 = (n_d - 1)/(2*Vd) is the physical half-spread.
+ */
+export const SPARKLE_CHANNEL_WAVELENGTHS = { r: 656.27, g: 587.56, b: 486.13 };
+
+/** Cauchy IOR at wavelength (nm) from n_d and Abbe number Vd (KHR_materials_dispersion formula). */
+export function cauchyIor(nd, abbe, lambdaNm) {
+  return Math.max(nd + ((nd - 1) / abbe) * (523655 / (lambdaNm * lambdaNm) - 1.5168), 1);
+}
+
+/** Half of the F-C IOR spread: (n_F - n_C)/2 = (n_d - 1)/(2*Vd). */
+export function abbeHalfSpread(ior, abbe) {
+  return (ior - 1) / (2 * abbe);
+}
+
+// Vd values: diamond 55.3 (Sellmeier: n_C 2.4099, n_d 2.4175, n_F 2.4355), corundum ~72.2,
+// quartz ~69.7, olivine ~58 (from B-G dispersion 0.020 scaled to F-C), zoisite ~63.
 export const SPARKLE_SPECIES_PRESETS = {
-  diamond: { ior: 2.417, dispersion: 0.022 },   // diamond: n 2.417, B-G dispersion 0.044
-  sapphire: { ior: 1.77, dispersion: 0.009 },   // corundum: total dispersion ~0.018, birefringent 0.008
-  amethyst: { ior: 1.55, dispersion: 0.0065 },  // quartz: total dispersion ~0.013, birefringent 0.009
-  peridot: { ior: 1.67, dispersion: 0.010 },    // olivine: total dispersion ~0.020, birefringent 0.036
-  tanzanite: { ior: 1.695, dispersion: 0.0095 },// zoisite: total dispersion ~0.019, pleochroic
+  diamond: { ior: 2.417, abbe: 55.3, dispersion: +abbeHalfSpread(2.417, 55.3).toFixed(5) },   // 0.01281
+  sapphire: { ior: 1.77, abbe: 72.2, dispersion: +abbeHalfSpread(1.77, 72.2).toFixed(5) },   // 0.00533 (birefringent 0.008)
+  amethyst: { ior: 1.55, abbe: 69.7, dispersion: +abbeHalfSpread(1.55, 69.7).toFixed(5) },   // 0.00395 (birefringent 0.009)
+  peridot: { ior: 1.67, abbe: 58.0, dispersion: +abbeHalfSpread(1.67, 58.0).toFixed(5) },    // 0.00578 (birefringent 0.036)
+  tanzanite: { ior: 1.695, abbe: 63.0, dispersion: +abbeHalfSpread(1.695, 63.0).toFixed(5) },// 0.00552 (pleochroic)
 };
 
 /**

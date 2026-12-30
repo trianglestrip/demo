@@ -8,6 +8,7 @@
 - 掩码：`bench/out/effect/masks/{default,view1,view2,view3}.png`（隐藏非钻石后渲染的钻石像素掩码，各视图独立）
 - 运行时实现：`app/sparkle-effects.mjs`（`app/index.html` 在 polish / perf 之后调用 `installSparkleEffects(viewer)`）
 - **注意**：本页记录的是 showcase 效果迭代。自 2026-12-28 起真实性模式 `app/sparkle-realism.mjs` 默认开启（`?real=0` 回到本页 showcase 效果），复现下表 URL 时需带 `real=0`（`bench/run-views.mjs` 内已更新为 `?real=0&fx=...`）；真实性模式对比见 [`REALISM-EVALUATION.md`](REALISM-EVALUATION.md)。
+- **2026-12-30 基线变化**：① 色散预设改为 Abbe 物理值（钻石 ±0.01281，showcase `?real=0` 仍 ×1.25 → 0.0160，旧为 0.0275）；② GTAO 默认改为 strength 2.5 + floor 0.08（暗部不过黑）。因此本页 v0–v4 以及 §7 AO 的旧截图/指标是改动前的结果，复现时数值会略有不同；最新对比见 `REALISM-EVALUATION.md`（色散 A/B）与 `out/hull/`（主石凸包）。
 
 ## 1. 迭代与 URL 配置
 

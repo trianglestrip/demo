@@ -2,7 +2,8 @@
  * Diamond3d — realism preset (default ON; ?real=0 restores the showcase look).
  *
  * Realism upgrades over the showcase pipeline:
- *   1. physical dispersion: reset species dispersion to the reference values (no x1.25 boost)
+ *   1. physical dispersion: Abbe/Cauchy F-C half-spread from species presets (diamond
+ *      ±0.0128 = Vd 55.3; no x1.25 boost); ?realDisp=1.72 reproduces the earlier ±0.022
  *   2. calibrated body absorption: keep the artist-tuned per-material body colour / depth
  *      variation (deep crimson, varied pinks, royal blue, emerald, deep amethyst/tanzanite)
  *      and deepen absorption where the showcase was pale (pink sapphire -> vivid Cr3+ pink,
@@ -21,8 +22,8 @@
  *
  * Enabled by default; ?real=0 restores the showcase look (dispersion x1.25, showcase tints,
  * glint, artist reflectivity). ?real=1 forces on; ?realSpec=0 / realPath=1 / realBiref=0 /
- * realPleo=0 / realBoost=0 / realRefl=0 / realNeutral=0 / realGlint=1 / realBounces=8
- * toggle individual parts.
+ * realPleo=0 / realBoost=0 / realRefl=0 / realNeutral=0 / realGlint=1 / realBounces=8 /
+ * realDisp=1.72 (old ±0.022 over-dispersion) toggle individual parts.
  */
 import { Vector3 } from './viewer-readable.mjs';
 import { SPARKLE_SPECIES_PRESETS, resolveGemSpecies } from './sparkle-polish.mjs';
@@ -38,6 +39,7 @@ export const SPARKLE_REALISM_DEFAULTS = {
   pleochroism: true,
   artistBoost: true, // keep artist per-channel boostFactors (clamped >= 0) to avoid washed-out stones
   neutralReflectivity: true, // physical reflectivity 0.5 (no F0 brightness compensation)
+  dispersionScale: 1, // 1 = Abbe/Cauchy physical F-C spread; >1 exaggerated fire (old ±0.022 ≈ 1.72)
   glint: false,
   bounces: 8, // 8 bounces = showcase depth; ?realBounces=5 for cheaper / softer fire
 };
@@ -208,6 +210,10 @@ export function installSparkleRealism(viewer, options = {}) {
       cfg.pathMode = (v === '1' || v === 'full') ? 'full' : 'off';
     }
     if (q.has('realBounces')) cfg.bounces = Number(q.get('realBounces')) || null;
+    if (q.has('realDisp')) {
+      const v = Number(q.get('realDisp'));
+      if (Number.isFinite(v) && v >= 0) cfg.dispersionScale = v;
+    }
     if (q.get('real') === '0') cfg.enabled = false;
   } catch { /* ignore */ }
   // backwards-compatible options
@@ -290,7 +296,9 @@ export function installSparkleRealism(viewer, options = {}) {
     const cal = calibrateRealisticGem(m);
     const preset = info.species ? SPARKLE_SPECIES_PRESETS[info.species] : null;
     if (!m.userData) m.userData = {};
-    if (cfg.physicalDispersion && preset) m.dispersion = preset.dispersion;
+    if (cfg.physicalDispersion && preset) {
+      m.dispersion = Math.min(0.1, +(preset.dispersion * (cfg.dispersionScale ?? 1)).toFixed(5));
+    }
     if (cfg.spectralAbsorption) {
       if (m.color && typeof m.color.setRGB === 'function') m.color.setRGB(cal.tint[0], cal.tint[1], cal.tint[2]);
       m.absorptionFactor = cal.absorb;

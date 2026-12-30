@@ -18,9 +18,11 @@ const OUT_URL_BASE = '/' + path.relative(ROOT, OUT_DIR).replace(/\\/g, '/') + '/
 const MASK_URL_BASE = '/Diamond3d/bench/out/effect/masks/';
 const VIEW_IDS = ['default', 'view1', 'view2', 'view3'];
 const MODES = [
-  { id: 'showcase', label: 'showcase（?real=0）', query: '?real=0', desc: '美术增强：色散×1.25、showcase 色彩、星芒、boost/reflectivity 原值、8 弹射' },
-  { id: 'real', label: 'realistic 默认（?real=1）', query: '?real=1', desc: '物理色散 1.0 + 保留美术体色与 boost 并加深吸收（粉蓝宝/粉钻提饱和、主石深红、蓝/绿钻更浓）+ 出口三通道色散（无全路径彩虹泛白）+ 坦桑多色性 + 物理反射率 + 关闭星芒 + 8 弹射' },
-  { id: 'real_full', label: 'realistic · 全路径（?real=1&realPath=1）', query: '?real=1&realPath=1', desc: '全路径 R/G/B 独立弹射 + 双折射：火彩最强但更易彩虹泛白/噪点（opt-in）' },
+  { id: 'showcase', label: 'showcase（?real=0）', query: '?real=0', desc: '美术增强：Abbe 预设×1.25 色散、showcase 色彩、星芒、boost/reflectivity 原值、8 弹射' },
+  { id: 'real_prev', label: '上一版默认（?real=1&realDisp=1.72&hull=0）', query: '?real=1&realDisp=1.72&hull=0', desc: '修复泛白后的上一版默认：±0.022（B–G 全跨度半值，对 C/d/F 过色散约 1.7×）+ 512 法线图近似 + 出口三通道色散' },
+  { id: 'real_abbe', label: 'Abbe 物理色散（?real=1&hull=0）', query: '?real=1&hull=0', desc: 'KHR/OpenPBR Abbe → F–C 半跨度：钻石 ±0.0128 (Vd 55.3)，C/d/F 656/588/486nm；仍用 cubemap 切面近似' },
+  { id: 'real', label: 'realistic 新默认（?real=1：Abbe + 主石凸包）', query: '?real=1', desc: 'Abbe 物理色散 + 主石凸包 89 切面精确求交 + 保留美术体色/boost/吸收 + 坦桑多色性 + 物理反射率 + 关闭星芒 + 8 弹射' },
+  { id: 'real_full', label: '全路径 + 凸包（?real=1&realPath=1）', query: '?real=1&realPath=1', desc: '全路径 R/G/B 独立弹射 + 双折射 + 主石凸包：最大火彩（opt-in）' },
 ];
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const CROPS = {

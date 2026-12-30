@@ -158,7 +158,9 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 | `Diamond3d/bench/run-views.mjs` · `EFFECT-ITERATIONS.md` · `out/effect/**` | 新增：多视图效果迭代截图（4 视角 × v0–v4 + 2×2 拼图）+ 指标/diff 记录 |
 | `Diamond3d/app/sparkle-ao.mjs` | 新增：GTAO 风格 horizon-based AO 运行时替换原螺旋 SAO（`?ao=gtao` 默认 / `?ao=sa` / `?ao=off`，`?aoStrength=2.5&aoFloor=0.08&aoSlices=2&aoSteps=6` 可调） |
 | `Diamond3d/bench/run-ao.mjs` · `out/ao/**` | 新增：AO 对比脚本与截图/裁剪/差异拼图/帧时（`EFFECT-ITERATIONS.md §7`） |
-| `Diamond3d/app/sparkle-realism.mjs` | 新增：真实性模式（默认开启；`?real=0` 回 showcase）：物理色散恢复 / 保留原体色与 boost 并分品种加深吸收 / 出口三通道色散（`?realPath=1` 全路径 + 双折射）/ 坦桑多色性 / 物理 reflectivity / 关星芒 |
+| `Diamond3d/app/sparkle-realism.mjs` | 新增：真实性模式（默认开启；`?real=0` 回 showcase）：Abbe/Cauchy 物理色散 / 保留原体色与 boost 并分品种加深吸收 / 出口三通道色散（`?realPath=1` 全路径 + 双折射）/ 坦桑多色性 / 物理 reflectivity / 关星芒 |
+| `Diamond3d/app/sparkle-hull.mjs` | 新增：主石凸包切面精确追踪（89 凸包平面 `uHullPlanes[112]` 精确求交替代 512 cubemap 近似；`?hull=0` 回退，`__sparkleHull.setEnabled()` 同页 A/B） |
+| `Diamond3d/bench/run-hull.mjs` · `out/hull/**` | 新增：主石凸包 ON/OFF 同页 A/B 截图/裁剪/拼图/中心框指标/diff/帧时 |
 | `Diamond3d/bench/run-realism.mjs` · `REALISM-EVALUATION.md` · `out/realism/**` | 新增：真实性模式评估脚本、多视图截图/拼图/裁剪、指标与评估记录 |
 | `Diamond3d/app/index.html` | 修改（+4 行）：引入 `installSparklePolish` 并在 `viewer.load()` 后调用 |
 | `Diamond3d/bench/run-bench.mjs` | 新增：基准脚本（视觉/性能/diff，含 URL 变体对照） |
@@ -210,17 +212,21 @@ node bench/summarize.mjs bench/out/before/results.json bench/out/after/results.j
 - 权衡：GTAO 替换值得做（已默认）；半分辨率 AO、bent normal/多反弹、钻石接触 AO、Bloom 参数调整、WebGPU compute AO 暂不值得；SSR 步数/半分辨率与交互期 TAA 列为下一批候选单测。
 - 修复：钻石星芒掩码改用 GBuffer `flags.w bit5`（bit3 为 SSAO 投射标记）；`run-views.mjs` 的 v0–v4 截图/指标已按修复后 + GTAO 默认重新采集并更新 `EFFECT-ITERATIONS.md`（默认视图 fire 6.50→8.23%）。
 
-## 11. 真实性模式（2026-12-28 追加；2026-12-29 泛白修复 / 体色标定 v2，详见 `bench/REALISM-EVALUATION.md`）
+## 11. 真实性模式与主石凸包追踪（2026-12-28 追加；12-29 泛白修复；12-30 Abbe 物理色散 + 主石凸包，详见 `bench/REALISM-EVALUATION.md`）
 
 - 新增 `app/sparkle-realism.mjs`，**默认开启**（`?real=0` 回到 showcase 效果）：
-  1. 物理色散恢复（取消 ×1.25，钻石 ±0.022 / 总 0.044）；
+  1. **Abbe/Cauchy 物理色散（12-30）**：`SPARKLE_SPECIES_PRESETS` 改为 Vd/半跨度 `(n−1)/(2Vd)`，RGB 对应 Fraunhofer C/d/F（656.27/587.56/486.13nm）：钻石 Vd 55.3 → ±0.01281（Sellmeier 校验 n_F−n_C=0.0256），粉蓝宝 72.2→±0.00533、紫晶 69.7→±0.00395、橄榄石 58→±0.00578、坦桑石 63→±0.00552；修正旧值（B–G 全跨度半值，对 C/d/F 过色散约 1.7×）；`?realDisp=1.72` 回旧 ±0.022 做 A/B；
   2. 体色标定 v2：保留每材质原体色与 artist `boostFactors`（负值钳到 0），按品种加深吸收——蓝钻 1.55×conc、粉/红钻 1.75/1.9×conc、绿钻 1.65×conc（`conc = 0.85 + 0.35 × 原色饱和度`），紫晶/橄榄/坦桑保留原色深度，粉蓝宝原色近白改为校准饱和粉 `(0.96,0.54,0.78)/abs 1.8`；
   3. 默认出口三通道色散（stock 共享内部路径，各通道独立出射 IOR/临界角/Fresnel，8 弹射）——修复全路径 R/G/B 独立弹射造成的彩虹/白色泛白；`?realPath=1` 切全路径 R/G/B 独立弹射 + 双折射双路径平均（38 彩宝）作为最大火彩 opt-in；
   4. 坦桑石视角多色性（蓝紫↔紫粉，12 材质；默认模式用 absorption 行 patch 注入）；
   5. `reflectivity=0.5`（物理 F0）、关闭星芒 glint；Bloom/ACES 保留。
-- 多视图评估（`bench/out/realism/`，体色标定 v2：showcase vs realistic 默认 vs real_full）：
-  - 默认视图：`chromaMean 0.1898 → 0.2086 (+9.9%)`、`satFirePct 8.29% → 12.19% (+47.0%)`、泛白像素占比 `19.6% → 14.4% (−26.6%)`、`meanLum −5.2%`（更深体色）、`clipped 2.44% → 2.11%`、`glints 2878 → 2392`（星芒移除）；
-  - 四视图平均：fire +31.9%、chroma +0.5%、clipped −0.14pp；
-  - 上一版 P0 的 chroma 0.2724 / fire 15.00% 更高但来自固定 tint 提亮 + boost 归 1 + 全路径彩虹高光，主石偏珊瑚浅红、泛白明显，已由 v2 替代。
-- 真实性结论：物理一致性（色散路径/品种吸收/多色性/去夸张）与体色深度兼顾；仍缺场景耦合（戒托/邻石反射）、焦散、包裹体/净度、连续光谱（>3 通道）与偏振级双折射、切工精度与 512 法线图近似。
-- 开关：`?real=0` showcase；`?realPath=1` 全路径 + 双折射；`?realSpec=0` / `?realBiref=0` / `?realPleo=0` / `?realBoost=0` / `?realRefl=0` / `?realNeutral=0` / `?realGlint=1` / `?realBounces=5`。
+- 新增 `app/sparkle-hull.mjs`（**默认开启**，`?hull=0` 回退 cubemap）：
+  - 对最大钻石网格（主石 `Brillant350`，材质红钻，局部半径 8.155）的 58 个唯一顶点做增量 3D 凸包（~1.7ms），在着色器归一化 offset 空间得到 **89 个凸包平面**（`vec4 uHullPlanes[112]`），片元逐弹射精确求交（`getRefractionColorHull`），替代 512 法线/距离 cubemap + 2 平面近似；保留 Fresnel/TIR/Beer–Lambert/出口色散/坦桑多色性；
+  - 同页 A/B（`bench/out/hull/`）：帧时 on 36.7ms / off 36.4ms（+0.3ms，ratio 1.008，噪声内）；主石中心框 `chromaMean 0.1972 → 0.2041 (+3.5%)`、`satFirePct 11.475% → 11.741%`、`clipped 2.275% → 2.363%`；ON/OFF diff `meanAbs 3.398`（>4px 23.85% / >16px 12.01% / >40px 4.90%）；切面边界更锐利、大片反射更完整；
+  - `window.__sparkleHull.setEnabled(bool)` 通过 `uHullOn` 同页切换（无需重编译）。
+- 多视图评估（`bench/out/realism/`，5 模式 × 4 视图：showcase / real_prev 过色散+cubemap / real_abbe / real 新默认 / real_full）：
+  - 默认视图：showcase → 新默认 `chromaMean 0.1880 → 0.2043 (+8.7%)`、`satFirePct 8.105% → 12.114% (+49.5%)`、`meanLum 0.5240 → 0.4969 (−5.2%)`、`clipped 2.469% → 2.151% (−0.32pp)`、`glints 2987 → 2487`（星芒移除）；
+  - Abbe 校准 A/B（旧 ±0.022 → 新 ±0.01281，cubemap）：default `chroma 0.2021 → 0.2002 (−0.9%)`、`satFire 12.142% → 11.926% (−1.8%)`，四视图平均 fire 10.076% → 9.895%；物理正确性提升且火彩几乎无损失；
+  - 四视图平均：新默认 fire 9.921% vs showcase 7.332%（+35.3%）、chroma 0.183 vs 0.182、clipped 1.279% vs 1.376%；vs showcase diff 平均 meanAbs 2.876（>16px 7.44%）。
+- 真实性结论：物理一致性（Abbe/Cauchy 色散/品种吸收/多色性/去夸张）与体色深度兼顾，主石切面由 cubemap 近似升级为精确凸包求交；仍缺场景耦合（戒托/邻石反射）、焦散、包裹体/净度、连续光谱（>3 通道，可参考 pleochroma 的 8 通道 HWSS）与偏振级双折射、GTAO 多反弹等。
+- 开关：`?real=0` showcase；`?hull=0` 回退 cubemap；`?realDisp=1.72` 旧色散；`?realPath=1` 全路径 + 双折射；`?realSpec=0` / `?realBiref=0` / `?realPleo=0` / `?realBoost=0` / `?realRefl=0` / `?realNeutral=0` / `?realGlint=1` / `?realBounces=5`。

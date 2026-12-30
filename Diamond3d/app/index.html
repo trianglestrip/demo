@@ -73,6 +73,7 @@
     import { installSparkleEffects } from './sparkle-effects.mjs';
     import { installSparkleAO } from './sparkle-ao.mjs';
     import { installSparkleRealism } from './sparkle-realism.mjs';
+    import { installSparkleHull } from './sparkle-hull.mjs';
 
     const canvas = document.createElement('canvas');
     canvas.id = 'canvas';
@@ -111,8 +112,10 @@
     installSparkleEffects(viewer);
     // AO 优化：GTAO 风格 horizon-based AO 替换原螺旋 SAO（?ao=gtao|sa|off）
     installSparkleAO(viewer);
-    // 真实性模式（默认开启，?real=0 回到 showcase）：物理色散恢复 / 保留原体色与 boost 并分品种加深吸收 / 出口三通道色散 / 坦桑多色性 / 物理 reflectivity / 关闭星芒（?realPath=1 全路径+双折射）
+    // 真实性模式（默认开启，?real=0 回到 showcase）：Abbe/Cauchy 物理色散 / 保留原体色与 boost 并分品种加深吸收 / 出口三通道色散 / 坦桑多色性 / 物理 reflectivity / 关闭星芒（?realPath=1 全路径+双折射；?realDisp=1.72 旧色散）
     installSparkleRealism(viewer);
+    // 主石凸包切面精确追踪（默认开启，?hull=0 回退 512 法线图近似；window.__sparkleHull.setEnabled 可运行时切换 A/B）
+    installSparkleHull(viewer);
 
     // 默认展开 Configuration 根面板（让各插件面板与材质参数可见），
     // 之后各 folder 折叠状态由用户控制，选中 mesh 只展开材质参数
