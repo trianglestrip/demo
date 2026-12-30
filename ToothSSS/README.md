@@ -30,7 +30,7 @@ node ToothSSS/scripts/serve.mjs        # 在 ToothSSS/ 目录内则为 node scri
 - **釉质与清漆高光**：环境反射 / 宽釉质高光 / 清漆亮斑 / 背光轮廓光
 - **4 种观察模式**：成片 / 关闭 SSS 对照 / 散射缓冲（暖色温映射）/ 厚度图（热力图 + 1 mm 等厚线 + 图例）
 - **3 个牙体预设**：自然牙釉质 / 暖黄牙本质 / 冷白美白；另有 11 个实时滑杆 + 2 个开关
-- **真实牙齿/牙龈模型 + SSS**：加载 `assets/human-gums-and-teeth.glb` 转换的 `teeth.bin`（v3，含贴图与烘焙厚度/AO）；漫反射辐射度（albedo × 光照）参与屏幕空间 SSS 扩散，牙齿与牙龈共用按厚度加权的次表面散射 / 背光透射
+- **32 颗恒牙解剖模型 + SSS**：ClassPick「Permanent dentition」（`assets/classpick-permanent-32.glb`，CC BY 4.0）的 32 颗恒牙（上下颌各 16 颗，含牙根 + 顶点色）经 SDF 重建与烘焙后离线输出 `assets/teeth.bin`（v4）；扩散辐射度（顶点色 × 光照）参与屏幕空间 SSS 扩散，牙釉质与牙根（牙本质）按厚度分别着色 / 透射
 - **交互**：拖拽旋转、滚轮/双指缩放；快捷键 `1–4` / `空格` / `P` / `R` / `H`；参数面板可折叠；≤880px 移动端底部抽屉布局
 - **URL 深链**：所有参数可写入查询串，便于分享与截图
 - **零外部网络**：three.js r160 及 OrbitControls 本地打包在 `vendor/`
@@ -73,19 +73,23 @@ node ToothSSS/scripts/serve.mjs        # 在 ToothSSS/ 目录内则为 node scri
 
 ## 牙体生成与烘焙
 
-`scripts/build-from-glb.mjs`（Node，无第三方依赖，约 2 秒）把真实模型 `assets/human-gums-and-teeth.glb` 离线转换为 `assets/teeth.bin`（v3）：
+`scripts/build-from-glb.mjs`（Node，无第三方依赖，约 11 秒）把 `assets/classpick-permanent-32.glb` 的第 01 层「Enamel and root surface」32 颗恒牙离线重建、烘焙并输出 `assets/teeth.bin`（v4）：
 
 ```
-GLB 三角网格（保留原模型几何细节 + 贴图 UV）
-  → 体素化有符号距离场 SDF（窄带精确点-三角形距离 + 符号传播 + 快速扫描，0.32 mm 网格）
-  → 用 SDF 烘焙厚度：min(内法线弦长, 唇舌向 ±z 弦长)，再 2 次邻接 Laplacian 平滑
+GLB 32 颗恒牙（取 Enamel + root 外表面，应用 FDI 牙位平移，合并 + 缩放 64 mm）
+  → 体素化有符号距离场 SDF（窄带精确点-三角形距离 + 符号传播 + 快速扫描，0.32 mm 网格，约 794 万体素）
+  → Surface Nets 重建平滑网格（约 17.6 万顶点 / 35.3 万三角形）+ SDF 梯度法线
+  → 用 SDF 烘焙厚度：min(内法线弦长, 唇舌向 ±z 弦长)，2 次邻接 Laplacian 平滑
   → 用 SDF 烘焙 AO（沿法线 6 个距离采样 SDF）
-  → assets/teeth.bin（TOOT v3，约 0.75 MB）
+  → 投影原模型顶点色 COLOR_0（最近三角面重心坐标插值）
+  → assets/teeth.bin（TOOT v4，pos3 + nrm3 + color3 + thickness + ao，约 11.7 MB）
 ```
-
-前端在 ATTR / LIGHT 通道逐像素采样离线清理过的贴图 `assets/model_tex_0_clean.jpg`（原始 sRGB 值由着色器统一转线性），厚度 / AO 来自离线 SDF 烘焙。
 
 修改模型或烘焙参数后重新生成：`node ToothSSS/scripts/build-from-glb.mjs`，刷新页面生效。
+
+## 模型来源 / 许可
+
+牙齿模型来自 **ClassPick 拾課 · Dental Anatomy**（<https://classpick.ai>），许可 **CC BY 4.0**（<https://creativecommons.org/licenses/by/4.0/>）。本仓库仅使用其 `permanent-32.glb` 的第 01 层「Enamel and root surface」外表面，并做了合并、缩放、SDF 重建与厚度 / AO 离线烘焙；许可全文见 `assets/LICENSE-classpick-CC-BY-4.0.txt`。
 
 ## 交互与快捷键
 
@@ -118,7 +122,7 @@ GLB 三角网格（保留原模型几何细节 + 贴图 UV）
 | `backAz` / `backEl` | `26` / `9` | 背光方位角 / 俯仰角（°） |
 | `exposure` | `0.9` | 曝光 0.5–1.8 |
 | `spin` / `sway` | `1` / `1` | 自动旋转 / 背光自动摆动（`0` 关闭） |
-| `yaw` / `pitch` / `dist` / `rot` | `16` / `11` / 自动 / `-24` | 相机方位 / 俯仰 / 距离、牙列初始旋转（°；`dist` 省略时按视口自动取景） |
+| `yaw` / `pitch` / `dist` / `rot` | `12` / `5` / 自动 / `-10` | 相机方位 / 俯仰 / 距离、牙列初始旋转（°；`dist` 省略时按视口自动取景） |
 | `paused` | `0` | 冻结时间（便于稳定截图） |
 | `t` | `0` | 初始模拟时间（秒） |
 | `scale` | `1` | 渲染分辨率倍率 0.5–1.5 |
@@ -138,9 +142,12 @@ ToothSSS/
 │   ├── shaders.js          # 全部 GLSL（几何 Pass、SSS 模糊、合成）
 │   └── style.css           # UI 样式与响应式布局
 ├── assets/
-│   └── teeth.bin           # 离线烘焙上下牙列网格 + 属性（TOOT v2）
+│   ├── teeth.bin           # 离线烘焙 32 颗恒牙网格 + 顶点色 / 厚度 / AO（TOOT v4）
+│   ├── classpick-permanent-32.glb  # 原始模型（ClassPick，CC BY 4.0）
+│   └── LICENSE-classpick-CC-BY-4.0.txt
 ├── scripts/
-│   ├── build-tooth.mjs     # 程序化 SDF → Surface Nets → 属性烘焙 → 排布合并
+│   ├── build-from-glb.mjs  # ClassPick GLB → 体素 SDF → Surface Nets → 厚度/AO/顶点色烘焙
+│   ├── build-tooth.mjs     # （旧的程序化 28 牙 + 牙龈生成脚本，保留备用）
 │   └── serve.mjs           # 本地静态服务器（5610）
 ├── vendor/                 # three.js r160 + OrbitControls + LICENSE（本地）
 └── screenshots/            # README 预览图

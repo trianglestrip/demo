@@ -22,6 +22,7 @@ export const GEOM_VERT = /* glsl */ `
 attribute float aThickness;
 attribute float aAo;
 attribute float aZone;
+attribute vec3 aColor;
 
 varying vec3 vWorldPos;
 varying vec3 vWorldNormal;
@@ -30,6 +31,7 @@ varying float vThickness;
 varying float vAo;
 varying float vZone;
 varying vec2 vUv2;
+varying vec3 vColor;
 
 void main() {
   vec4 wp = modelMatrix * vec4(position, 1.0);
@@ -40,6 +42,7 @@ void main() {
   vAo = aAo;
   vZone = aZone;
   vUv2 = uv;
+  vColor = aColor;
   gl_Position = projectionMatrix * viewMatrix * wp;
 }
 `;
@@ -48,6 +51,7 @@ export const LIGHT_FRAG = /* glsl */ `
 varying vec3 vWorldNormal;
 varying float vAo;
 varying vec2 vUv2;
+varying vec3 vColor;
 
 uniform vec3 uKeyDir;
 uniform vec3 uKeyColor;
@@ -78,10 +82,13 @@ void main() {
   irradiance += ambient;
 
   vec3 col = irradiance;
-  if (uUseUv > 0.5) {
-    // 真实模型：贴图以原始 sRGB 值采样（NoColorSpace），这里统一 pow 2.2 转线性；
-    // 输出「albedo × 辐照度」，随后 SSS 模糊直接扩散颜色本身（红龈渗入牙缘、亮牙渗入牙龈）；
-    // 同时用 SDF 烘焙 AO 压暗牙缝 / 龈沟的直接光与散射，找回体积感
+  if (uUseUv > 1.5) {
+    // v4（ClassPick 32 颗恒牙）：vColor 为线性顶点色；输出「顶点色 × 辐照度」，
+    // 随后 SSS 模糊直接扩散颜色本身；同时用 SDF 烘焙 AO 压暗牙缝，找回体积感
+    col *= mix(0.28, 1.0, vAo);
+    col *= vColor;
+  } else if (uUseUv > 0.5) {
+    // v3（旧贴图模型）：贴图以原始 sRGB 值采样（NoColorSpace），这里统一 pow 2.2 转线性
     col *= mix(0.28, 1.0, vAo);
     vec3 tex = texture2D(tAlbedo, vUv2).rgb;
     col *= pow(max(tex, vec3(0.0)), vec3(2.2));
@@ -106,13 +113,17 @@ varying float vThickness;
 varying float vAo;
 varying float vZone;
 varying vec2 vUv2;
+varying vec3 vColor;
 uniform float uUseUv;
 uniform sampler2D tAlbedo;
 
 void main() {
-  // 真实模型：在 ATTR pass 逐像素采样贴图并写入线性 albedo（避免经 RT 插值 UV 在 MSAA 边缘取到错误纹素），A = 厚度
-  // 程序化模型：R = 厚度, G = AO, B = zone, A = 1
-  if (uUseUv > 0.5) {
+  // v4：RGB = 线性顶点色，A = 厚度
+  // v3：逐像素采样贴图写入线性 albedo，A = 厚度
+  // v2（程序化）：R = 厚度, G = AO, B = zone, A = 1
+  if (uUseUv > 1.5) {
+    gl_FragColor = vec4(vColor, vThickness);
+  } else if (uUseUv > 0.5) {
     vec3 tex = texture2D(tAlbedo, vUv2).rgb;
     tex = pow(max(tex, vec3(0.0)), vec3(2.2));
     gl_FragColor = vec4(tex, vThickness);
@@ -366,6 +377,7 @@ void main() {
       float gumMask = 0.0;
       float incisalW = 0.0;
       float cervicalW = 0.0;
+      float enamel = 0.0;
       float crownT = clamp(zone, 0.0, 1.0);
       float rootMask = (1.0 - smoothstep(-0.05, 0.03, zone)) * (1.0 - gumMask);
       float isCrown = (1.0 - rootMask) * (1.0 - gumMask);
@@ -380,22 +392,26 @@ void main() {
       albedo *= mix(vec3(1.0), vec3(1.03, 0.93, 0.80), dentin * 0.34);
 
       if (uHasAlbedoMap > 0.5) {
-        vec3 tex = attr.rgb; // ATTR pass 已写入线性 albedo
-        // 牙龈判定：线性空间红色占优
+        vec3 tex = attr.rgb; // ATTR pass 已写入线性 albedo（v3 贴图 / v4 顶点色）
+        // 牙龈：只认非常明显的红色（旧 v3 模型）；v4 牙根（暖橙牙本质）走牙根分支
         float rd = tex.r - max(tex.g, tex.b);
-        gumMask = smoothstep(0.12, 0.26, rd);
-        isCrown = 1.0 - gumMask;
-        rootMask = 0.0;
+        gumMask = smoothstep(0.32, 0.46, rd);
+        // 牙釉质 vs 牙根（牙本质）：釉质偏中性 ivory（g/r 高），牙根偏暖橙（g/r 低）
+        float gr = tex.g / max(tex.r, 0.01);
+        enamel = smoothstep(0.80, 0.88, gr) * (1.0 - gumMask);
+        isCrown = enamel;
+        rootMask = (1.0 - enamel) * (1.0 - gumMask);
         crownT = clamp((tex.r + tex.g + tex.b) / 3.0, 0.0, 1.0);
-        // 牙齿垂直分层：切端（近咬合平面 |y|≈0）冷白通透，颈缘（近龈缘 |y|≈7）暖黄
+        // 垂直分层（v4：咬合平面 |y|≈2.3 切端，|y|≈9.5 颈缘/CEJ）
         float wyT = abs(worldPos.y);
-        incisalW = 1.0 - smoothstep(0.8, 3.6, wyT);
-        cervicalW = smoothstep(4.2, 6.9, wyT);
-        vec3 toothCol = tex * vec3(1.06, 0.99, 0.86);
+        incisalW = (1.0 - smoothstep(2.4, 5.4, wyT)) * enamel;
+        cervicalW = smoothstep(6.5, 9.4, wyT) * (1.0 - smoothstep(9.8, 11.5, wyT)) * enamel;
+        vec3 toothCol = tex * vec3(1.05, 0.99, 0.88);
         toothCol *= mix(vec3(1.0), vec3(1.0, 0.92, 0.80), cervicalW * 0.6);
-        toothCol = mix(toothCol, toothCol * vec3(0.86, 0.92, 1.02) + 0.045, incisalW * 0.55);
+        toothCol = mix(toothCol, toothCol * vec3(0.90, 0.94, 1.02) + 0.04, incisalW * 0.45);
+        vec3 rootCol = tex * vec3(0.78, 0.58, 0.42);
         vec3 softGum = tex * vec3(1.02, 0.82, 0.80);
-        albedo = mix(toothCol, softGum, gumMask);
+        albedo = mix(mix(rootCol, toothCol, enamel), softGum, gumMask);
       }
 
       vec3 rawIrr = rawT.rgb;
@@ -421,25 +437,27 @@ void main() {
         vec3 diffIrr;
         vec3 diffuse;
         if (uHasAlbedoMap > 0.5) {
-          // 真实纹理模型：RT_Light 已是 albedo × 辐照度，直接对辐射度做 SSS 混合
+          // 真实模型：RT_Light 已是 albedo × 辐照度，直接对辐射度做 SSS 混合
           diffIrr = rawIrr;
           diffuse = sssOn ? mix(rawIrr, blurIrr, sssW) : rawIrr;
-          // 基底分级：牙面暖象牙 / 牙龈珊瑚粉（与 albedo 分级一致）
-          vec3 toothMul = vec3(1.06, 0.99, 0.86);
-          toothMul *= mix(vec3(1.0), vec3(1.0, 0.92, 0.80), cervicalW * 0.6); // 颈缘偏暖黄
-          diffuse *= mix(toothMul, vec3(1.02, 0.82, 0.80), gumMask);
+          // 基底分级：釉质暖象牙 + 颈缘暖黄；牙根保持暖橙牙本质色；牙龈珊瑚粉
+          vec3 toothMul = vec3(1.05, 0.99, 0.88);
+          toothMul *= mix(vec3(1.0), vec3(1.0, 0.92, 0.80), cervicalW * 0.6);
+          diffuse *= mix(mix(vec3(0.78, 0.58, 0.42), toothMul, enamel), vec3(1.02, 0.82, 0.80), gumMask);
           // 切端冷白通透（+ 轻微提亮）
-          vec3 incisalTint = vec3(0.86, 0.92, 1.04);
-          diffuse = mix(diffuse, diffuse * incisalTint + 0.05 * diffuse.g, incisalW * isCrown * 0.55);
-          // 牙齿色调分层：厚处偏暖象牙（牙本质透出），薄处偏冷白通透（釉质）
-          diffuse *= mix(vec3(1.0), vec3(1.04, 0.99, 0.90), isCrown * 0.5);
-          diffuse *= mix(vec3(1.0), vec3(1.08, 0.97, 0.85), smoothstep(3.0, 6.0, thick) * isCrown * 0.5);
-          diffuse *= mix(vec3(1.0), vec3(1.12, 1.17, 1.28), smoothstep(4.5, 2.2, thick) * 0.4 * isCrown);
-          // 牙面细微釉质不均（打破塑料感）：低频 + 高频噪声
+          vec3 incisalTint = vec3(0.90, 0.94, 1.02);
+          diffuse = mix(diffuse, diffuse * incisalTint + 0.04 * diffuse.g, incisalW * 0.45);
+          // 釉质厚度分层：厚处偏暖象牙（牙本质透出），薄处偏冷白通透
+          diffuse *= mix(vec3(1.0), vec3(1.04, 0.99, 0.90), enamel * 0.5);
+          diffuse *= mix(vec3(1.0), vec3(1.08, 0.97, 0.85), smoothstep(2.4, 4.8, thick) * enamel * 0.55);
+          diffuse *= mix(vec3(1.0), vec3(1.08, 1.12, 1.20), smoothstep(3.6, 1.6, thick) * 0.35 * enamel);
+          // 牙根（牙本质）：厚处偏深、薄处透亮（暖色次表面）
+          diffuse *= mix(vec3(1.0), vec3(0.90, 0.84, 0.78), rootMask * smoothstep(1.8, 4.2, thick) * 0.45);
+          // 釉质细微不均（打破塑料感）
           float n1 = vnoise(vec2(worldPos.x * 2.1 + worldPos.z * 1.4, worldPos.y * 2.1));
           float n2 = vnoise(vec2(worldPos.x * 7.0 - worldPos.z * 4.0, worldPos.y * 6.5));
-          float nv = 1.0 + ((n1 - 0.5) * 0.07 + (n2 - 0.5) * 0.035) * isCrown;
-          diffuse *= mix(vec3(1.0), vec3(nv, nv * 0.995, nv * 0.985), 1.0);
+          float nv = 1.0 + ((n1 - 0.5) * 0.07 + (n2 - 0.5) * 0.035) * enamel;
+          diffuse *= vec3(nv, nv * 0.995, nv * 0.985);
         } else {
           diffIrr = sssOn ? mix(rawIrr, blurIrr, sssW) : rawIrr;
           diffuse = albedo * diffIrr;
@@ -455,44 +473,46 @@ void main() {
           float rim = pow(1.0 - ndv, 2.0);
 
           if (uHasAlbedoMap > 0.5) {
-            /* ---------- 真实纹理模型（SDF 烘焙）：牙齿 / 牙龈统一按厚度做 SSS ---------- */
+            /* ---------- 真实模型（SDF 烘焙）：牙釉质 / 牙根（牙本质）/ 牙龈 按厚度做 SSS ---------- */
             float thin = smoothstep(5.5, 1.5, thick);
             float edge = pow(thin, 1.6);
-            float toothMask = 1.0 - gumMask;
-            vec3 milkCol = mix(albedo, vec3(1.0), 0.30 * toothMask);
+            float toothMask = enamel;
+            vec3 milkCol = mix(albedo, vec3(1.0), 0.30 * toothMask + 0.08 * rootMask);
             float gumEdgeAtten = mix(1.0, 0.40, gumMask); // 牙龈边缘少加白辉光，避免龈缘发白发糊
+            float rootAtten = mix(1.0, 0.32, rootMask);   // 牙根（牙本质）减少泛白辉光，保持暖棕色泽
 
             // 体内散射提亮：薄处发光、厚处沉稳（用扩散后的辐射度，保持散射颜色）
-            float milkW = mix(0.02, 0.16, thin * thin) * (0.65 + 0.35 * sssAmt);
+            float milkW = mix(0.02, 0.16, thin * thin) * (0.65 + 0.35 * sssAmt) * rootAtten;
             diffuse += blurIrr * milkW;
 
             // 边缘次表面辉光：散射光 + 背光共同点亮薄边（切端偏冷白）
             vec3 glowTooth = mix(vec3(1.0, 0.97, 0.94), vec3(0.88, 0.94, 1.05), incisalW * 0.6);
             vec3 glowTint = mix(glowTooth, albedo, 0.35 * gumMask);
-            diffuse += glowTint * blurIrr * edge * 0.32 * sssAmt * gumEdgeAtten;
+            diffuse += glowTint * blurIrr * edge * 0.32 * sssAmt * gumEdgeAtten * rootAtten;
             diffuse += glowTint * uBackColor * uBackIntensity * 0.09 * (0.30 + 0.70 * backLit)
-                     * edge * sssAmt * gumEdgeAtten;
+                     * edge * sssAmt * gumEdgeAtten * rootAtten;
 
-            // 背光透射：切端偏冷白透亮，牙龈红润
+            // 背光透射：切端偏冷白透亮，牙根暖橙，牙龈红润
             vec3 T = exp(-vec3(0.16, 0.34, 0.52) * thick * mix(1.0, 0.70, gumMask));
             vec3 transTintUse = mix(vec3(1.0), albedo, 0.40);
             transTintUse = mix(transTintUse, vec3(0.82, 0.90, 1.00) * 0.95, incisalW * toothMask * 0.6);
             vec3 backTint = mix(uBackColor, vec3(0.90, 0.94, 1.05), incisalW * toothMask * 0.45);
             trans = transTintUse * T * backTint
                   * (uBackIntensity * uTransStrength * 0.16)
-                  * (0.15 + 0.85 * backLit) * mix(0.12, 1.0, thin) * phase * exitW;
+                  * (0.15 + 0.85 * backLit) * mix(0.12, 1.0, thin) * phase * exitW
+                  * mix(1.0, 0.45, rootMask);
 
             // 透射泛光：背光透过薄壁后溢出表面的柔光
             trans += milkCol * backTint * (uBackIntensity * uTransStrength * 0.035)
-                   * thin * (0.30 + 0.70 * thin);
+                   * thin * (0.30 + 0.70 * thin) * rootAtten;
 
             // 切端乳光（牙齿）：冷色掠射边缘
             opal = vec3(0.50, 0.73, 1.00) * rim * (0.40 + 0.60 * thin) * (0.6 + 0.8 * thin)
-                 * uOpalStrength * toothMask * (0.7 + 0.5 * incisalW);
+                 * uOpalStrength * toothMask * (0.55 + 0.35 * incisalW);
 
             // 透射轮廓光：薄边描边（牙齿暖白 / 牙龈红）
             vec3 rimCol = mix(vec3(1.0, 0.94, 0.86), albedo, 0.40 + 0.60 * gumMask);
-            trans += rimCol * uBackColor * uBackIntensity * rim * (0.25 + 0.75 * thin) * 0.14 * mix(1.0, 0.6, gumMask);
+            trans += rimCol * uBackColor * uBackIntensity * rim * (0.25 + 0.75 * thin) * 0.14 * mix(1.0, 0.6, gumMask) * rootAtten;
           } else {
             /* ---------- 程序化几何（备用） ---------- */
             float thin = smoothstep(6.2, 0.8, thick);

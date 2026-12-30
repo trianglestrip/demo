@@ -111,7 +111,7 @@ const qBool = (key, fallback) => {
   return !(v === '0' || v === 'false' || v === 'off');
 };
 
-const VIEW_DEFAULTS = { rot: -24, yaw: 16, pitch: 11, dist: 62 };
+const VIEW_DEFAULTS = { rot: -10, yaw: 12, pitch: 5, dist: 62 };
 
 const runtime = {
   rot: qNum('rot', VIEW_DEFAULTS.rot) * DEG,
@@ -219,17 +219,18 @@ async function loadTooth(url) {
   const dv = new DataView(buf);
   const magic = dv.getUint32(0, true);
   const version = dv.getUint32(4, true);
-  if (buf.byteLength < 16 || magic !== 0x544f4f54 || (version !== 2 && version !== 3)) {
-    throw new Error('teeth.bin 文件头 / 版本不匹配（需要 v2/v3）');
+  if (buf.byteLength < 16 || magic !== 0x544f4f54 || (version !== 2 && version !== 3 && version !== 4)) {
+    throw new Error('teeth.bin 文件头 / 版本不匹配（需要 v2/v3/v4）');
   }
   const vertexCount = dv.getUint32(8, true);
   const indexCount = dv.getUint32(12, true);
-  const STRIDE = version === 3 ? 10 : 9;
+  const STRIDE = version === 4 ? 11 : version === 3 ? 10 : 9;
   const f32 = new Float32Array(buf, 16, vertexCount * STRIDE);
 
   const positions = new Float32Array(vertexCount * 3);
   const normals = new Float32Array(vertexCount * 3);
   const uvs = version === 3 ? new Float32Array(vertexCount * 2) : null;
+  const colors = version === 4 ? new Float32Array(vertexCount * 3) : null;
   const thickness = new Float32Array(vertexCount);
   const ao = new Float32Array(vertexCount);
   const zone = new Float32Array(vertexCount);
@@ -240,7 +241,13 @@ async function loadTooth(url) {
     const x = f32[o], y = f32[o + 1], z = f32[o + 2];
     positions[i * 3] = x; positions[i * 3 + 1] = y; positions[i * 3 + 2] = z;
     normals[i * 3] = f32[o + 3]; normals[i * 3 + 1] = f32[o + 4]; normals[i * 3 + 2] = f32[o + 5];
-    if (version === 3) {
+    if (version === 4) {
+      // 顶点色（linear RGB）+ 厚度 + AO
+      colors[i * 3] = f32[o + 6]; colors[i * 3 + 1] = f32[o + 7]; colors[i * 3 + 2] = f32[o + 8];
+      thickness[i] = f32[o + 9];
+      ao[i] = f32[o + 10];
+      zone[i] = 0.5;
+    } else if (version === 3) {
       uvs[i * 2] = f32[o + 6]; uvs[i * 2 + 1] = f32[o + 7];
       thickness[i] = f32[o + 8];
       ao[i] = f32[o + 9];
@@ -272,6 +279,7 @@ async function loadTooth(url) {
   geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   geom.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
   if (uvs) geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  if (colors) geom.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
   geom.setAttribute('aThickness', new THREE.BufferAttribute(thickness, 1));
   geom.setAttribute('aAo', new THREE.BufferAttribute(ao, 1));
   geom.setAttribute('aZone', new THREE.BufferAttribute(zone, 1));
@@ -1043,9 +1051,14 @@ async function boot() {
   }
   toothInfo = tooth;
 
-  if (tooth.version === 3) {
-    // 固有色贴图：以原始 sRGB 值加载（NoColorSpace），由着色器统一 pow(2.2) 转线性；
-    // 在 ATTR / LIGHT 通道逐像素采样（不经过 RT 插值 UV），厚度 / AO 来自离线 SDF 烘焙。
+  if (tooth.version === 4) {
+    // v4：ClassPick 32 颗恒牙（Enamel + root surface），固有色为离线投影的线性顶点色 aColor，
+    // 不需要贴图；厚度 / AO 来自 SDF 烘焙。
+    matAttr.uniforms.uUseUv.value = 2.0;
+    matLight.uniforms.uUseUv.value = 2.0;
+    matComposite.uniforms.uHasAlbedoMap.value = 1.0;
+  } else if (tooth.version === 3) {
+    // 兼容 v3：固有色贴图（原始 sRGB 值由着色器统一 pow 2.2 转线性）
     try {
       const tex = await new THREE.TextureLoader().loadAsync('../assets/model_tex_0_clean.jpg');
       tex.colorSpace = THREE.NoColorSpace;
