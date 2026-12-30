@@ -481,7 +481,7 @@ function defaultDistFor(aspect) {
   const tanHalf = Math.tan((camera.fov * DEG) / 2);
   const fitY = toothInfo.fitY / tanHalf;
   const fitX = toothInfo.fitR / (tanHalf * Math.max(aspect, 0.2));
-  if (aspect >= 1.05) return Math.max(fitX, fitY) * 1.24;
+  if (aspect >= 1.05) return Math.max(fitX, fitY) * 1.42;
   return fitY * 1.5;
 }
 
