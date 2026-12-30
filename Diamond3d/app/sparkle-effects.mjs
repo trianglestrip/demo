@@ -6,8 +6,10 @@
  *   2. dispersionBoost 1.25 on top of species presets (stronger spectral separation)
  *   3. envRotationSpread 0.7 rad: deterministic per-material envMapRotationOffset in [-0.35, 0.35]
  *      so the 66 gem materials no longer share one identical env highlight pattern
- *   4. optional diamond glint/star post effect (CombinedPost material extension + GBuffer bit 3
- *      diamond mask): adds cross/diagonal starlight streaks to bright diamond highlights
+ *   4. optional diamond glint/star post effect (CombinedPost material extension + GBuffer
+ *      flags.w bit 5 diamond mask): adds cross/diagonal starlight streaks to bright diamond
+ *      highlights; the shader branch is skipped entirely when uGlintIntensity == 0 (realism
+ *      mode default)
  *
  * URL query overrides:
  *   ?fx=0                 disable all effects in this module
@@ -123,9 +125,11 @@ function installGlint(viewer, cfg) {
       uGlintGain: { value: 0.6 },
     },
     shaderExtender(shader) {
+      // Uniform branch: when realism mode zeroes uGlintIntensity (default), the whole glint
+      // loop (36 taps/pixel) is skipped by the GPU instead of being computed and multiplied by 0.
       shader.fragmentShader = shader.fragmentShader.replace(
         '#glMarker',
-        '\n#if defined(GBUFFER_HAS_FLAGS) && GBUFFER_HAS_FLAGS == 1\n  gl_FragColor.rgb += diamondGlintColor(vUv);\n#endif\n#glMarker\n'
+        '\n#if defined(GBUFFER_HAS_FLAGS) && GBUFFER_HAS_FLAGS == 1\n  if (uGlintIntensity > 0.0) gl_FragColor.rgb += diamondGlintColor(vUv);\n#endif\n#glMarker\n'
       );
     },
   };

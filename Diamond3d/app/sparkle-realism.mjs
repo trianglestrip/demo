@@ -131,6 +131,7 @@ vec3 getRefractionColor(vec3 origin, vec3 direction, vec3 normal) {
 // Stock shader absorption line; patched in default mode so tanzanite pleochroism also works
 // without replacing the whole refraction trace.
 const STOCK_ABSORB_LINE = 'attenuationFactor*=exp(-r*(1.-color));';
+const STOCK_REFRACTION_SIG = 'vec3 getRefractionColor(vec3 origin,vec3 direction,vec3 normal){';
 const PLEO_ABSORB_LINE = 'attenuationFactor*=exp(-r*(1.-mix(color,uRealPleoColor,clamp(0.5+0.5*dot(normalize(vWorldNormal),normalize(cameraPosition-vWorldPosition)),0.0,1.0)*uRealPleoAmount)));';
 
 function replaceRefractionShader(src) {
@@ -219,8 +220,12 @@ export function installSparkleRealism(viewer, options = {}) {
   // backwards-compatible options
   if (options.fullPathDispersion === false) cfg.pathMode = 'off';
   else if (options.fullPathDispersion === true && options.pathMode === undefined) cfg.pathMode = 'full';
-  if (options.neutralArt === false) cfg.neutralReflectivity = false;
-  if (options.neutralArt === true && options.artistBoost === undefined) cfg.artistBoost = true;
+  // Legacy neutralArt: true zeroed boostFactors AND forced reflectivity 0.5; false kept both.
+  // Map it to the new pair without overriding explicit new-style options.
+  if (options.neutralArt !== undefined) {
+    if (options.artistBoost === undefined) cfg.artistBoost = !options.neutralArt;
+    if (options.neutralReflectivity === undefined) cfg.neutralReflectivity = !!options.neutralArt;
+  }
 
   if (!cfg.enabled) {
     console.info('[sparkle-realism] disabled (?real=0 showcase mode)');
@@ -228,7 +233,13 @@ export function installSparkleRealism(viewer, options = {}) {
   }
 
   const materials = viewer.getManager().materials.getMaterialsOfType('dmat') || [];
-  const result = { enabled: true, cfg, materials: materials.length, shaderReplaced: false, pleoPatched: false, labels: {}, biref: 0, pleo: 0, calibration: [] };
+  const result = { enabled: true, cfg, materials: materials.length, labels: {}, biref: 0, pleo: 0, calibration: [] };
+  // Shader extensions run lazily on first compile, so expose these as live getters instead of
+  // snapshotting them synchronously (which always read false before the first render).
+  Object.defineProperties(result, {
+    shaderReplaced: { enumerable: true, get: () => !!window.__sparkleRealismShaderOk },
+    pleoPatched: { enumerable: true, get: () => !!window.__sparkleRealismPleoOk },
+  });
 
   // 1) shader extensions
   let ext = null;
@@ -249,6 +260,9 @@ export function installSparkleRealism(viewer, options = {}) {
         if (r.ok) {
           shader.fragmentShader = r.src;
           window.__sparkleRealismShaderOk = true;
+        } else if (!window.__sparkleRealismShaderWarned) {
+          window.__sparkleRealismShaderWarned = true;
+          console.warn('[sparkle-realism] refraction shader markers not found; full-path replacement skipped');
         }
       },
       onObjectRender(object, material) {
@@ -272,12 +286,14 @@ export function installSparkleRealism(viewer, options = {}) {
         uRealPleoAmount: { value: 0 },
       },
       shaderExtender(shader) {
-        if (shader.fragmentShader.includes(STOCK_ABSORB_LINE)) {
+        if (shader.fragmentShader.includes(STOCK_ABSORB_LINE) && shader.fragmentShader.includes(STOCK_REFRACTION_SIG)) {
           shader.fragmentShader = shader.fragmentShader
-            .replace('vec3 getRefractionColor(vec3 origin,vec3 direction,vec3 normal){',
-              'uniform vec3 uRealPleoColor;uniform float uRealPleoAmount;\nvec3 getRefractionColor(vec3 origin,vec3 direction,vec3 normal){')
+            .replace(STOCK_REFRACTION_SIG, 'uniform vec3 uRealPleoColor;uniform float uRealPleoAmount;\n' + STOCK_REFRACTION_SIG)
             .replace(STOCK_ABSORB_LINE, PLEO_ABSORB_LINE);
           window.__sparkleRealismPleoOk = true;
+        } else if (!window.__sparkleRealismPleoWarned) {
+          window.__sparkleRealismPleoWarned = true;
+          console.warn('[sparkle-realism] stock refraction signature/absorption line not found; tanzanite pleochroism patch skipped');
         }
       },
       onObjectRender(object, material) {
@@ -327,9 +343,6 @@ export function installSparkleRealism(viewer, options = {}) {
       m.needsUpdate = true;
     }
   }
-  result.shaderReplaced = !!window.__sparkleRealismShaderOk;
-  result.pleoPatched = !!window.__sparkleRealismPleoOk;
-
   // 3) star glint off in realistic mode (non-physical for the naked eye)
   if (!cfg.glint) {
     try {
@@ -340,6 +353,9 @@ export function installSparkleRealism(viewer, options = {}) {
   }
 
   viewer.setDirty && viewer.setDirty();
-  console.info('[sparkle-realism]', JSON.stringify({ enabled: true, cfg, shaderReplaced: result.shaderReplaced, pleoPatched: result.pleoPatched, biref: result.biref, pleo: result.pleo, labels: result.labels }));
+  // Report after the first compiled frame so shaderReplaced / pleoPatched reflect the real result.
+  const logStatus = () => console.info('[sparkle-realism]', JSON.stringify({ enabled: true, cfg, shaderReplaced: result.shaderReplaced, pleoPatched: result.pleoPatched, pleoWarned: !!window.__sparkleRealismPleoWarned, biref: result.biref, pleo: result.pleo, labels: result.labels }));
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => requestAnimationFrame(logStatus));
+  else logStatus();
   return result;
 }

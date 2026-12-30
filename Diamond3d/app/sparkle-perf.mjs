@@ -95,10 +95,11 @@ function updateAppliedSets(removeMeshes, addObject) {
 }
 
 function mergeStaticGroup(viewer, modelObjectInv, entries, material) {
-  const first = entries[0].mesh;
-  const attrNames = Object.keys(first.geometry.attributes);
+  const first = entries[0];
+  const firstAttrs = first.geometry.attributes;
+  const attrNames = Object.keys(firstAttrs);
   let totalVerts = 0, totalIdx = 0;
-  for (const { mesh } of entries) {
+  for (const mesh of entries) {
     const g = mesh.geometry;
     const n = g.attributes.position.count;
     totalVerts += n;
@@ -106,55 +107,91 @@ function mergeStaticGroup(viewer, modelObjectInv, entries, material) {
   }
   const arrays = {};
   for (const name of attrNames) {
-    arrays[name] = new Float32Array(totalVerts * first.geometry.attributes[name].itemSize);
+    arrays[name] = new Float32Array(totalVerts * firstAttrs[name].itemSize);
+  }
+  const outPos = arrays.position;
+  const outNor = arrays.normal;
+  const extraAttrs = [];
+  for (const name of attrNames) {
+    if (name !== 'position' && name !== 'normal') {
+      extraAttrs.push({ name, size: firstAttrs[name].itemSize, out: arrays[name] });
+    }
   }
   const indices = new Uint32Array(totalIdx);
   const rel = new Matrix4();
   const nMat = new Matrix3();
   let vOff = 0, iOff = 0;
   let castShadow = false, receiveShadow = false;
-  for (const { mesh, relMatrix } of entries) {
+  for (const mesh of entries) {
     const g = mesh.geometry;
-    const posAttr = g.attributes.position, posArray = posAttr.array, pSize = posAttr.itemSize;
-    const norAttr = g.attributes.normal, norArray = norAttr.array, nSize = norAttr.itemSize;
+    const attrs = g.attributes;
+    const posAttr = attrs.position, posArray = posAttr.array, pSize = posAttr.itemSize;
+    const norAttr = attrs.normal, norArray = norAttr.array, nSize = norAttr.itemSize;
     const n = posAttr.count;
-    rel.copy(relMatrix);
+    rel.multiplyMatrices(modelObjectInv, mesh.matrixWorld);
     const e = rel.elements;
+    const e0 = e[0], e1 = e[1], e2 = e[2], e4 = e[4], e5 = e[5], e6 = e[6];
+    const e8 = e[8], e9 = e[9], e10 = e[10], e12 = e[12], e13 = e[13], e14 = e[14];
     const ne = nMat.getNormalMatrix(rel).elements;
-    const outPos = arrays.position;
-    const outNor = arrays.normal;
-    for (let i = 0; i < n; i++) {
-      const x = posArray[i * pSize], y = posArray[i * pSize + 1], z = posArray[i * pSize + 2];
-      const o = (vOff + i) * 3;
-      outPos[o] = e[0] * x + e[4] * y + e[8] * z + e[12];
-      outPos[o + 1] = e[1] * x + e[5] * y + e[9] * z + e[13];
-      outPos[o + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
-      const nx = norArray[i * nSize], ny = norArray[i * nSize + 1], nz = norArray[i * nSize + 2];
-      let tx = ne[0] * nx + ne[3] * ny + ne[6] * nz;
-      let ty = ne[1] * nx + ne[4] * ny + ne[7] * nz;
-      let tz = ne[2] * nx + ne[5] * ny + ne[8] * nz;
-      const l = Math.hypot(tx, ty, tz) || 1;
-      outNor[o] = tx / l; outNor[o + 1] = ty / l; outNor[o + 2] = tz / l;
+    const n00 = ne[0], n01 = ne[1], n02 = ne[2];
+    const n10 = ne[3], n11 = ne[4], n12 = ne[5];
+    const n20 = ne[6], n21 = ne[7], n22 = ne[8];
+    if (pSize === 3 && nSize === 3) {
+      // Fast path for standard vec3 position/normal attributes: flat arrays, hoisted
+      // matrix rows, sqrt reciprocal instead of per-vertex Math.hypot.
+      let o = vOff * 3;
+      for (let pi = 0, i = 0; i < n; i++, pi += 3, o += 3) {
+        const x = posArray[pi], y = posArray[pi + 1], z = posArray[pi + 2];
+        outPos[o] = e0 * x + e4 * y + e8 * z + e12;
+        outPos[o + 1] = e1 * x + e5 * y + e9 * z + e13;
+        outPos[o + 2] = e2 * x + e6 * y + e10 * z + e14;
+        const nx = norArray[pi], ny = norArray[pi + 1], nz = norArray[pi + 2];
+        const tx = n00 * nx + n10 * ny + n20 * nz;
+        const ty = n01 * nx + n11 * ny + n21 * nz;
+        const tz = n02 * nx + n12 * ny + n22 * nz;
+        const l2 = tx * tx + ty * ty + tz * tz;
+        const inv = l2 > 0 ? 1 / Math.sqrt(l2) : 1;
+        outNor[o] = tx * inv; outNor[o + 1] = ty * inv; outNor[o + 2] = tz * inv;
+      }
+    } else {
+      let o = vOff * 3, pi = 0, ni = 0;
+      for (let i = 0; i < n; i++, pi += pSize, ni += nSize, o += 3) {
+        const x = posArray[pi], y = posArray[pi + 1], z = posArray[pi + 2];
+        outPos[o] = e0 * x + e4 * y + e8 * z + e12;
+        outPos[o + 1] = e1 * x + e5 * y + e9 * z + e13;
+        outPos[o + 2] = e2 * x + e6 * y + e10 * z + e14;
+        const nx = norArray[ni], ny = norArray[ni + 1], nz = norArray[ni + 2];
+        const tx = n00 * nx + n10 * ny + n20 * nz;
+        const ty = n01 * nx + n11 * ny + n21 * nz;
+        const tz = n02 * nx + n12 * ny + n22 * nz;
+        const l2 = tx * tx + ty * ty + tz * tz;
+        const inv = l2 > 0 ? 1 / Math.sqrt(l2) : 1;
+        outNor[o] = tx * inv; outNor[o + 1] = ty * inv; outNor[o + 2] = tz * inv;
+      }
     }
-    for (const name of attrNames) {
-      if (name === 'position' || name === 'normal') continue;
-      const a = g.attributes[name];
-      const size = a.itemSize;
-      arrays[name].set(a.array, vOff * size);
+    for (let a = 0; a < extraAttrs.length; a++) {
+      const ex = extraAttrs[a];
+      ex.out.set(attrs[ex.name].array, vOff * ex.size);
     }
     if (g.index) {
       const ia = g.index.array;
-      for (let k = 0; k < ia.length; k++) indices[iOff++] = ia[k] + vOff;
+      const len = ia.length;
+      if (vOff === 0) {
+        indices.set(ia, iOff);
+      } else {
+        for (let k = 0; k < len; k++) indices[iOff + k] = ia[k] + vOff;
+      }
+      iOff += len;
     } else {
       for (let k = 0; k < n; k++) indices[iOff++] = vOff + k;
     }
     vOff += n;
-    if (mesh.castShadow) castShadow = true;
-    if (mesh.receiveShadow) receiveShadow = true;
+    castShadow = castShadow || !!mesh.castShadow;
+    receiveShadow = receiveShadow || !!mesh.receiveShadow;
   }
   const mergedGeo = new BufferGeometry();
   for (const name of attrNames) {
-    mergedGeo.setAttribute(name, new Float32BufferAttribute(arrays[name], first.geometry.attributes[name].itemSize));
+    mergedGeo.setAttribute(name, new Float32BufferAttribute(arrays[name], firstAttrs[name].itemSize));
   }
   mergedGeo.setIndex(new Uint32BufferAttribute(indices, 1));
   mergedGeo.computeBoundingBox();
@@ -171,9 +208,41 @@ function mergeStaticGroup(viewer, modelObjectInv, entries, material) {
   return merged;
 }
 
+// Detach/attach without the per-mesh WebGi objectUpdate cascade to the scene root.
+// Calling parent.remove(mesh) on 800+ meshes fires a parent-propagated objectUpdate for
+// each mesh (~1.3ms each, dominating startup batching). Temporarily blanking the mesh's
+// autoParentDispatchEvents keeps the stock removed/added listeners (parentRoot cleanup,
+// third-party listeners) while suppressing only the root UI cascade; the caller marks the
+// view dirty once at the end via viewer.setDirty().
+function withParentDispatchSuppressed(mesh, fn) {
+  const ud = mesh.userData;
+  if (!ud) { fn(); return; }
+  const had = Object.prototype.hasOwnProperty.call(ud, '__autoParentDispatchEvents');
+  const saved = ud.__autoParentDispatchEvents;
+  ud.__autoParentDispatchEvents = [];
+  try { fn(); } finally {
+    if (had) ud.__autoParentDispatchEvents = saved;
+    else delete ud.__autoParentDispatchEvents;
+  }
+}
+
+function detachMeshQuietly(mesh) {
+  const parent = mesh.parent;
+  if (!parent) return null;
+  withParentDispatchSuppressed(mesh, () => parent.remove(mesh));
+  return parent;
+}
+
+function attachMeshQuietly(mesh, parent) {
+  if (!parent || mesh.parent === parent) return;
+  if (mesh.parent) detachMeshQuietly(mesh);
+  withParentDispatchSuppressed(mesh, () => parent.add(mesh));
+}
+
 function applyPerf(viewer, userCfg = {}) {
   let state = window.__sparklePerfState;
   if (state && state.applied) return state.stats;
+  const tApply0 = performance.now();
   const cfg = { ...SPARKLE_PERF_DEFAULTS, ...userCfg };
   // Scene.modelObject is the root Scene; the pickable model group is scene.modelRoot.modelObject
   // ("Scene" Group inside it). Add instanced/merged meshes there so Picking (and other plugins
@@ -224,8 +293,7 @@ function applyPerf(viewer, userCfg = {}) {
       modelObject.add(inst);
       added.push(inst);
       for (const m of arr) {
-        removed.push({ mesh: m, parent: m.parent });
-        m.parent.remove(m);
+        removed.push({ mesh: m, parent: detachMeshQuietly(m) });
       }
       updateAppliedSets(arr, inst);
       stats.instancing.groups++;
@@ -237,6 +305,7 @@ function applyPerf(viewer, userCfg = {}) {
 
   // ---------- 2) static merge for non-diamond meshes ----------
   if (cfg.mergeStatic) {
+    const tMerge0 = performance.now();
     const groups = new Map();
     for (const mesh of meshes) {
       if (!mesh.parent || mesh.material?.isDiamondMaterial || !canMergeGeometry(mesh)) continue;
@@ -244,22 +313,14 @@ function applyPerf(viewer, userCfg = {}) {
       if (!groups.has(key)) groups.set(key, { material: mesh.material, entries: [] });
       groups.get(key).entries.push(mesh);
     }
-    const tmp = new Matrix4();
     for (const { material, entries } of groups.values()) {
       if (entries.length < 2) continue;
-      const prepared = entries.map((mesh) => {
-        tmp.multiplyMatrices(modelObjectInv, mesh.matrixWorld);
-        return { mesh, relMatrix: tmp.clone() };
-      });
-      const merged = mergeStaticGroup(viewer, modelObjectInv, prepared, material);
+      const merged = mergeStaticGroup(viewer, modelObjectInv, entries, material);
       added.push(merged);
-      const removedMeshes = [];
       for (const mesh of entries) {
-        removed.push({ mesh, parent: mesh.parent });
-        mesh.parent.remove(mesh);
-        removedMeshes.push(mesh);
+        removed.push({ mesh, parent: detachMeshQuietly(mesh) });
       }
-      updateAppliedSets(removedMeshes, null);
+      updateAppliedSets(entries, null);
       const set = getSet(material);
       if (set) set.add(merged);
       stats.mergeStatic.groups++;
@@ -267,9 +328,11 @@ function applyPerf(viewer, userCfg = {}) {
       stats.mergeStatic.savedDraws += entries.length - 1;
     }
     stats.mergeStatic.mergedMeshes = stats.mergeStatic.groups;
+    stats.mergeStatic.mergeMs = +(performance.now() - tMerge0).toFixed(2);
   }
 
   stats.totalSavedDraws = stats.instancing.savedDraws + stats.mergeStatic.savedDraws;
+  stats.applyMs = +(performance.now() - tApply0).toFixed(2);
   state = { applied: true, cfg, removed, added, stats, container: modelObject };
   window.__sparklePerfState = state;
   viewer.setDirty && viewer.setDirty();
@@ -289,7 +352,7 @@ function revertPerf(viewer) {
     }
   }
   for (const { mesh, parent } of state.removed) {
-    if (parent) parent.add(mesh);
+    attachMeshQuietly(mesh, parent);
   }
   // restore applied-meshes bookkeeping best-effort
   for (const obj of state.added) {
