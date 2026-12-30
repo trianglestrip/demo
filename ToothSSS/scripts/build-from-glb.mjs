@@ -2,16 +2,17 @@
 /**
  * build-from-glb.mjs
  * ---------------------------------------------------------------------------
- * 把 ClassPick「Permanent dentition · 32 颗恒牙」模型（assets/classpick-permanent-32.glb，
- * CC BY 4.0）重建为 SDF 等值面并离线烘焙：
+ * 把真实口腔扫描模型「Tooth-mode」（assets/tooth-mode/scene.gltf + scene.bin，
+ * Thunk3D scanner，CC BY 4.0）做成完整的上下两排牙列 + 牙龈，离线烘焙渲染属性：
  *
- *   GLB（32 颗恒牙 × 3 层，取第 01 层「Enamel and root surface」外表面 + 顶点色 COLOR_0）
- *     → 合并、按牙位平移、缩放到约 64 mm 宽并居中
- *     → 体素化有符号距离场（窄带精确点-三角形距离 + 符号传播 + 快速扫描，0.32 mm）
- *     → Surface Nets 重建平滑网格（约 12 万顶点，消除低模面片）
- *     → SDF 梯度法线
- *     → 基于 SDF 烘焙：厚度（内法线弦长 ∩ 唇舌向弦长，Laplacian 平滑）、AO
- *     → 投影原模型顶点色（最近三角面重心坐标插值）
+ *   glTF（12 片 / 74 万顶点 / 118 万三角形，含牙冠、牙龈与打印底托）
+ *     → 合并 + 根节点矩阵变换 → 拟合底托平面并找平（底托朝下）→ 缩放居中
+ *     → 切掉打印底托：SDF 与半空间 { y ≥ cut } 求交（自动封闭平底）
+ *     → 体素 SDF（窄带点-三角形距离 + 符号传播 + 快速扫描，0.36 mm）
+ *     → Surface Nets 重建平滑网格（保留最大连通体，去除扫描噪点）
+ *     → SDF 梯度法线；SDF 烘焙厚度（沿内法线弦长，Laplacian 平滑）与 AO
+ *     → 牙冠 / 牙龈分割（以牙尖为种子沿表面测地距离扩散）与线性空间顶点色（釉质 / 牙龈 + 低频色斑）
+ *     → 沿咬合面镜像出上颌牙列（覆盖咬合 + 前牙覆盖），合并为完整牙列
  *     → assets/teeth.bin（TOOT v4：pos3 + nrm3 + color3(linear) + thickness + ao + uint32 索引）
  *
  * 用法：node scripts/build-from-glb.mjs
@@ -21,7 +22,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const GLB = resolve(HERE, '..', 'assets', 'classpick-permanent-32.glb');
+const GLTF_FILE = resolve(HERE, '..', 'assets', 'tooth-mode', 'scene.gltf');
+const BIN_FILE = resolve(HERE, '..', 'assets', 'tooth-mode', 'scene.bin');
 const OUT = resolve(HERE, '..', 'assets', 'teeth.bin');
 
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
@@ -32,38 +34,22 @@ const smin = (a, b, k) => {
 };
 
 /* ========================================================================== */
-/*  GLB 解析                                                                   */
+/*  glTF 解析                                                                  */
 /* ========================================================================== */
-function parseGlb(buf) {
-  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
-  if (dv.getUint32(0, true) !== 0x46546c67) throw new Error('not glb');
-  let off = 12;
-  const chunks = [];
-  while (off + 8 <= buf.length) {
-    const len = dv.getUint32(off, true);
-    const type = dv.getUint32(off + 4, true);
-    chunks.push({ type, data: buf.slice(off + 8, off + 8 + len) });
-    off += 8 + len;
-  }
-  const json = JSON.parse(chunks.find(c => c.type === 0x4E4F534A).data.toString('utf8'));
-  const bin = chunks.find(c => c.type === 0x004E4942).data;
-  return { json, bin };
-}
-
-function readAccessor(json, bin, index) {
-  const acc = json.accessors[index];
-  const bv = json.bufferViews[acc.bufferView];
+function readAccessor(gltf, bin, index) {
+  const acc = gltf.accessors[index];
+  const bv = gltf.bufferViews[acc.bufferView];
   const off = (bv.byteOffset || 0) + (acc.byteOffset || 0);
   const compCount = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 }[acc.type];
   const Ctor = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }[acc.componentType];
   const stride = bv.byteStride ? bv.byteStride / Ctor.BYTES_PER_ELEMENT : compCount;
   if (stride === compCount) {
-    return { data: new Ctor(bin.buffer, bin.byteOffset + off, acc.count * compCount), count: acc.count, compCount, acc };
+    return { data: new Ctor(bin.buffer, bin.byteOffset + off, acc.count * compCount), count: acc.count };
   }
   const out = new Ctor(acc.count * compCount);
   const src = new Ctor(bin.buffer, bin.byteOffset + off, (acc.count - 1) * stride + compCount);
   for (let i = 0; i < acc.count; i++) for (let c = 0; c < compCount; c++) out[i * compCount + c] = src[i * stride + c];
-  return { data: out, count: acc.count, compCount, acc };
+  return { data: out, count: acc.count };
 }
 
 /* ========================================================================== */
@@ -77,29 +63,24 @@ function closestPointTri(px, py, pz, ax, ay, az, bx, by, bz, cx, cy, cz) {
   const d1 = abx * apx + aby * apy + abz * apz;
   const d2 = acx * apx + acy * apy + acz * apz;
   let u, v, w;
-  if (d1 <= 0 && d2 <= 0) {
-    u = 1; v = 0; w = 0;
-  } else {
+  if (d1 <= 0 && d2 <= 0) { u = 1; v = 0; w = 0; }
+  else {
     const bpx = px - bx, bpy = py - by, bpz = pz - bz;
     const d3 = abx * bpx + aby * bpy + abz * bpz;
     const d4 = acx * bpx + acy * bpy + acz * bpz;
-    if (d3 >= 0 && d4 <= d3) {
-      u = 0; v = 1; w = 0;
-    } else {
+    if (d3 >= 0 && d4 <= d3) { u = 0; v = 1; w = 0; }
+    else {
       const vc = d1 * d4 - d3 * d2;
-      if (vc <= 0 && d1 >= 0 && d3 <= 0) {
-        const vv = d1 / (d1 - d3); u = 1 - vv; v = vv; w = 0;
-      } else {
+      if (vc <= 0 && d1 >= 0 && d3 <= 0) { const vv = d1 / (d1 - d3); u = 1 - vv; v = vv; w = 0; }
+      else {
         const cpx = px - cx, cpy = py - cy, cpz = pz - cz;
         const d5 = abx * cpx + aby * cpy + abz * cpz;
         const d6 = acx * cpx + acy * cpy + acz * cpz;
-        if (d6 >= 0 && d5 <= d6) {
-          u = 0; v = 0; w = 1;
-        } else {
+        if (d6 >= 0 && d5 <= d6) { u = 0; v = 0; w = 1; }
+        else {
           const vb = d5 * d2 - d1 * d6;
-          if (vb <= 0 && d2 >= 0 && d6 <= 0) {
-            const ww = d2 / (d2 - d6); u = 1 - ww; v = 0; w = ww;
-          } else {
+          if (vb <= 0 && d2 >= 0 && d6 <= 0) { const ww = d2 / (d2 - d6); u = 1 - ww; v = 0; w = ww; }
+          else {
             const va = d3 * d6 - d5 * d4;
             if (va <= 0 && (d4 - d3) >= 0 && (d5 - d6) >= 0) {
               const ww = (d4 - d3) / ((d4 - d3) + (d5 - d6)); u = 0; v = 1 - ww; w = ww;
@@ -122,15 +103,15 @@ function closestPointTri(px, py, pz, ax, ay, az, bx, by, bz, cx, cy, cz) {
 }
 
 /* ========================================================================== */
-/*  体素 SDF                                                                   */
+/*  体素 SDF（带半空间裁剪 y ≥ clipY）                                           */
 /* ========================================================================== */
-function buildSDF(positions, normals, indices, H) {
+function buildSDF(positions, normals, indices, H, clipY) {
   const nv = positions.length / 3;
   const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < nv; i++) for (let k = 0; k < 3; k++) {
     const v = positions[i * 3 + k]; if (v < mn[k]) mn[k] = v; if (v > mx[k]) mx[k] = v;
   }
-  const PAD = 3.0;
+  const PAD = 2.5;
   const gmin = [mn[0] - PAD, mn[1] - PAD, mn[2] - PAD];
   const gmax = [mx[0] + PAD, mx[1] + PAD, mx[2] + PAD];
   const nx = Math.ceil((gmax[0] - gmin[0]) / H) + 1;
@@ -188,7 +169,7 @@ function buildSDF(positions, normals, indices, H) {
   }
   console.log(`[sdf] narrow band ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 
-  // 符号传播：从边界洪泛外部
+  // 符号传播：从边界洪泛外部（clip 面以下的体素视为外部）
   const outside = new Uint8Array(N);
   const queue = new Int32Array(N);
   let qh = 0, qt = 0;
@@ -214,6 +195,7 @@ function buildSDF(positions, normals, indices, H) {
     else if (outside[id]) { sgn[id] = 1; u[id] = BIG; }
     else { sgn[id] = -1; u[id] = BIG; }
   }
+  // 快速扫描
   const relaxLine = (len, stride, start, step) => {
     let prevId = start - step * stride;
     for (let q = 0; q < len; q++) {
@@ -240,10 +222,20 @@ function buildSDF(positions, normals, indices, H) {
     }
   }
   const sdf = new Float32Array(N);
-  for (let id = 0; id < N; id++) sdf[id] = sgn[id] * u[id];
+  for (let k = 0; k < nz; k++) {
+    for (let j = 0; j < ny; j++) {
+      const y = gmin[1] + j * H;
+      for (let i = 0; i < nx; i++) {
+        const id = idx3(i, j, k);
+        let v = sgn[id] * u[id];
+        if (y < clipY) v = Math.max(v, clipY - y);
+        sdf[id] = v;
+      }
+    }
+  }
   console.log(`[sdf] swept field ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 
-  const sdfAt = (x, y, z) => {
+  const sdfRaw = (x, y, z) => {
     const fx = (x - gmin[0]) / H, fy = (y - gmin[1]) / H, fz = (z - gmin[2]) / H;
     let i = Math.floor(fx), j = Math.floor(fy), k = Math.floor(fz);
     i = clamp(i, 0, nx - 2); j = clamp(j, 0, ny - 2); k = clamp(k, 0, nz - 2);
@@ -256,7 +248,8 @@ function buildSDF(positions, normals, indices, H) {
     const x01 = mix(c001, c101, tx), x11 = mix(c011, c111, tx);
     return mix(mix(x00, x10, ty), mix(x01, x11, ty), tz);
   };
-  return { sdf, sdfAt, nx, ny, nz, gmin };
+  const sdfAt = (x, y, z) => Math.max(sdfRaw(x, y, z), clipY - y);
+  return { sdf, sdfAt, nx, ny, nz, gmin, H };
 }
 
 /* ========================================================================== */
@@ -351,76 +344,29 @@ function surfaceNets(sdf, nx, ny, nz, gmin, H) {
 }
 
 /* ========================================================================== */
-/*  原模型三角网格索引 + 顶点色投影                                              */
+/*  去除小连通体（扫描噪点）                                                     */
 /* ========================================================================== */
-function buildTriGrid(positions, indices, targetCell) {
-  const triCount = indices.length / 3;
-  const bmin = [Infinity, Infinity, Infinity], bmax = [-Infinity, -Infinity, -Infinity];
-  for (let i = 0; i < positions.length; i += 3) {
-    for (let k = 0; k < 3; k++) {
-      const v = positions[i + k]; if (v < bmin[k]) bmin[k] = v; if (v > bmax[k]) bmax[k] = v;
-    }
+function keepLargestComponent(positions, indices) {
+  const n = positions.length / 3;
+  const parent = new Int32Array(n);
+  for (let i = 0; i < n; i++) parent[i] = i;
+  const find = (a) => { while (parent[a] !== a) { parent[a] = parent[parent[a]]; a = parent[a]; } return a; };
+  const union = (a, b) => { a = find(a); b = find(b); if (a !== b) parent[a] = b; };
+  for (let i = 0; i < indices.length; i += 3) { union(indices[i], indices[i + 1]); union(indices[i], indices[i + 2]); }
+  const size = new Map();
+  for (let i = 0; i < n; i++) { const r = find(i); size.set(r, (size.get(r) || 0) + 1); }
+  let best = -1, bestN = 0;
+  for (const [r, c] of size) if (c > bestN) { bestN = c; best = r; }
+  const remap = new Int32Array(n).fill(-1);
+  const outP = [];
+  for (let i = 0; i < n; i++) if (find(i) === best) { remap[i] = outP.length / 3; outP.push(positions[i * 3], positions[i * 3 + 1], positions[i * 3 + 2]); }
+  const outI = [];
+  for (let i = 0; i < indices.length; i += 3) {
+    const a = indices[i], b = indices[i + 1], c = indices[i + 2];
+    if (remap[a] >= 0 && remap[b] >= 0 && remap[c] >= 0) outI.push(remap[a], remap[b], remap[c]);
   }
-  for (let k = 0; k < 3; k++) { bmin[k] -= 1; bmax[k] += 1; }
-  const size = [bmax[0] - bmin[0], bmax[1] - bmin[1], bmax[2] - bmin[2]];
-  const dims = size.map(s => Math.max(1, Math.ceil(s / targetCell)));
-  const cell = [size[0] / dims[0], size[1] / dims[1], size[2] / dims[2]];
-  const buckets = Array(dims[0] * dims[1] * dims[2]).fill(null).map(() => []);
-  const clampi = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
-  for (let t = 0; t < triCount; t++) {
-    const a = indices[t * 3] * 3, b = indices[t * 3 + 1] * 3, c = indices[t * 3 + 2] * 3;
-    let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
-    for (const i of [a, b, c]) {
-      const x = positions[i], y = positions[i + 1], z = positions[i + 2];
-      if (x < x0) x0 = x; if (x > x1) x1 = x;
-      if (y < y0) y0 = y; if (y > y1) y1 = y;
-      if (z < z0) z0 = z; if (z > z1) z1 = z;
-    }
-    const ix0 = clampi(Math.floor((x0 - bmin[0]) / cell[0]), 0, dims[0] - 1);
-    const ix1 = clampi(Math.floor((x1 - bmin[0]) / cell[0]), 0, dims[0] - 1);
-    const iy0 = clampi(Math.floor((y0 - bmin[1]) / cell[1]), 0, dims[1] - 1);
-    const iy1 = clampi(Math.floor((y1 - bmin[1]) / cell[1]), 0, dims[1] - 1);
-    const iz0 = clampi(Math.floor((z0 - bmin[2]) / cell[2]), 0, dims[2] - 1);
-    const iz1 = clampi(Math.floor((z1 - bmin[2]) / cell[2]), 0, dims[2] - 1);
-    for (let iz = iz0; iz <= iz1; iz++) for (let iy = iy0; iy <= iy1; iy++) for (let ix = ix0; ix <= ix1; ix++) {
-      buckets[ix + dims[0] * (iy + dims[1] * iz)].push(t);
-    }
-  }
-  return { bmin, dims, cell, buckets, positions, indices };
-}
-
-function projectColor(grid, colors, x, y, z) {
-  const { bmin, dims, cell, buckets, positions, indices } = grid;
-  const cx = clamp(Math.floor((x - bmin[0]) / cell[0]), 0, dims[0] - 1);
-  const cy = clamp(Math.floor((y - bmin[1]) / cell[1]), 0, dims[1] - 1);
-  const cz = clamp(Math.floor((z - bmin[2]) / cell[2]), 0, dims[2] - 1);
-  let best = Infinity, bu = 0, bv = 0, bw = 0, btri = -1;
-  for (let r = 0; r <= 3; r++) {
-    for (let iz = Math.max(0, cz - r); iz <= Math.min(dims[2] - 1, cz + r); iz++) {
-      for (let iy = Math.max(0, cy - r); iy <= Math.min(dims[1] - 1, cy + r); iy++) {
-        for (let ix = Math.max(0, cx - r); ix <= Math.min(dims[0] - 1, cx + r); ix++) {
-          if (r > 0 && ix > cx - r && ix < cx + r && iy > cy - r && iy < cy + r && iz > cz - r && iz < cz + r) continue;
-          const b = buckets[ix + dims[0] * (iy + dims[1] * iz)];
-          for (let q = 0; q < b.length; q++) {
-            const t = b[q];
-            const a = indices[t * 3] * 3, bb = indices[t * 3 + 1] * 3, c = indices[t * 3 + 2] * 3;
-            const cp = closestPointTri(x, y, z, positions[a], positions[a + 1], positions[a + 2], positions[bb], positions[bb + 1], positions[bb + 2], positions[c], positions[c + 1], positions[c + 2]);
-            if (cp.d2 < best) { best = cp.d2; bu = cp.u; bv = cp.v; bw = cp.w; btri = t; }
-          }
-        }
-      }
-    }
-    if (btri >= 0) {
-      const rmin = Math.min(cell[0], cell[1], cell[2]) * r;
-      if (best <= rmin * rmin) break;
-    }
-  }
-  const a = indices[btri * 3] * 3, bb = indices[btri * 3 + 1] * 3, c = indices[btri * 3 + 2] * 3;
-  return [
-    colors[a] * bu + colors[bb] * bv + colors[c] * bw,
-    colors[a + 1] * bu + colors[bb + 1] * bv + colors[c + 1] * bw,
-    colors[a + 2] * bu + colors[bb + 2] * bv + colors[c + 2] * bw,
-  ];
+  console.log(`[clean] components ${size.size} · largest ${bestN.toLocaleString()} / ${n.toLocaleString()} verts`);
+  return { positions: new Float32Array(outP), indices: new Uint32Array(outI) };
 }
 
 /* ========================================================================== */
@@ -460,72 +406,147 @@ function smoothScalar(values, indices, n, iters, lambda = 0.5) {
 /* ========================================================================== */
 function main() {
   const T0 = Date.now();
-  const glb = readFileSync(GLB);
-  const { json, bin } = parseGlb(glb);
+  const gltf = JSON.parse(readFileSync(GLTF_FILE, 'utf8'));
+  const bin = readFileSync(BIN_FILE);
+  const rootNode = gltf.nodes.find(nd => nd.matrix);
+  const M = (rootNode && rootNode.matrix) || [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 
-  // 收集第 01 层「Enamel and root surface」全部 32 颗牙（应用牙位节点平移）
-  const parts = [];
-  for (const nd of json.nodes) {
-    if (nd.mesh === undefined || !/ \| 01 \| /.test(nd.name)) continue;
-    const ni = json.nodes.indexOf(nd);
-    let tr = [0, 0, 0], fdi = nd.name;
-    for (const p of json.nodes) if (p.children && p.children.includes(ni)) { if (p.translation) tr = p.translation; fdi = p.name; break; }
-    const prim = json.meshes[nd.mesh].primitives[0];
-    parts.push({ fdi, tr, prim });
-  }
-  console.log(`[glb] ${parts.length} teeth (layer 01 outer surface)`);
-
-  // 第一次统计 bounds（单位换算：原模型米 → 缩放基准）
-  let mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
-  const readPart = (part, out) => {
-    const { prim, tr } = part;
-    const posA = readAccessor(json, bin, prim.attributes.POSITION);
-    const nrmA = readAccessor(json, bin, prim.attributes.NORMAL);
-    const colA = readAccessor(json, bin, prim.attributes.COLOR_0);
-    const idxA = readAccessor(json, bin, prim.indices);
-    const nv = posA.count;
-    const P = posA.data, Nn = nrmA.data, Cc = colA.data;
-    const cdiv = colA.acc.componentType === 5123 ? 65535 : colA.acc.componentType === 5121 ? 255 : 1;
-    const base = out.positions.length / 3;
-    for (let i = 0; i < nv; i++) {
-      const x = (P[i * 3] + tr[0]) * 1000, y = (P[i * 3 + 1] + tr[1]) * 1000, z = (P[i * 3 + 2] + tr[2]) * 1000;
-      out.positions.push(x, y, z);
-      const nx = Nn[i * 3], ny = Nn[i * 3 + 1], nz = Nn[i * 3 + 2];
-      const nl = Math.hypot(nx, ny, nz) || 1;
-      out.normals.push(nx / nl, ny / nl, nz / nl);
-      out.colors.push(Cc[i * 4] / cdiv, Cc[i * 4 + 1] / cdiv, Cc[i * 4 + 2] / cdiv);
+  // ---- 1) 合并全部 primitive（应用根节点矩阵） ----
+  const rawPos = [], rawNrm = [], rawIdx = [];
+  for (const mesh of gltf.meshes) {
+    for (const prim of mesh.primitives) {
+      const posA = readAccessor(gltf, bin, prim.attributes.POSITION);
+      const nrmA = readAccessor(gltf, bin, prim.attributes.NORMAL);
+      const idxA = readAccessor(gltf, bin, prim.indices);
+      const base = rawPos.length / 3;
+      const P = posA.data, Nn = nrmA.data;
+      for (let i = 0; i < posA.count; i++) {
+        const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+        rawPos.push(
+          M[0] * x + M[4] * y + M[8] * z + M[12],
+          M[1] * x + M[5] * y + M[9] * z + M[13],
+          M[2] * x + M[6] * y + M[10] * z + M[14],
+        );
+        const nx = Nn[i * 3], ny = Nn[i * 3 + 1], nz = Nn[i * 3 + 2];
+        let rx = M[0] * nx + M[4] * ny + M[8] * nz;
+        let ry = M[1] * nx + M[5] * ny + M[9] * nz;
+        let rz = M[2] * nx + M[6] * ny + M[10] * nz;
+        const nl = Math.hypot(rx, ry, rz) || 1;
+        rawNrm.push(rx / nl, ry / nl, rz / nl);
+      }
+      for (let k = 0; k < idxA.count; k++) rawIdx.push(base + idxA.data[k]);
     }
-    for (let k = 0; k < idxA.count; k++) out.indices.push(base + idxA.data[k]);
+  }
+  const rn = rawPos.length / 3;
+  console.log(`[gltf] merged ${rn.toLocaleString()} verts · ${(rawIdx.length / 3).toLocaleString()} tris`);
+
+  // ---- 2) 拟合打印底托平面 → 找平（底托朝下） ----
+  const G = 3;
+  const cellMin = new Map();
+  for (let i = 0; i < rn; i++) {
+    const k = Math.floor(rawPos[i * 3] / G) + ',' + Math.floor(rawPos[i * 3 + 2] / G);
+    const y = rawPos[i * 3 + 1];
+    const cur = cellMin.get(k);
+    if (cur === undefined || y < cur) cellMin.set(k, y);
+  }
+  const cellKeys = [...cellMin.keys()];
+  let pts = cellKeys.map(k => {
+    // 取该格最小 y 对应位置近似：用格中心
+    const [gx, gz] = k.split(',').map(Number);
+    return [(gx + 0.5) * G, (gz + 0.5) * G, cellMin.get(k)];
+  }).sort((a, b) => a[2] - b[2]);
+  const fitPlane = (arr) => {
+    let sx = 0, sz = 0, sy = 0, sxx = 0, szz = 0, sxz = 0, sxy = 0, szy = 0, N = arr.length;
+    for (const [x, z, y] of arr) { sx += x; sz += z; sy += y; sxx += x * x; szz += z * z; sxz += x * z; sxy += x * y; szy += z * y; }
+    const A = [[sxx, sxz, sx], [sxz, szz, sz], [sx, sz, N]];
+    const B = [sxy, szy, sy];
+    for (let i = 0; i < 3; i++) {
+      let p = i; for (let r = i + 1; r < 3; r++) if (Math.abs(A[r][i]) > Math.abs(A[p][i])) p = r;
+      [A[i], A[p]] = [A[p], A[i]]; [B[i], B[p]] = [B[p], B[i]];
+      for (let r = i + 1; r < 3; r++) { const f = A[r][i] / A[i][i]; for (let c = i; c < 3; c++) A[r][c] -= f * A[i][c]; B[r] -= f * B[i]; }
+    }
+    const sol = [0, 0, 0];
+    for (let i = 2; i >= 0; i--) { let s = B[i]; for (let c = i + 1; c < 3; c++) s -= A[i][c] * sol[c]; sol[i] = s / A[i][i]; }
+    return sol;
   };
-  const raw = { positions: [], normals: [], colors: [], indices: [] };
-  for (const part of parts) {
-    readPart(part, raw);
+  let use = pts.slice(0, Math.max(20, Math.floor(pts.length * 0.35)));
+  let [pa, pb, pc] = fitPlane(use);
+  for (let it = 0; it < 3; it++) {
+    use = pts.filter(([x, z, y]) => Math.abs(y - (pa * x + pb * z + pc)) < 1.0);
+    [pa, pb, pc] = fitPlane(use);
   }
-  const rn = raw.positions.length / 3;
-  for (let i = 0; i < rn; i++) for (let k = 0; k < 3; k++) {
-    const v = raw.positions[i * 3 + k]; if (v < mn[k]) mn[k] = v; if (v > mx[k]) mx[k] = v;
-  }
-  const size = [mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]];
-  const center = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
-  const scale = 64.0 / size[0];
-  const oPos = new Float32Array(rn * 3), oNrm = new Float32Array(rn * 3), oCol = new Float32Array(rn * 3);
-  for (let i = 0; i < rn; i++) for (let k = 0; k < 3; k++) {
-    oPos[i * 3 + k] = (raw.positions[i * 3 + k] - center[k]) * scale;
-    oNrm[i * 3 + k] = raw.normals[i * 3 + k];
-    oCol[i * 3 + k] = raw.colors[i * 3 + k];
-  }
-  const oIdx = new Uint32Array(raw.indices);
-  console.log(`[glb] merged ${rn.toLocaleString()} verts · ${(oIdx.length / 3).toLocaleString()} tris · scaled size ${size.map(v => +(v * scale).toFixed(2)).join('×')} mm`);
+  let lnx = -pa, lny = 1, lnz = -pb;
+  const ll = Math.hypot(lnx, lny, lnz); lnx /= ll; lny /= ll; lnz /= ll;
+  // Rodrigues：n → +Y
+  const c0 = lny, s0 = Math.hypot(lnx, lnz);
+  let kx = 0, kz = 0;
+  if (s0 > 1e-9) { kx = -lnz / s0; kz = lnx / s0; }
+  const KK = [[0, -kz, 0], [kz, 0, -kx], [0, kx, 0]];
+  const kv = [kx, 0, kz];
+  const R = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) R[i][j] = (i === j ? c0 : 0) + s0 * KK[i][j] + (1 - c0) * kv[i] * kv[j];
+  console.log(`[level] bottom-plane tilt ${(Math.acos(clamp(c0, -1, 1)) * 180 / Math.PI).toFixed(1)}° · plane pts ${use.length}`);
 
-  // 1) 体素 SDF
-  const H = 0.32;
-  const { sdf, sdfAt, nx, ny, nz, gmin } = buildSDF(oPos, oNrm, oIdx, H);
+  // 旋转所有顶点与法线
+  const rotPos = new Float32Array(rn * 3), rotNrm = new Float32Array(rn * 3);
+  let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+  for (let i = 0; i < rn; i++) {
+    const x = rawPos[i * 3], y = rawPos[i * 3 + 1], z = rawPos[i * 3 + 2];
+    const X = R[0][0] * x + R[0][1] * y + R[0][2] * z;
+    const Y = R[1][0] * x + R[1][1] * y + R[1][2] * z;
+    const Z = R[2][0] * x + R[2][1] * y + R[2][2] * z;
+    rotPos[i * 3] = X; rotPos[i * 3 + 1] = Y; rotPos[i * 3 + 2] = Z;
+    const nx0 = rawNrm[i * 3], ny0 = rawNrm[i * 3 + 1], nz0 = rawNrm[i * 3 + 2];
+    rotNrm[i * 3] = R[0][0] * nx0 + R[0][1] * ny0 + R[0][2] * nz0;
+    rotNrm[i * 3 + 1] = R[1][0] * nx0 + R[1][1] * ny0 + R[1][2] * nz0;
+    rotNrm[i * 3 + 2] = R[2][0] * nx0 + R[2][1] * ny0 + R[2][2] * nz0;
+    if (X < mn[0]) mn[0] = X; if (X > mx[0]) mx[0] = X;
+    if (Y < mn[1]) mn[1] = Y; if (Y > mx[1]) mx[1] = Y;
+    if (Z < mn[2]) mn[2] = Z; if (Z > mx[2]) mx[2] = Z;
+  }
+  const sizeX = mx[0] - mn[0], sizeY = mx[1] - mn[1], sizeZ = mx[2] - mn[2];
+  const cx0 = (mn[0] + mx[0]) / 2, cz0 = (mn[2] + mx[2]) / 2;
+  const scale = 64.0 / sizeX;
+  // 平移使底面 y=0，x/z 居中
+  const oPos = new Float32Array(rn * 3), oNrm = new Float32Array(rn * 3);
+  for (let i = 0; i < rn; i++) {
+    oPos[i * 3] = (rotPos[i * 3] - cx0) * scale;
+    oPos[i * 3 + 1] = (rotPos[i * 3 + 1] - mn[1]) * scale;
+    oPos[i * 3 + 2] = (rotPos[i * 3 + 2] - cz0) * scale;
+    oNrm[i * 3] = rotNrm[i * 3]; oNrm[i * 3 + 1] = rotNrm[i * 3 + 1]; oNrm[i * 3 + 2] = rotNrm[i * 3 + 2];
+  }
+  const oIdx = new Uint32Array(rawIdx);
+  console.log(`[gltf] scaled size ${(sizeX * scale).toFixed(1)}×${(sizeY * scale).toFixed(1)}×${(sizeZ * scale).toFixed(1)} mm (scale ${scale.toFixed(4)})`);
 
-  // 2) Surface Nets 重建平滑网格
-  const { positions: P, indices: I } = surfaceNets(sdf, nx, ny, nz, gmin, H);
+  // ---- 3) 找打印底托顶面高度 → 裁剪平面 ----
+  const hn = Math.round((sizeY * scale) / 0.25);
+  const hist = new Uint32Array(hn + 1);
+  for (let i = 0; i < rn; i++) {
+    const b = Math.min(hn, Math.max(0, Math.round(oPos[i * 3 + 1] / 0.25)));
+    hist[b]++;
+  }
+  const totalH = sizeY * scale;
+  let plateBin = 0, plateCnt = 0;
+  for (let b = Math.round(0.5 / 0.25); b <= Math.round(totalH * 0.45 / 0.25); b++) {
+    if (hist[b] > plateCnt) { plateCnt = hist[b]; plateBin = b; }
+  }
+  const plateTop = plateBin * 0.25;
+  const cutY = plateTop + 1.0;
+  console.log(`[cut] plate top ≈ ${plateTop.toFixed(2)} mm → clip y ≥ ${cutY.toFixed(2)} mm`);
+
+  // ---- 4) 单颌 SDF（裁掉底托）→ Surface Nets → 去噪 ----
+  const H = 0.36;
+  const { sdf, sdfAt, nx, ny, nz, gmin } = buildSDF(oPos, oNrm, oIdx, H, cutY);
+  let arch = surfaceNets(sdf, nx, ny, nz, gmin, H);
+  arch = keepLargestComponent(arch.positions, arch.indices);
+  const P = arch.positions, I = arch.indices;
   const vn = P.length / 3;
+  let topY = -1e9;
+  for (let i = 0; i < vn; i++) if (P[i * 3 + 1] > topY) topY = P[i * 3 + 1];
+  const Harch = topY - cutY;
+  console.log(`[arch] ${vn.toLocaleString()} verts · y ${cutY.toFixed(1)}..${topY.toFixed(1)} (height ${Harch.toFixed(1)} mm)`);
 
-  // 3) SDF 梯度法线
+  // ---- 5) 法线（SDF 梯度） ----
   const N = new Float32Array(vn * 3);
   const eps = H * 0.75;
   for (let i = 0; i < vn; i++) {
@@ -537,7 +558,97 @@ function main() {
     N[i * 3] = gx / l; N[i * 3 + 1] = gy / l; N[i * 3 + 2] = gz / l;
   }
 
-  // 4) SDF 烘焙厚度（内法线弦长 ∩ 唇舌向弦长）+ AO
+  // ---- 6) 牙冠 / 牙龈分割：牙尖测地距离（从牙尖沿表面扩散，~7mm 内为牙冠） ----
+  const toothMask = new Float32Array(vn);
+  {
+    // 简易 Dijkstra：按三角边长度扩展
+    const adj = Array.from({ length: vn }, () => []);
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t], b = I[t + 1], c = I[t + 2];
+      adj[a].push(b, c); adj[b].push(a, c); adj[c].push(a, b);
+    }
+    const dist = new Float32Array(vn).fill(1e9);
+    const heap = [];
+    const push = (d, i) => {
+      heap.push([d, i]); let k = heap.length - 1;
+      while (k > 0) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; }
+    };
+    const pop = () => {
+      const top = heap[0], last = heap.pop();
+      if (heap.length) {
+        heap[0] = last; let k = 0;
+        for (;;) {
+          const l = 2 * k + 1, r = l + 1; let m = k;
+          if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+          if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+          if (m === k) break;
+          [heap[m], heap[k]] = [heap[k], heap[m]]; k = m;
+        }
+      }
+      return top;
+    };
+    let seedN = 0;
+    for (let i = 0; i < vn; i++) if (P[i * 3 + 1] > topY - 1.2) { dist[i] = 0; push(0, i); seedN++; }
+    while (heap.length) {
+      const [d, u] = pop();
+      if (d > dist[u]) continue;
+      for (const v of adj[u]) {
+        const w = Math.hypot(P[u * 3] - P[v * 3], P[u * 3 + 1] - P[v * 3 + 1], P[u * 3 + 2] - P[v * 3 + 2]);
+        if (d + w < dist[v]) { dist[v] = d + w; push(dist[v], v); }
+      }
+    }
+    const d0 = 6.4, d1 = 8.2;
+    let crownCnt = 0;
+    for (let i = 0; i < vn; i++) {
+      const s = 1 - clamp((dist[i] - d0) / (d1 - d0), 0, 1);
+      toothMask[i] = s * s * (3 - 2 * s);
+      if (toothMask[i] > 0.5) crownCnt++;
+    }
+    console.log(`[seg] cusp seeds ${seedN} · crown verts ${crownCnt.toLocaleString()} / ${vn.toLocaleString()} (${(100 * crownCnt / vn).toFixed(1)}%)`);
+  }
+
+  // ---- 7) 顶点色：牙釉质 / 牙龈（线性空间） ----
+  const hash3 = (x, y, z) => {
+    let h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
+    return h - Math.floor(h);
+  };
+  const vnoise3 = (x, y, z) => {
+    const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+    let fx = x - ix, fy = y - iy, fz = z - iz;
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy); fz = fz * fz * (3 - 2 * fz);
+    let v = 0;
+    for (let dz = 0; dz <= 1; dz++) for (let dy = 0; dy <= 1; dy++) for (let dx = 0; dx <= 1; dx++) {
+      const w = (dx ? fx : 1 - fx) * (dy ? fy : 1 - fy) * (dz ? fz : 1 - fz);
+      v += w * hash3(ix + dx, iy + dy, iz + dz);
+    }
+    return v;
+  };
+  const toothFrac = 0.62;
+  const yTooth = cutY + Harch * toothFrac;
+  const colors = new Float32Array(vn * 3);
+  for (let i = 0; i < vn; i++) {
+    const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+    const s = clamp(toothMask[i], 0, 1);
+    // 牙冠：切端偏亮冷白，颈部偏暖象牙
+    const tipK = clamp((y - yTooth) / (Harch * (1 - toothFrac) + 1e-3), 0, 1);
+    const eR = mix(0.79, 0.87, tipK), eG = mix(0.735, 0.84, tipK), eB = mix(0.655, 0.80, tipK);
+    // 牙龈：基底附着龈深红 → 龈脊浅珊瑚 → 龈缘（邻牙）粉白
+    const gumK = clamp((y - (cutY + 1.0)) / (Harch * 0.46), 0, 1);
+    const mott1 = vnoise3(x * 0.85 + 3.1, y * 0.85, z * 0.85 - 1.7) - 0.5;
+    const mott2 = vnoise3(x * 2.7 - 4.2, y * 2.7 + 1.3, z * 2.7) - 0.5;
+    const gm = 1 + mott1 * 0.14 + mott2 * 0.07;
+    let gR = mix(0.375, 0.60, gumK), gG = mix(0.052, 0.165, gumK), gB = mix(0.062, 0.160, gumK);
+    const marginK = clamp((s - 0.015) / 0.42, 0, 1) * (0.35 + 0.65 * gumK);
+    gR = mix(gR, 0.67, marginK * 0.52) * gm;
+    gG = mix(gG, 0.27, marginK * 0.52) * gm;
+    gB = mix(gB, 0.25, marginK * 0.52) * gm;
+    const en = 1 + mott1 * 0.025;
+    colors[i * 3] = mix(gR, eR * en, s);
+    colors[i * 3 + 1] = mix(gG, eG * en, s);
+    colors[i * 3 + 2] = mix(gB, eB * en, s);
+  }
+
+  // ---- 8) 从 SDF 烘焙厚度 + AO ----
   function exitDist(px, py, pz, dx, dy, dz, maxT) {
     let t = 0.03, prev = 0;
     for (let s = 0; s < 96; s++) {
@@ -567,8 +678,7 @@ function main() {
     const eps0 = 0.06;
     const sx = x - nxv * eps0, sy = y - nyv * eps0, sz = z - nzv * eps0;
     const thickN = eps0 + exitDist(sx, sy, sz, -nxv, -nyv, -nzv, 18);
-    const thickZ = exitDist(sx, sy, sz, 0, 0, 1, 12) + exitDist(sx, sy, sz, 0, 0, -1, 12);
-    const th = clamp(smin(thickN, thickZ, 0.9), 0.25, 20);
+    const th = clamp(thickN, 0.25, 20);
     thickness[i] = th; tSum += th; if (th < tMin) tMin = th; if (th > tMax) tMax = th;
     let occ = 0, w = 1, wsum = 0;
     for (const s of AO_D) {
@@ -582,34 +692,61 @@ function main() {
   console.log(`[bake] thickness ${tMin.toFixed(2)}–${tMax.toFixed(2)} (avg ${(tSum / vn).toFixed(2)}) · ao avg ${(aoSum / vn).toFixed(2)} · ${((Date.now() - t1) / 1000).toFixed(1)}s`);
   thickness.set(smoothScalar(thickness, I, vn, 2, 0.5));
 
-  // 5) 顶点色投影：最近原模型三角面重心坐标插值 COLOR_0
-  const t2 = Date.now();
-  const grid = buildTriGrid(oPos, oIdx, 0.8);
-  const colorsOut = new Float32Array(vn * 3);
+  // ---- 8) 镜像上颌：以 y = Ym 为对称面（轻微覆盖咬合 + 前牙覆盖） ----
+  const overlap = 0.55;           // 上颌牙尖低于下颌牙尖 2*overlap
+  const zOverjet = 1.1;           // 上前牙略靠前（overjet）
+  const Ym = topY - overlap;
+  const V2 = vn * 2;
+  const full = {
+    pos: new Float32Array(V2 * 3), nrm: new Float32Array(V2 * 3),
+    col: new Float32Array(V2 * 3), th: new Float32Array(V2), ao: new Float32Array(V2),
+    idx: new Uint32Array(I.length * 2),
+  };
   for (let i = 0; i < vn; i++) {
-    const c = projectColor(grid, oCol, P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
-    colorsOut[i * 3] = c[0]; colorsOut[i * 3 + 1] = c[1]; colorsOut[i * 3 + 2] = c[2];
+    const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2];
+    // 下颌
+    full.pos[i * 3] = x; full.pos[i * 3 + 1] = y; full.pos[i * 3 + 2] = z;
+    full.nrm[i * 3] = N[i * 3]; full.nrm[i * 3 + 1] = N[i * 3 + 1]; full.nrm[i * 3 + 2] = N[i * 3 + 2];
+    for (let c = 0; c < 3; c++) full.col[i * 3 + c] = colors[i * 3 + c];
+    full.th[i] = thickness[i]; full.ao[i] = ao[i];
+    // 上颌（镜像 y）
+    const j = i + vn;
+    full.pos[j * 3] = x; full.pos[j * 3 + 1] = 2 * Ym - y; full.pos[j * 3 + 2] = z + zOverjet;
+    full.nrm[j * 3] = N[i * 3]; full.nrm[j * 3 + 1] = -N[i * 3 + 1]; full.nrm[j * 3 + 2] = N[i * 3 + 2];
+    for (let c = 0; c < 3; c++) full.col[j * 3 + c] = colors[i * 3 + c];
+    full.th[j] = thickness[i]; full.ao[j] = ao[i];
   }
-  console.log(`[color] projected ${((Date.now() - t2) / 1000).toFixed(1)}s`);
+  for (let k = 0; k < I.length; k += 3) {
+    full.idx[k] = I[k]; full.idx[k + 1] = I[k + 1]; full.idx[k + 2] = I[k + 2];
+    full.idx[I.length + k] = I[k] + vn; full.idx[I.length + k + 1] = I[k + 2] + vn; full.idx[I.length + k + 2] = I[k + 1] + vn;
+  }
+  // 居中：x/z 居中，y 居中（咬合面对称中心）
+  let bmn = [1e9, 1e9, 1e9], bmx = [-1e9, -1e9, -1e9];
+  for (let i = 0; i < V2; i++) for (let k = 0; k < 3; k++) {
+    const v = full.pos[i * 3 + k]; if (v < bmn[k]) bmn[k] = v; if (v > bmx[k]) bmx[k] = v;
+  }
+  const bc = [(bmn[0] + bmx[0]) / 2, (bmn[1] + bmx[1]) / 2, (bmn[2] + bmx[2]) / 2];
+  for (let i = 0; i < V2; i++) { full.pos[i * 3] -= bc[0]; full.pos[i * 3 + 1] -= bc[1]; full.pos[i * 3 + 2] -= bc[2]; }
+  console.log(`[full] ${V2.toLocaleString()} verts · ${(full.idx.length / 3).toLocaleString()} tris · bounds x ${(bmn[0] - bc[0]).toFixed(1)}..${(bmx[0] - bc[0]).toFixed(1)} · y ${(bmn[1] - bc[1]).toFixed(1)}..${(bmx[1] - bc[1]).toFixed(1)} · z ${(bmn[2] - bc[2]).toFixed(1)}..${(bmx[2] - bc[2]).toFixed(1)}`);
 
-  // 6) 写出 v4：pos3 + nrm3 + color3(linear) + thickness + ao
+  // ---- 9) 写出 v4：pos3 + nrm3 + color3 + thickness + ao ----
   const strideFloats = 11;
   const headerBytes = 16;
-  const buf = new ArrayBuffer(headerBytes + vn * strideFloats * 4 + I.length * 4);
+  const buf = new ArrayBuffer(headerBytes + V2 * strideFloats * 4 + full.idx.length * 4);
   const dv = new DataView(buf);
   dv.setUint32(0, 0x544f4f54, true);
   dv.setUint32(4, 4, true);
-  dv.setUint32(8, vn, true);
-  dv.setUint32(12, I.length, true);
-  const f32 = new Float32Array(buf, headerBytes, vn * strideFloats);
-  for (let i = 0; i < vn; i++) {
+  dv.setUint32(8, V2, true);
+  dv.setUint32(12, full.idx.length, true);
+  const f32 = new Float32Array(buf, headerBytes, V2 * strideFloats);
+  for (let i = 0; i < V2; i++) {
     const o = i * strideFloats;
-    f32[o] = P[i * 3]; f32[o + 1] = P[i * 3 + 1]; f32[o + 2] = P[i * 3 + 2];
-    f32[o + 3] = N[i * 3]; f32[o + 4] = N[i * 3 + 1]; f32[o + 5] = N[i * 3 + 2];
-    f32[o + 6] = colorsOut[i * 3]; f32[o + 7] = colorsOut[i * 3 + 1]; f32[o + 8] = colorsOut[i * 3 + 2];
-    f32[o + 9] = thickness[i]; f32[o + 10] = ao[i];
+    f32[o] = full.pos[i * 3]; f32[o + 1] = full.pos[i * 3 + 1]; f32[o + 2] = full.pos[i * 3 + 2];
+    f32[o + 3] = full.nrm[i * 3]; f32[o + 4] = full.nrm[i * 3 + 1]; f32[o + 5] = full.nrm[i * 3 + 2];
+    f32[o + 6] = full.col[i * 3]; f32[o + 7] = full.col[i * 3 + 1]; f32[o + 8] = full.col[i * 3 + 2];
+    f32[o + 9] = full.th[i]; f32[o + 10] = full.ao[i];
   }
-  new Uint32Array(buf, headerBytes + vn * strideFloats * 4, I.length).set(I);
+  new Uint32Array(buf, headerBytes + V2 * strideFloats * 4, full.idx.length).set(full.idx);
   writeFileSync(OUT, Buffer.from(buf));
   console.log(`[out] ${OUT} · ${(buf.byteLength / 1024).toFixed(0)} KB · total ${((Date.now() - T0) / 1000).toFixed(1)}s`);
 }

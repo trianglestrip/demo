@@ -1,7 +1,7 @@
 /**
  * main.js — Tooth SSS 交互主程序
  *
- *  · 加载 assets/teeth.bin（上下颌 28 颗牙，SDF → Surface Nets 离线烘焙：位置/法线/厚度/AO/分区）
+ *  · 加载 assets/teeth.bin（Tooth-mode 扫描重建的上下牙列 + 牙龈，SDF → Surface Nets 离线烘焙：位置/法线/顶点色/厚度/AO）
  *  · WebGL2 多通道管线：光照 / 数据 / 属性 三个几何 Pass → 可分离 SSS 模糊 → 合成
  *  · OrbitControls 轨道相机 + 程序化影棚灯光 + 背光透射灯（相机相对，始终位于牙列后方）
  *  · 参数面板、视角模式切换、预设、URL 参数深链、快捷键
@@ -40,7 +40,7 @@ const PRESETS = {
 const VIEW_MODES = [
   {
     id: 'final', label: '成片', name: '成片 · 完整管线',
-    desc: '屏幕空间扩散让光从受光面渗入暗部；背光穿过牙体后按厚度衰减，从切缘与薄壁透出琥珀色光。',
+    desc: '屏幕空间扩散让光从受光面渗入暗部；背光穿过牙体后按厚度衰减，从切缘与薄壁透出通透光，牙龈薄缘红润透光。',
     stages: [1, 1, 1, 1],
   },
   {
@@ -55,7 +55,7 @@ const VIEW_MODES = [
   },
   {
     id: 'thickness', label: '厚度图', name: '厚度图 · 局部厚度（mm）',
-    desc: '离线烘焙的局部厚度：唇舌截面宽度与法向弦长取较小值。越薄处越易透光——切缘最薄（亮暖色）。',
+    desc: '离线烘焙的局部厚度：沿内法线穿越实体的弦长。越薄处越易透光——牙冠切端最薄（亮暖色），牙龈与厚牙体呈深色。',
     stages: [0, 0, 0, 0],
   },
 ];
@@ -490,7 +490,7 @@ function defaultDistFor(aspect) {
   const fitY = toothInfo.fitY / tanHalf;
   const fitX = toothInfo.fitR / (tanHalf * Math.max(aspect, 0.2));
   if (aspect >= 1.05) return Math.max(fitX, fitY) * 1.42;
-  return fitY * 1.5;
+  return fitY * 1.85;
 }
 
 function setInitialView() {
@@ -1052,7 +1052,7 @@ async function boot() {
   toothInfo = tooth;
 
   if (tooth.version === 4) {
-    // v4：ClassPick 32 颗恒牙（Enamel + root surface），固有色为离线投影的线性顶点色 aColor，
+    // v4：牙颌扫描（Tooth-mode）重建后的上下牙列 + 牙龈；固有色为离线的线性顶点色 aColor，
     // 不需要贴图；厚度 / AO 来自 SDF 烘焙。
     matAttr.uniforms.uUseUv.value = 2.0;
     matLight.uniforms.uUseUv.value = 2.0;

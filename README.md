@@ -12,7 +12,7 @@
 
 ## ToothSSS
 
-牙齿次表面散射实时演示 —— WebGL2 多通道 SSS 管线：32 颗恒牙解剖模型（含牙根，CC BY 4.0）、逐通道屏幕空间扩散、厚度透射、清漆高光与 4 种观察模式（成片 / 关闭 SSS / 散射缓冲 / 厚度图）。
+牙齿次表面散射实时演示 —— WebGL2 多通道 SSS 管线：口内扫描重建的上下牙列与牙龈（Tooth-mode，CC BY 4.0）、逐通道屏幕空间扩散、厚度透射、清漆高光与 4 种观察模式（成片 / 关闭 SSS / 散射缓冲 / 厚度图）。
 
 ![ToothSSS](ToothSSS/screenshots/demo-screenshot.png)
 

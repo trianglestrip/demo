@@ -1,0 +1,11 @@
+Model Information:
+* title:	Tooth-mode
+* source:	https://sketchfab.com/3d-models/tooth-mode-7acef5c552a54e9bb043debc348a19b3
+* author:	Thunk3D scanner (https://sketchfab.com/Diana123456)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Tooth-mode" (https://sketchfab.com/3d-models/tooth-mode-7acef5c552a54e9bb043debc348a19b3) by Thunk3D scanner (https://sketchfab.com/Diana123456) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
